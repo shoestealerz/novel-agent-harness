@@ -60,3 +60,29 @@ await test("protects identity, modality, quantity, speaker and polarity independ
   ]) assert.ok(reviewReasons(from, to).includes(issue))
   assert.deepEqual(reviewReasons("The gates was shut.", "The gates were shut."), [])
 })
+
+await test("a focused edit or fragment needs no knowledge of the benchmark failure classes", () => {
+  const fragment = renderRevision(task, "fragment", { ...response, text: "p2 | gates was | gates were" })
+  const focused = renderRevision(task, "focused", { ...response, text: "p2 | The gates were shut." })
+  assert.equal(fragment.text, focused.text)
+  assert.deepEqual(fragment.artifacts?.edits, [{ target: "p2", replacement: "The gates were shut." }])
+  assert.equal(fragment.metadata?.status, "edited")
+  assert.deepEqual(messages(task, "focused"), messages(task, "focused-guarded"))
+  assert.deepEqual(messages(task, "fragment"), messages(task, "fragment-guarded"))
+  const rejected = renderRevision(task, "fragment-guarded", { ...response, text: "p1 | three | two" })
+  assert.equal(rejected.metadata?.status, "withheld")
+})
+
+await test("fragment edits cannot cascade, expand scope or match ambiguous text", () => {
+  const repeat = { ...task, context: task.context?.map((item) => ({ ...item, text: "Bells. Bells. Forever." })) }
+  for (const text of [
+    "p1 | Bells | Gongs", "p1 | ever | never", "p1 | again | more", "p1 | Forever | ",
+    "p1 | Forever | Yesterday | Tomorrow", "p1 | Forever | Then\np1 | Then | Now",
+  ]) {
+    const output = renderRevision(repeat, "fragment", { ...response, text })
+    assert.equal(output.metadata?.status, "invalid")
+    assert.deepEqual(output.artifacts?.edits, [])
+  }
+  const literal = renderRevision(repeat, "fragment", { ...response, text: "p1 | Forever | $&" })
+  assert.equal(literal.text.split("\n")[0], "Bells. Bells. $&.")
+})

@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url"
 import { parseTask, requireObject, requireString } from "../contracts.ts"
 import { readJson, readJsonl } from "../io.ts"
 import { scoreResponse } from "../score.ts"
-import { renderRevision, strategyName } from "./editor.ts"
+import { generationFor, renderRevision, strategyName } from "./editor.ts"
 import { loadResults } from "./evaluate.ts"
 
 function hash(input: string) {
@@ -21,8 +21,8 @@ export async function replay(input: string, out: string, name: string) {
   ])
   const parent = requireObject(manifest, "parent manifest")
   const target = requireObject(parent.target, "parent target")
-  const from = strategy === "sparse-guarded" ? "sparse" : "direct"
-  if (strategy === "sparse" || target.id !== from || rows[0].target !== from) throw new Error("Incompatible source strategy")
+  const from = generationFor(strategy)
+  if (strategy === from || target.id !== from || rows[0].target !== from) throw new Error("Incompatible source strategy")
   if (parent.suite !== hash(JSON.stringify(rows.map((r) => r.task)))) throw new Error("Suite digest mismatch")
   const records = raw.map((value, index) => {
     const record = requireObject(value, "record")

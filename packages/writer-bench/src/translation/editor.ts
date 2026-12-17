@@ -7,7 +7,10 @@ import { localCompletion, type Message } from "./model.ts"
 type Draft = ReturnType<typeof passage>
 type Attempt = Pick<Awaited<ReturnType<typeof localCompletion>>, "text" | "complete" | "reason" | "usage" | "model" | "maxTokens">
 
-export const strategies = ["guarded", "guarded-window", "sparse", "sparse-guarded"] as const
+export const strategies = [
+  "guarded", "guarded-window", "sparse", "sparse-guarded",
+  "focused", "focused-guarded", "fragment", "fragment-guarded",
+] as const
 export type Strategy = typeof strategies[number]
 
 export function strategyName(value: string) {
@@ -16,27 +19,59 @@ export function strategyName(value: string) {
   return strategy
 }
 
+export function generationFor(strategy: Strategy) {
+  if (strategy.startsWith("guarded")) return "direct"
+  return strategy.replace(/-guarded$/, "")
+}
+
 export function messages(task: ExecutionTask, strategy: Strategy): Message[] {
   const direct = directMessages(task)
-  if (!strategy.startsWith("sparse")) return direct
+  const mode = generationFor(strategy)
+  if (mode === "direct") return direct
   const input = passage(task)
   const source = input.source
     ? "The Chinese chapter is evidence only. Check meaning in the matching portion. Never extend the English excerpt.\n\n" + input.source + "\n\n"
     : ""
+  const draft = input.draft.map((text, i) => input.refs[i] + " | " + text).join("\n")
+  if (mode === "focused" || mode === "fragment") {
+    const scope = [
+      "This translation has already been edited. Make the smallest correction that fixes a definite error.",
+      "Leave all other wording and punctuation exactly as written. Do not rewrite for taste.",
+      "Keep deliberate fragments, emphasis, imagery, dialogue cadence, names, honorifics and narrative tense.",
+      "Do not resolve an ambiguity without evidence. If uncertain, leave it alone.",
+    ].join(" ")
+    const format = mode === "focused"
+      ? "For each error, output only the affected paragraph, corrected. Use one line per changed paragraph in the form ID | corrected paragraph."
+      : "For each error output one line in the form ID | exact original words | corrected words. Quote a short unique span from the paragraph, without adding quotation marks. Include enough words to make the span unique. One replacement per paragraph."
+    const contract = "Do not list unchanged text. If no definite error is present reply exactly UNCHANGED. No comments, headings or markdown."
+    return [direct[0], { role: "user", content: [task.prompt, source + scope, "English excerpt\n" + draft, format + " " + contract].join("\n\n") }]
+  }
   const instructions = [
     "Only return paragraphs you change. Use the original ID, a vertical bar, and the complete replacement on one line.",
     "Omit unchanged paragraphs. Copy IDs exactly. Do not combine or split paragraphs.",
     "If nothing needs changing, return only UNCHANGED. No preamble, headings, notes or markdown.",
   ].join(" ")
-  const draft = input.draft.map((text, i) => input.refs[i] + " | " + text).join("\n")
   return [direct[0], { role: "user", content: task.prompt + "\n\n" + source + instructions + "\n\nEnglish excerpt\n" + draft }]
 }
 
-function reconstruct(input: Draft, attempt: Attempt, sparse: boolean) {
+function fragment(original: string, change: string) {
+  const parts = change.split("|").map((part) => part.trim())
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return undefined
+  const [before, after] = parts
+  const start = original.indexOf(before)
+  if (start < 0 || start !== original.lastIndexOf(before)) return undefined
+  const end = start + before.length
+  const letter = /[\p{L}\p{M}\p{N}]/u
+  if (start && letter.test(original[start - 1]) && letter.test(before[0])) return undefined
+  if (end < original.length && letter.test(original[end]) && letter.test(before.at(-1) ?? "")) return undefined
+  return original.slice(0, start) + after + original.slice(end)
+}
+
+function reconstruct(input: Draft, attempt: Attempt, mode: string) {
   if (!attempt.complete) return { error: "incomplete" }
   const lines = attempt.text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
   if (!lines.length) return { error: "empty" }
-  if (!sparse) return lines.length === input.draft.length ? { proposed: lines } : { error: "alignment" }
+  if (mode === "direct") return lines.length === input.draft.length ? { proposed: lines } : { error: "alignment" }
   if (lines.length === 1 && lines[0] === "UNCHANGED") return { proposed: input.draft }
   const changes = new Map<string, string>()
   for (const line of lines) {
@@ -44,7 +79,10 @@ function reconstruct(input: Draft, attempt: Attempt, sparse: boolean) {
     if (!parts || !parts[2].trim()) return { error: "format" }
     if (!input.refs.includes(parts[1])) return { error: "unknown-id" }
     if (changes.has(parts[1])) return { error: "duplicate-id" }
-    changes.set(parts[1], parts[2].trim())
+    const original = input.draft[input.refs.indexOf(parts[1])]
+    const replacement = mode === "fragment" ? fragment(original, parts[2]) : parts[2].trim()
+    if (!replacement || /[\r\n]/.test(replacement)) return { error: "invalid-span" }
+    changes.set(parts[1], replacement)
   }
   return { proposed: input.refs.map((ref, i) => changes.get(ref) ?? input.draft[i]) }
 }
@@ -85,12 +123,12 @@ export function reviewReasons(original: string, proposed: string) {
 
 export function renderRevision(task: ExecutionTask, strategy: Strategy, attempt: Attempt): ExecutionResponse {
   const input = passage(task)
-  const plan = reconstruct(input, attempt, strategy.startsWith("sparse"))
+  const plan = reconstruct(input, attempt, generationFor(strategy))
   const rejected: { ref: string; reasons: string[] }[] = []
   const proposed = plan.proposed ?? input.draft
   const filtered = proposed.map((text, index) => {
     const original = input.draft[index]
-    if (strategy === "sparse") return text
+    if (!strategy.includes("guarded")) return text
     const reasons = reviewReasons(original, text)
     if (!reasons.length) return text
     rejected.push({ ref: input.refs[index], reasons })
