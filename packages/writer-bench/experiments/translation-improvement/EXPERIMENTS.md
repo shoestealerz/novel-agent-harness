@@ -137,3 +137,22 @@ node --experimental-strip-types src/translation/polish-replay.ts \
 ```
 
 The first 60 English probes yielded 50 entirely restored windows using the single-word limit, ID normalization and a single retry where needed. The unaltered pilot kept all 60 windows. One of those 60 was an invalid-response fallback. These are development results. The perturbations typically involve one word, so this comparison favors restraint and says little about how to fix longer mistranslations. Verify independently on natural prose and source-based cases.
+
+## D7d8 selection before validation
+
+The additional 95 English chapters gave the compact approach 63 exact recoveries versus zero direct, and 68 local recoveries versus 67. The latter difference was uncertain. Copying cannot earn repair credit. Of the six changed natural windows, inspection found a stray letter inside a title, an extra preposition inside a term and an article removed from an idiom. Other changes included a possible shift from past to present. The remaining nine bilingual windows were all unchanged on the unaltered inputs, and three of nine introduced faults were fully restored, versus one with direct editing.
+
+The candidate for validation is **proofread**. Use complete copyediting, exact numeric reference normalization, a single focused retry on invalid replies only and the compact policy. Additionally keep length changes that add or remove distinct words, tense changes to common auxiliaries, changes between progressive and past participles, and newly introduced single letters in a review queue. The reading copy preserves the original when the queue takes a change. Preserve rejected proposals and why they were withheld in the audit. The policy favors small corrections and does not aim to rewrite a voice. This is the last development intervention before validation.
+
+### Validation decision
+
+Freeze the following rules before opening chapters 491–560 and 1631–1642. Compare the direct baseline and proofread on all 70 English and 12 bilingual samples, both unaltered and with a single mechanical perturbation. Separate estimates by novel. All cells must have a recorded outcome and identical input tasks per pair. No replacements of difficult samples. Count invalid replies, including those handled by fallback. Keep any transport failures and record retries. Evaluate at temperature zero and 1,024 output tokens per attempt using the registered 4-bit editor, with up to one focused retry. Each candidate receives exactly the same English and source evidence as its control.
+
+For the main English-only study require all of the following, carried through unchanged to the sealed evaluation.
+
+- Improve exact whole-window restoration on the planted suite by at least 20 percentage points. The chapter bootstrap lower 95% bound on the paired difference must exceed zero.
+- The local phrase recovery point estimate may fall by at most 10 percentage points. This is a practical guardrail, not a statistical noninferiority claim.
+- No increase in collateral changes on the perturbed set or flagged windows on the natural set. All candidate outputs must preserve paragraph counts. Final invalid responses must be at most 10% of each suite after retries.
+- Sum of candidate input plus output tokens, including retries, at most 1.5 times direct across the two English suites. Wall time is descriptive on the shared machine.
+
+The bilingual sample, professional transfer diagnostic, blind reviews, chapter runs and actual changed lines are separate descriptive outcomes. Do not imply a broad translation-quality gain based on the mechanical test. If a gate fails, keep the candidate experimental, report the failure and still run the locked comparison without tuning on either validation or final examples.

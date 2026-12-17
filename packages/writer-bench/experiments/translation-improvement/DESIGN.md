@@ -63,7 +63,7 @@ All paths are relative to packages/writer-bench. Study files live in experiments
 | D7d6 | Compare prompt pilots and test lossless numbered copies and evidence IDs | src/translation/{editor*,baseline-run.ts}, study/{EXPERIMENTS,DESIGN}.md | D7d5 |
 | D7d7 | Recover exactly matching numeric IDs and compare a bounded format retry on saved development attempts | src/translation/polish*.ts, study/{EXPERIMENTS,DESIGN}.md | D7d6 |
 | D7d8 | Finish independent development checks, choose the candidate and register validation | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7d7 |
-| D7e | Validate selected method, make it usable on other chapters and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md | D7d8 |
+| D7e | Make the selected proofreader usable on other chapters, validate and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md, package.json | D7d8 |
 | D8 | Freeze the chosen comparison and run holdout evaluation | study/PREREGISTRATION.md, study/freeze.json, study/DESIGN.md | D7e |
 | D9 | Integrate, verify, document use, limitations, outcomes and next decisions | README.md, study/{RESULTS,README,DESIGN}.md, study/results | D8 |
 
@@ -86,6 +86,8 @@ In the 36-passage development meaning challenge, exact source scoring left 35 al
 D7d6 tests two format corrections before selecting the release candidate. The small editor copied most lines in sparse mode but aligned them well. Test an explicitly complete numbered response with a restrained editing brief. The four-field source contract failed on 33 of 36 original passages, often from echoed input or invented fields. Test paragraph IDs in place of generated citations. Preserve the strict earlier format for comparison. Keep issue discovery and a release choice in separate diffs.
 
 D7d7 follows the controlled pilot. Eight of the ten English complete-format rejections omitted the p prefix from every ID while preserving all numbers and their order. Test a deterministic equivalent numeric representation only for this exact case. Then test one focused fallback after a malformed or truncated response, counting all attempts. Do not force a fallback after a valid no-op or a content veto. Record the raw attempt, recovery and final status independently. After two spurious insertions passed the guard in development, test a conservative single-word limit and a check for newly introduced markup.
+
+The additional development sample confirmed higher whole-window restoration, but inspection found unsupported insertions, deletions and tense shifts on natural text. D7d8 stages these for separate review using a conservative proofreading policy. D7e exposes the benchmarked approach through an experimental package command for a UTF-8 English chapter, optional Chinese context, explicit loopback endpoint and model identity. Write a separate reading copy and private audit files to a new directory. Preserve paragraph separators, refuse lossy inputs and never rewrite an original. Keep the existing Writer CLI unchanged. Register decision rules in [the development protocol](EXPERIMENTS.md) before validation. The sealed result may remain inconclusive.
 
 ## Open questions
 

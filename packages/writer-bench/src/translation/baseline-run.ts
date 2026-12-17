@@ -16,7 +16,8 @@ function digest(input: string) {
 
 function targetFor(strategy: string, modelId?: string): Target {
   const editor = strategy !== "identity" && strategy !== "direct"
-  if (editor) strategyName(strategy)
+  if (editor && strategy !== "proofread") strategyName(strategy)
+  const entry = strategy === "proofread" ? "proofread.ts" : editor ? "editor.ts" : "baseline.ts"
   const local = strategy !== "identity"
   const baseModel = local ? requireString(modelId, "--model-id with exact model revision") : "identity"
   const env = local ? {
@@ -25,8 +26,8 @@ function targetFor(strategy: string, modelId?: string): Target {
     WRITER_BENCH_MAX_TOKENS: process.env.WRITER_BENCH_MAX_TOKENS ?? "1024",
   } : undefined
   return {
-    id: strategy, baseModel, timeoutMs: 200_000, env,
-    command: ["{node}", "--experimental-strip-types", fileURLToPath(new URL(editor ? "editor.ts" : "baseline.ts", import.meta.url)), strategy],
+    id: strategy, baseModel, timeoutMs: strategy === "proofread" ? 380_000 : 200_000, env,
+    command: ["{node}", "--experimental-strip-types", fileURLToPath(new URL(entry, import.meta.url)), strategy],
     comparisonKey: JSON.stringify([baseModel, 0, env?.WRITER_BENCH_MAX_TOKENS]),
   }
 }
@@ -39,6 +40,7 @@ export async function runStudy(input: { suite: string; out: string; strategy: st
   }
   const files = ["baseline-run.ts", "baseline.ts", "model.ts", "../runner.ts", "../process.ts", "../score.ts"]
   if (target.id !== "identity" && target.id !== "direct") files.push("editor.ts", "editor-local.ts", "editor-complete.ts")
+  if (target.id === "proofread") files.push("proofread.ts", "polish.ts")
   const code = await Promise.all(files.map(async (file) => [file, digest(await readFile(new URL(file, import.meta.url), "utf8"))]))
   const size = 5
   const manifest = JSON.stringify({ version: 1, size, suite: digest(JSON.stringify(tasks)), target, code })
