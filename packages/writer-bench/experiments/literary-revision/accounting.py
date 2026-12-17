@@ -11,7 +11,7 @@ from reader import versions
 
 CONTROLS = ("original", "standard", "contrast", "reference")
 METHODS = (*CONTROLS, "direct", "voice", "source", "economy", "synthesis", "restore", "scene", "anchored", "finish", "proof",
-           "texture", "reconcile", "detail", "refinish", "line", "splice", "selective", "refine")
+           "texture", "reconcile", "detail", "refinish", "line", "splice", "selective", "refine", "repeat")
 FLAGS = ("layout", "unavailable", "proposal_status", "term_count", "quote_balance",
          "number_change", "duplicate_boundary")
 VERDICTS = ("screen_only", "unsupported", "inconsistent", "uncertain", "dismissed", "disputed",

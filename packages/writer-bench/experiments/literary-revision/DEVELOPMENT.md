@@ -131,3 +131,9 @@ The phrase editor won against direct 7–1 for fidelity but lost 5–7 for Engli
 ### Testing the extra span pass
 
 The same targeted edit that failed to improve prose over direct on qualification has a different effect when applied after the bilingual line edit. In development it won 12–3 on English and 7–2 on meaning against line, with nine source ties and two source reversals. This triggered another comparison before confirmation. The inexpensive line-only version remains available. The direct and line combination won all 12 qualification passages against unchanged on both measures. Its independent source review versus direct by GPT-6.2 Astra gave five wins, one loss, one tie and five unstable judgments.
+
+### Marginal gains and tradeoffs
+
+The first span treatment after line won 12–4 on English and 12–0 on fidelity against direct on development. On qualification it still won 5–2 and 8–0. Against the line edit itself, however, the primary English review preferred the simpler version 4–2 with five reversals and one tie. The secondary model favored the span treatment 5–4 with three reversals. Meaning favored the extra pass 7–0 and 7–1 respectively. More literal diction can remove an echo or weaken a speaker's voice even when it restores the stronger degree expressed in the source. The whole development chapter used for review contained three occurrences of the disputed reference to the acting party. The line edit and the first span treatment both preserved that link.
+
+Applying the same span editor once more changed 33 of 105 paragraphs on development, none a complete return to the corresponding line draft. It won 12–2 for prose and 9–2 for fidelity against its immediate input. The same prompts and controls remain in force. Check for weakening effects, lost meaning and reversions before declaring a plateau.
