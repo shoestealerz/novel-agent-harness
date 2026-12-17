@@ -9,7 +9,7 @@ type Draft = ReturnType<typeof passage>
 type Attempt = Pick<Awaited<ReturnType<typeof localCompletion>>, "text" | "complete" | "reason" | "usage" | "model" | "maxTokens">
 
 export const strategies = [
-  "guarded", "guarded-window", "sparse", "sparse-guarded",
+  "source-check", "guarded", "guarded-window", "sparse", "sparse-guarded",
   "local", "sparse-local", "focused-local", "fragment-local",
   "focused", "focused-guarded", "fragment", "fragment-guarded",
 ] as const
@@ -35,6 +35,21 @@ export function messages(task: ExecutionTask, strategy: Strategy): Message[] {
     ? "The Chinese chapter is evidence only. Check meaning in the matching portion. Never extend the English excerpt.\n\n" + input.source + "\n\n"
     : ""
   const draft = input.draft.map((text, i) => input.refs[i] + " | " + text).join("\n")
+  if (mode === "source-check") {
+    if (!input.source) throw new Error("Source checks require the corresponding Chinese passage")
+    const directive = [
+      "Check the following translation for a concrete contradiction with the Chinese. The Chinese is authoritative.",
+      "Compare who did what to whom, negatives, quantities, direction, timing and certainty. A fluent sentence can be factually wrong.",
+      "Ignore stylistic differences. Do not retranslate, standardize names, expand the excerpt or add implicit facts.",
+      "For each clear factual error give one line with four fields separated by vertical bars.",
+      "Use the exact paragraph ID | short unique English words to replace | corrected English words | exact supporting Chinese substring.",
+      "Copy both quoted spans verbatim without extra quotation marks. At most one change per paragraph.",
+      "If there is no clear contradiction return only UNCHANGED. No other text.",
+    ].join(" ")
+    return [direct[0], { role: "user", content: [
+      task.prompt, directive, "Chinese source\n" + input.source, "English excerpt\n" + draft, "Factual corrections only",
+    ].join("\n\n") }]
+  }
   if (mode === "focused" || mode === "fragment") {
     const scope = [
       "This translation has already been edited. Make the smallest correction that fixes a definite error.",
@@ -70,23 +85,38 @@ function fragment(original: string, change: string) {
 }
 
 function reconstruct(input: Draft, attempt: Attempt, mode: string) {
+  if (mode === "source-check" && !input.source) throw new Error("Source checks require the corresponding Chinese passage")
   if (!attempt.complete) return { error: "incomplete" }
   const lines = attempt.text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
   if (!lines.length) return { error: "empty" }
   if (mode === "direct") return lines.length === input.draft.length ? { proposed: lines } : { error: "alignment" }
   if (lines.length === 1 && lines[0] === "UNCHANGED") return { proposed: input.draft }
   const changes = new Map<string, string>()
+  const citations: { ref: string; quote: string; before: string; after: string }[] = []
   for (const line of lines) {
     const parts = /^([^\s|]+)\s*\|\s*(.+)$/u.exec(line)
     if (!parts || !parts[2].trim()) return { error: "format" }
     if (!input.refs.includes(parts[1])) return { error: "unknown-id" }
     if (changes.has(parts[1])) return { error: "duplicate-id" }
     const original = input.draft[input.refs.indexOf(parts[1])]
+    if (mode === "source-check") {
+      const fields = parts[2].split("|").map((item) => item.trim())
+      const [before, after, quote] = fields
+      if (fields.length !== 3 || !input.source?.includes(quote) || (quote.match(/\p{Script=Han}/gu)?.length ?? 0) < 2) {
+        return { error: "unsupported-citation" }
+      }
+      if (before === after || /\p{Script=Han}/u.test(after) || after.split(/\s+/).length > 30) return { error: "invalid-change" }
+      const replacement = fragment(original, before + "|" + after)
+      if (!replacement || /[\r\n]/.test(replacement)) return { error: "invalid-span" }
+      citations.push({ ref: parts[1], quote, before, after })
+      changes.set(parts[1], replacement)
+      continue
+    }
     const replacement = mode === "fragment" ? fragment(original, parts[2]) : parts[2].trim()
     if (!replacement || /[\r\n]/.test(replacement)) return { error: "invalid-span" }
     changes.set(parts[1], replacement)
   }
-  return { proposed: input.refs.map((ref, i) => changes.get(ref) ?? input.draft[i]) }
+  return { proposed: input.refs.map((ref, i) => changes.get(ref) ?? input.draft[i]), citations }
 }
 
 const locks = {
@@ -148,7 +178,7 @@ export function renderRevision(task: ExecutionTask, strategy: Strategy, attempt:
   return {
     protocolVersion, taskId: task.id, text: lines.join("\n"), usage: attempt.usage,
     metadata: { strategy, model: attempt.model, maxTokens: attempt.maxTokens, reason: attempt.reason, status, error: plan.error },
-    artifacts: { edits, data: { raw: attempt.text, rejected } },
+    artifacts: { edits, data: { raw: attempt.text, rejected, citations: plan.citations?.length ? plan.citations : undefined } },
   }
 }
 

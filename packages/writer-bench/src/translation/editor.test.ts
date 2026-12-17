@@ -114,3 +114,22 @@ await test("local policy withholds connected edits, protected words and punctuat
   assert.equal(apply("He knew a man.", "He knew a quiet man."), "He knew a man.")
   assert.equal(apply("He knew a man.", "He knew, a quiet man."), "He knew a man.")
 })
+
+await test("source checks only propose literal, locatable evidence with a unique English span", () => {
+  const item = revisionTasks(readChapter({
+    corpus: "ml", chapter: 1600, split: "development", english: ["She took three steps."], chinese: ["她走了两步。"],
+  }, "development"), "full")[0]
+  const result = renderRevision(item, "source-check", { ...response, text: "p1 | three | two | 走了两步" })
+  assert.equal(result.text, "She took two steps.")
+  assert.deepEqual(result.artifacts?.data?.citations, [{ ref: "p1", quote: "走了两步", before: "three", after: "two" }])
+  assert.throws(() => messages(task, "source-check"), /Chinese/)
+  for (const text of [
+    "p1 | three | two | 走了四步", "p1 | three | two | 。", "p1 | four | two | 走了两步",
+    "p1 | three | two", "p1 | three | 两 | 两步", "p1 | three | three | 走了两步",
+  ]) {
+    const invalid = renderRevision(item, "source-check", { ...response, text })
+    assert.equal(invalid.metadata?.status, "invalid")
+    assert.equal(invalid.artifacts?.data?.citations, undefined)
+    assert.equal(invalid.text, "She took three steps.")
+  }
+})
