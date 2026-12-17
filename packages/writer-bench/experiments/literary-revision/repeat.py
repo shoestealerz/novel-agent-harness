@@ -8,7 +8,7 @@ from edit import batches, publish
 from protocol import compact, load, match, options, trials
 
 
-NEXT = {"refine": "repeat", "repeat": "third", "third": "fourth"}
+NEXT = {"refine": "repeat", "repeat": "third", "third": "fourth", "fourth": "fifth", "fifth": "sixth"}
 
 
 def prepare(case, draft, upstream="refine"):

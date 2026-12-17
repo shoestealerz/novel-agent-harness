@@ -1,4 +1,4 @@
-"""Offline replay of two successive span passes."""
+"""Offline replay of successive span passes."""
 import argparse
 from contextlib import redirect_stdout
 from io import StringIO
@@ -100,12 +100,14 @@ class RepeatTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.trial()
 
-    def test_third_and_fourth_run_only_one_stage_each(self):
+    def test_third_through_sixth_run_only_one_stage_each(self):
         prior = self.trial()
         root = self.args.out.parent
         for upstream, method, old, new in [
             ("repeat", "third", "stepped softly", "crept"),
             ("third", "fourth", "crept", "moved quietly"),
+            ("fourth", "fifth", "moved quietly", "stepped lightly"),
+            ("fifth", "sixth", "stepped lightly", "trod softly"),
         ]:
             path = root / upstream / "proposals.jsonl"
             save(path, reversed(prior))
@@ -132,7 +134,7 @@ class RepeatTests(unittest.TestCase):
         case, draft = self.cases[0], self.refined[0]
         original = splice.prepare(case, draft | {"method": "direct"})
         self.assertEqual(repeat.prepare(case, draft), original)
-        for upstream in ("repeat", "third"):
+        for upstream in ("repeat", "third", "fourth", "fifth"):
             current = draft | {"method": upstream}
             self.assertEqual(repeat.prepare(case, current, upstream), original)
             for patch in [
@@ -145,7 +147,9 @@ class RepeatTests(unittest.TestCase):
     def test_refuse_mixed_or_missing_stage_before_requests(self):
         save(self.args.refine, self.refined)
         for options in [{}, {"refine": self.args.refine, "repeat": self.args.refine},
-                        {"repeat": self.args.refine}, {"third": self.args.refine}]:
+                        {"repeat": self.args.refine}, {"third": self.args.refine},
+                        {"fourth": self.args.refine}, {"fifth": self.args.refine},
+                        {"fourth": self.args.refine, "fifth": self.args.refine}]:
             args = argparse.Namespace(**{**vars(self.args), "refine": None, **options})
             with self.subTest(options), self.assertRaises(ValueError):
                 repeat.process(self.cases, args, self.runner)

@@ -2,13 +2,15 @@
 
 [P7ao](DESIGN.md) checks whether the exact phrase editor still improves a reading after [refinement](REFINE.md). The only new input is the already refined English. The pass uses the same [span prompt and safeguards](SPLICE.md) as before. It has no access to earlier reviewer judgments.
 
-[P7ar](DESIGN.md) extends the same command to two later passes. Supply the original aligned cases and exactly one input file. Each invocation applies a single pass and writes a separate owner-only output directory outside Git.
+[P7ar](DESIGN.md) extends the command through the fourth pass. [P7az](DESIGN.md) tests the fifth and sixth passes, each against the fourth. Supply the original aligned cases and exactly one input file. Each invocation applies a single pass and writes a separate owner-only output directory outside Git.
 
 | Input flag | Required proposal method | Output method | Span pass |
 | --- | --- | --- | --- |
 | `--refine` | `refine` | `repeat` | Second |
 | `--repeat` | `repeat` | `third` | Third |
 | `--third` | `third` | `fourth` | Fourth |
+| `--fourth` | `fourth` | `fifth` | Fifth |
+| `--fifth` | `fifth` | `sixth` | Sixth |
 
 ```sh
 python3.11 -B repeat.py \
@@ -19,6 +21,10 @@ python3.11 -B repeat.py --cases "$run/cases.jsonl" --repeat "$run/repeat/proposa
   --out "$run/third" --batch 4 --effort high
 python3.11 -B repeat.py --cases "$run/cases.jsonl" --third "$run/third/proposals.jsonl" \
   --out "$run/fourth" --batch 4 --effort high
+python3.11 -B repeat.py --cases "$run/cases.jsonl" --fourth "$run/fourth/proposals.jsonl" \
+  --out "$run/fifth" --batch 4 --effort high
+python3.11 -B repeat.py --cases "$run/cases.jsonl" --fifth "$run/fifth/proposals.jsonl" \
+  --out "$run/sixth" --batch 4 --effort high
 ```
 
 The Python entry point is `process(cases, args, runner=None)`. It verifies the selected input method, IDs, case digests, status, change counts, layout and inherited expressions before adapting a local copy for the span editor. The numbered English is the immediately preceding reading. The earlier translation, neighboring prose, Chinese and eligible terms remain unchanged. Only the working text and applicable locks carry forward from the previous proposals.
