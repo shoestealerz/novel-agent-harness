@@ -39,3 +39,5 @@ Line and splice each add one stage to direct editing. Selective adds a decision 
 Refine adds an exact span pass on top of the direct and line stages. For the first-stage effort comparisons standard is the existing two-pass high-effort line revision, while line is the result of using xhigh for the first pass only. Original generation costs stay in the trials that produced those versions.
 
 Repeat is a single additional span edit of the existing refinement. Its full workflow includes direct, line, refine and repeat. Failed connection attempts with no CLI usage information are identified as unknown. Report total tokens as a lower bound in their presence.
+
+Third and fourth count one span stage each after repeat. To price a third span pass include direct, line, refine, repeat and third. For the fourth include all five earlier stages plus fourth. The [trajectory](TRAJECTORY.md) counts paragraphs touched in each stage against its immediate input. Proposal totals measure net differences from the original.

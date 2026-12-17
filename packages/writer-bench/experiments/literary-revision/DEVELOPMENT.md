@@ -137,3 +137,17 @@ The same targeted edit that failed to improve prose over direct on qualification
 The first span treatment after line won 12–4 on English and 12–0 on fidelity against direct on development. On qualification it still won 5–2 and 8–0. Against the line edit itself, however, the primary English review preferred the simpler version 4–2 with five reversals and one tie. The secondary model favored the span treatment 5–4 with three reversals. Meaning favored the extra pass 7–0 and 7–1 respectively. More literal diction can remove an echo or weaken a speaker's voice even when it restores the stronger degree expressed in the source. The whole development chapter used for review contained three occurrences of the disputed reference to the acting party. The line edit and the first span treatment both preserved that link.
 
 Applying the same span editor once more changed 33 of 105 paragraphs on development, none a complete return to the corresponding line draft. It won 12–2 for prose and 9–2 for fidelity against its immediate input. The same prompts and controls remain in force. Check for weakening effects, lost meaning and reversions before declaring a plateau.
+
+### Which changes survive a different chapter?
+
+| Span passes after line | Development prose vs line | Development meaning vs line | Qualification prose vs line | Qualification meaning vs line |
+| --- | ---: | ---: | ---: | ---: |
+| One (refine) | 12–3 | 7–2 | 2–4 | 7–0 |
+| Two (repeat) | 15–2 | 9–2 | 3–4 | 7–1 |
+| Three (third) | 14–3 | 9–3 | 2–3 | 7–2 |
+
+Counts are stable wins and losses for the extra editing, out of 20 and 12 respectively. All other cases remain in the denominator. Development contained 105 paragraphs. The four successive span passes changed 36, 33, 22 and 22 paragraphs relative to their immediate inputs. All were re-edits. The last two passes reverted one and two paragraphs to earlier readings. The direct and line stages had already touched 94 paragraphs between them. On development, increasing effort only on the first span pass gave an 8–7 prose split and a 9–3 meaning advantage. Starting refine from a stronger initial draft yielded 7–3 for prose with ten unstable judgments and a 6–9 loss on meaning.
+
+A local comparison can be misleading. On the same qualification passages repeat beat refine 7–2 for prose, but lost to line 3–4 with five order disagreements. The chapter interval for the latter net result spans −58 to +42 points. The third treatment also fell behind line with seven unstable judgments. These passages have now informed multiple decisions. Only confirmation can test a locked primary.
+
+A bilingual re-reading of all 12 qualification passages found a consequential distinction that even the separate source screen had missed. The initial editors had rendered a small shortfall as just enough. The first phrase edit restored the correct reading. Of its seven stable source wins over line, four also lost on prose. A later edit weakened the description of physical contact and introduced a spelling error in a different passage. The third edit fixed the spelling. These are qualitative observations from a Codex review, outside the formal audit counts. They motivate a narrower test of source corrections.

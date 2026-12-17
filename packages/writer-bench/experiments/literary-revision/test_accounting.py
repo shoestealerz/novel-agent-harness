@@ -46,7 +46,7 @@ class AccountingTests(unittest.TestCase):
         self.assertEqual(data["totals"]["calls"], 1)
 
     def test_composed_passes_count_incremental_work(self):
-        stages = ("texture", "reconcile", "detail", "refinish", "line", "splice", "selective", "refine", "repeat")
+        stages = ("texture", "reconcile", "detail", "refinish", "line", "splice", "selective", "refine", "repeat", "third", "fourth")
         for name in stages:
             save(self.root / name / "proposals.jsonl", [render(self.case, self.case, name)])
             stage(self.root / name)
