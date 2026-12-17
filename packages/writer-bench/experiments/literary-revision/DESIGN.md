@@ -53,3 +53,23 @@ Amend the plan with one item per additional experimental diff before implementin
 ## Open questions
 
 Does polishing with explicit source obligations outperform a good direct literary edit? Can a second pass protect meaning without erasing a distinctive voice? Which errors remain detectable only to a bilingual reader? Determine these empirically. User guidance favors prose and fidelity over edit volume and requests frequent feature-branch pushes.
+
+### Task construction and pilot
+
+P5 uses two deterministic, separated excerpts per chapter, one from each half, with a target of 165 words and whole paragraphs. A bilingual alignment call sees the chapter and chooses an inclusive Chinese range per excerpt. Keep two Chinese paragraphs of context on either side with separate focus labels for editing. Keep two English paragraphs before and after. Alignment checks use exact source anchors at both boundaries and record doubts privately. Resolve mismatches from evidence or quarantine them before comparison. Each row has `id`, `chapter`, `start`, `english`, `before`, `after`, `chinese`, `zh_start`, `zh_focus`, `alignment` and `terms`. Optional glossary evidence is restricted to headwords with an earlier English citation that occur in the source and whose English form occurs in the draft. Do not expose commentary or later plot events.
+
+Each candidate writes the same IDs with proposed paragraph arrays and status. Store one receipt per invocation, record timing and reported token counts including cached input. Batch independent passages with unique opaque labels, one passage per chapter in a batch where feasible. Never treat a refused or missing output as a successful edit. The direct edit, voice-led scene edit and source-first edit all see the same data. Vary only the editing instructions. Initial controls run on the ten development chapters. Decisions on new interventions follow in P6 and later amendments.
+
+### Parallel evaluation and review modules after P5
+
+The first ten development alignments covered all 20 selected passages. Numbered English and Chinese paragraphs differ substantially, so neither the evaluator nor reader may zip them. Tests and model responses confirmed that the model can return four passages with separate paragraph arrays in one call. The core evaluation, source issue checks, private reader and independent earlier-book transfer sample touch separate files. Split these across workers. Integrate in the order P6, P6a, P6b, P6c, then P7.
+
+| ID | Scope | Files | Depends on |
+| --- | --- | --- | --- |
+| P6a | Source error detection and separate confirmation | study/{fidelity.py,test_fidelity.py,FIDELITY.md} | P5 |
+| P6b | Private English revision reader with Chinese context | study/{reader.py,test_reader.py,READER.md} | P5 |
+| P6c | Prepare an independent transfer test from earlier paired editions | study/{transfer.py,test_transfer.py,TRANSFER.md} | P5 |
+
+P6 uses the P3 packet and scores with disjoint calls for each presentation. P6a takes `--cases`, `--proposals`, `--out` and the existing model and worker options. Screen each revision against the Chinese with the original as reference. Record an introduced, pre-existing, or repaired issue with a Chinese cue, an English cue, a category and severity. Confirm putative introduced material errors and repairs separately in a fresh call, without scores or method names. Include passage IDs, verified verdicts and failure status privately in `audit.jsonl`, counts in `summary.json`. Do not change any proposal or fall back to a silent pass.
+
+P6b takes `--cases`, repeated `--proposals` files and a new `--out` HTML path. Build a private, passive offline comparison of original, named variants and Chinese focus with contextual cues. Use ordered references for full and partial chapters. Do not expose manuscript data outside the user's folder. P6c produces a private matched transfer file in the P5 case format. Target twelve distinctive passages from earlier chapters 1–40 of different editions of the same title. Use only independently aligned content. Keep them out of development and tuning. Report any coverage or edition limits. This exploratory check tests a different translation and story period, with no claim of cross-title generalization.
