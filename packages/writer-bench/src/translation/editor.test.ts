@@ -86,3 +86,31 @@ await test("fragment edits cannot cascade, expand scope or match ambiguous text"
   const literal = renderRevision(repeat, "fragment", { ...response, text: "p1 | Forever | $&" })
   assert.equal(literal.text.split("\n")[0], "Bells. Bells. $&.")
 })
+
+await test("local policy separates a correction from a name change without copying typography", () => {
+  const input = revisionTasks(readChapter({ corpus: "ri", chapter: 8, split: "development",
+    english: ["Sun Jian took the seals. The gates was still shut -- both of them."],
+  }, "development"), "sample")[0]
+  const text = "Sun Jin took the seals. The gates were still shut—both of them."
+  const output = renderRevision(input, "local", { ...response, text })
+  assert.equal(output.text, "Sun Jian took the seals. The gates were still shut -- both of them.")
+  assert.equal(output.metadata?.status, "partial")
+  assert.equal(output.artifacts?.data?.raw, text)
+  assert.deepEqual(messages(input, "local"), directMessages(input))
+})
+
+await test("local policy withholds connected edits, protected words and punctuation merges", () => {
+  const apply = (before: string, after: string) => {
+    const sample = revisionTasks(readChapter({ corpus: "ri", chapter: 9, split: "development",
+      english: [before],
+    }, "development"), "sample")[0]
+    return renderRevision(sample, "local", { ...response, text: after }).text
+  }
+  const source = "He knew the man had not drawn his blade."
+  assert.equal(apply(source, "He knew the man had drawn his blade."), source)
+  assert.equal(apply(source, "He saw a stranger had not drawn his blade."), source)
+  assert.equal(apply(source, "He knew the man had not drawn her blade."), source)
+  assert.equal(apply("The walls of the the temple fell.", "The walls of the temple fell."), "The walls of the temple fell.")
+  assert.equal(apply("He knew a man.", "He knew a quiet man."), "He knew a man.")
+  assert.equal(apply("He knew a man.", "He knew, a quiet man."), "He knew a man.")
+})

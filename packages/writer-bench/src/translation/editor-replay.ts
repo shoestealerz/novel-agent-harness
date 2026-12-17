@@ -15,9 +15,9 @@ function hash(input: string) {
 // Hold the model's reply and its cost fixed while changing only acceptance policy.
 export async function replay(input: string, out: string, name: string) {
   const strategy = strategyName(name)
-  const [manifest, rows, raw, editor, self] = await Promise.all([
+  const [manifest, rows, raw, editor, local, self] = await Promise.all([
     readJson(join(dirname(input), "manifest.json")), loadResults(input), readJsonl(input),
-    readFile(new URL("editor.ts", import.meta.url), "utf8"), readFile(new URL(import.meta.url), "utf8"),
+    readFile(new URL("editor.ts", import.meta.url), "utf8"), readFile(new URL("editor-local.ts", import.meta.url), "utf8"), readFile(new URL(import.meta.url), "utf8"),
   ])
   const parent = requireObject(manifest, "parent manifest")
   const target = requireObject(parent.target, "parent target")
@@ -46,7 +46,7 @@ export async function replay(input: string, out: string, name: string) {
   const provenance = {
     version: 1, suite: parent.suite,
     target: { id: strategy, comparisonKey: target.comparisonKey, baseModel: target.baseModel },
-    replay: { from, input: hash(JSON.stringify(raw)), editor: hash(editor), replay: hash(self) },
+    replay: { from, input: hash(JSON.stringify(raw)), editor: hash(editor), local: hash(local), replay: hash(self) },
   }
   await mkdir(out, { mode: 0o700 })
   await writeFile(join(out, "manifest.json"), JSON.stringify(provenance), { flag: "wx", mode: 0o600 })

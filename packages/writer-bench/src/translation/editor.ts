@@ -2,6 +2,7 @@ import { pathToFileURL } from "node:url"
 import { parseTask, protocolVersion, type ExecutionResponse, type ExecutionTask } from "../contracts.ts"
 import { readRequest } from "../targets/shared.ts"
 import { directMessages, passage } from "./baseline.ts"
+import { localChanges } from "./editor-local.ts"
 import { localCompletion, type Message } from "./model.ts"
 
 type Draft = ReturnType<typeof passage>
@@ -9,6 +10,7 @@ type Attempt = Pick<Awaited<ReturnType<typeof localCompletion>>, "text" | "compl
 
 export const strategies = [
   "guarded", "guarded-window", "sparse", "sparse-guarded",
+  "local", "sparse-local", "focused-local", "fragment-local",
   "focused", "focused-guarded", "fragment", "fragment-guarded",
 ] as const
 export type Strategy = typeof strategies[number]
@@ -20,8 +22,8 @@ export function strategyName(value: string) {
 }
 
 export function generationFor(strategy: Strategy) {
-  if (strategy.startsWith("guarded")) return "direct"
-  return strategy.replace(/-guarded$/, "")
+  if (strategy.startsWith("guarded") || strategy === "local") return "direct"
+  return strategy.replace(/-(guarded|local)$/, "")
 }
 
 export function messages(task: ExecutionTask, strategy: Strategy): Message[] {
@@ -128,6 +130,12 @@ export function renderRevision(task: ExecutionTask, strategy: Strategy, attempt:
   const proposed = plan.proposed ?? input.draft
   const filtered = proposed.map((text, index) => {
     const original = input.draft[index]
+    if (text === original) return text
+    if (strategy.endsWith("local")) {
+      const selected = localChanges(original, text, (value) => reviewReasons(original, value).length > 0)
+      if (selected !== text) rejected.push({ ref: input.refs[index], reasons: ["outside-local-scope"] })
+      return selected
+    }
     if (!strategy.includes("guarded")) return text
     const reasons = reviewReasons(original, text)
     if (!reasons.length) return text
