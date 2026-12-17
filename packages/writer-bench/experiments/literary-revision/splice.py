@@ -52,7 +52,7 @@ def prepare(case, draft):
     return card
 
 
-def validate_span(line, change, source):
+def validate_span(line, change, source, *, lexical_cue=False):
     old, new, cue = change["before"], change["after"], change["cue"]
     for text in (old, new):
         if not text.strip() or text.strip() != text or CONTROL.search(text):
@@ -61,6 +61,8 @@ def validate_span(line, change, source):
             return "length"
         if QUOTE.search(text):
             return "quotation_change"
+    if lexical_cue and not any(c.isalnum() for c in cue):
+        return "unsupported_cue"
     if not cue.strip() or not any(cue in paragraph for paragraph in source):
         return "unsupported_cue"
     start = line.find(old)
@@ -72,7 +74,7 @@ def validate_span(line, change, source):
     return None
 
 
-def substitute(line, changes, source, expressions, paragraph):
+def substitute(line, changes, source, expressions, paragraph, *, lexical_cue=False):
     accepted, withheld = [], []
     positions = []
     for change in changes:
@@ -80,7 +82,8 @@ def substitute(line, changes, source, expressions, paragraph):
         if before == after and before.strip():
             continue
         item = {"paragraph": paragraph, "before": before, "suggestion": after, "cue": change["cue"]}
-        reason = "too_many" if len(changes) > 3 else validate_span(line, change, source)
+        reason = "too_many" if len(changes) > 3 else validate_span(
+            line, change, source, lexical_cue=lexical_cue)
         if reason:
             withheld.append({**item, "reason": reason, "quotation_change": reason == "quotation_change"})
             continue
@@ -114,7 +117,7 @@ def substitute(line, changes, source, expressions, paragraph):
     return result, accepted, withheld
 
 
-def apply(case, draft, card, answer):
+def apply(case, draft, card, answer, *, lexical_cue=False):
     lines = draft["english"].copy()
     locks = {item["number"]: item["expressions"] for item in card["preserve"]}
     groups = defaultdict(list)
@@ -126,7 +129,8 @@ def apply(case, draft, card, answer):
     evidence, withheld = [], []
     for n, changes in groups.items():
         lines[n - 1], accepted, rejected = substitute(
-            lines[n - 1], changes, card["zh_focus"], locks.get(n, []), case["start"] + n - 1)
+            lines[n - 1], changes, card["zh_focus"], locks.get(n, []), case["start"] + n - 1,
+            lexical_cue=lexical_cue)
         evidence.extend(accepted)
         withheld.extend(rejected)
     return {**render(case, {"english": lines}, "splice"), "protected": card["preserve"],
