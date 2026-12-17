@@ -54,7 +54,8 @@ All paths are relative to packages/writer-bench. Study files live in experiments
 | D7a | Curate private source-grounded minimal pairs and verify source coverage | study/grounding/{grounding.py,test_grounding.py,README.md} | D7 |
 | D7b | Render local manuscript comparisons for close reading | study/reader/{reader.py,test_reader.py,README.md} | D7 |
 | D7c | Implement sparse proposals and guarded full edits, preserve controls | src/translation/{editor*,baseline-run*,model*,baseline.ts}, study/{BASELINES,EXPERIMENTS}.md | D7 |
-| D7d | Iterate against development results and document rejected variants | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7a–D7c |
+| D7c2 | Diagnose poor reviewer calibration without touching model outputs | src/translation/review-judge*.ts, study/{DESIGN,EVALUATION}.md | D7c |
+| D7d | Iterate against development results and document rejected variants | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7a–D7c2 |
 | D7e | Validate selected method, make it usable on other chapters and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md | D7d |
 | D8 | Freeze the chosen comparison and run holdout evaluation | study/PREREGISTRATION.md, study/freeze.json, study/DESIGN.md | D7e |
 | D9 | Integrate, verify, document use, limitations, outcomes and next decisions | README.md, study/{RESULTS,README,DESIGN}.md, study/results | D8 |
@@ -66,6 +67,8 @@ D5 inspection found two hard line breaks inside English paragraphs. Normalizing 
 D5 research identified two downloadable annotated resources with distinct uses. Add two parallel diagnostics to inform D7, with all downloaded text external. D6a maps a deterministic sample of human-reviewed Chinese WMT segments from the collaborative translation collection into ordinary one-paragraph revise tasks with a source-zh dependency, a general editing brief and separate professional post-edits. Compare outputs with those edits and the original, keeping overlap and agreement separate from quality. D6b turns the public DITING sample into blinded fluency comparisons with both orders and measures agreement against its annotations. Exclude ties from directional comparisons, retain counts of missing or indecisive judgments, and report reference-group dependence. Neither derivative is an official score. No private novels in these two adapters.
 
 D7 splits the study into smaller changes after direct edits changed established names and merged dialogue. Source probes and a chapter reader are independent of the editor. Keep book-specific evidence and the reader output outside Git. See [development protocol](EXPERIMENTS.md) for the evidence behind the intervention and how to run each comparison. Any further iterations must be recorded before validation.
+
+The first completed DITING calibration had only 1 of 48 pairs consistently correct, 57 ties in 96 presentations and a 6 to 30 first-to-second position split among choices. D7c2 therefore adds exactly two fixed, exploratory reviewer variants. One focuses on concrete translation defects and requests a concise comparative verdict. The other requests one short comparative observation before the verdict. Compare them on the same inputs, keep all outcomes and never use this diagnostic for confirmatory claims. Even good calibration would concern a small sentence sample. Machine preference remains secondary and cannot by itself promote an editor.
 
 ## Open questions
 
