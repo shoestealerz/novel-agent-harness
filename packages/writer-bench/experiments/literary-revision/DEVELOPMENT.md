@@ -75,3 +75,9 @@ The initial review screens confirmed zero material regressions across the five m
 ### Further comparison plan
 
 Use synthesis as the current balanced candidate. First restore meaning in a selective line edit. Separately test whether independent interpretation before drafting preserves the contrasts better than a second pass after editing. Compare each against the incumbent and direct editing. Preserve the original as an additional baseline. Apply the source safeguard registered in [the design](DESIGN.md). Novel information from reviewers is for diagnosis only. Do not include any exact examples, grader comments or evaluator output in production generation. Five anomalous CLI responses during the first round were rejected and retried with the same inputs. The recorded failures remain in cost totals.
+
+## Restoring meaning without renaming a technique
+
+The cited restoration stage changed 33 paragraphs in 16 of 20 economical edits. It won all 16 non-identical source comparisons against its input and lost the English ballot 5–7 with four identicals and four reversals. Against synthesis, the same stage won the prose ballot 10–3 with seven reversals. The source ballot was 7–8 with one tie and four reversals. Against direct it won 10–4 for prose and 10–6 for source. A focused screen confirmed 12 material repairs and no introduced material errors. Close reading still found a significant terminology risk. In the same chapter five mentions of a technical expression form a pattern the isolated editor missed. This is why the next intervention protects agreements between the current translation and an English working draft.
+
+Five initially rejected CLI streams were recovered in separate retry directories. All five reported token counts, included in the usage totals. The reason codes describe a tool or unexpected event, without enough information to infer the exact cause. No rejected reply was scored.
