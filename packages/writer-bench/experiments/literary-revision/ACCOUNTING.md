@@ -41,3 +41,5 @@ Refine adds an exact span pass on top of the direct and line stages. For the fir
 Repeat is a single additional span edit of the existing refinement. Its full workflow includes direct, line, refine and repeat. Failed connection attempts with no CLI usage information are identified as unknown. Report total tokens as a lower bound in their presence.
 
 Third and fourth count one span stage each after repeat. To price a third span pass include direct, line, refine, repeat and third. For the fourth include all five earlier stages plus fourth. The [trajectory](TRAJECTORY.md) counts paragraphs touched in each stage against its immediate input. Proposal totals measure net differences from the original.
+
+Precision adds one factual pass directly to line. Include direct and line once each for the complete workflow. Leaving all words unchanged still consumes the pass.
