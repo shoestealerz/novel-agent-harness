@@ -1,0 +1,88 @@
+{
+  "revision": "b950ba0f596192dc352b32b0b0424932f65fde5c",
+  "split": {
+    "file": "sealed.jsonl",
+    "sha256": "10b8a9b05e68bd8ae063637b4e2688bfd0846d832b648beb77db61b115d9a549",
+    "records": 152,
+    "ranges": {
+      "ri": [
+        561,
+        700
+      ],
+      "ml": [
+        1643,
+        1654
+      ]
+    }
+  },
+  "codeSha256": {
+    "src/translation/tasks.ts": "9539f7f68e27c56acc7c4ea96acdac03159310ad1aec88b5f8469a2220aeb0a5",
+    "src/translation/baseline.ts": "6234a2339eeecbe79e0dee544edb8b0cb88970bc51c58615b00ff4085c68cebd",
+    "src/translation/model.ts": "0fe17f623868970018188611ec71f06e2a2c449a100466be8bcc2bb51dcee156",
+    "src/translation/baseline-run.ts": "c7b70fec3464292a0063d041f20afd7a0e822748a50d689a0d92902ba6354b3c",
+    "src/translation/editor.ts": "e40d10edfd996f8b40b3a30a7daf3ec8e2b672d514f0e3138f60128df348c254",
+    "src/translation/editor-complete.ts": "4bad6f873415297c6e2725bd86e5e71a6913fae1bc4b0c99b56d2be72b78c3dd",
+    "src/translation/editor-local.ts": "25fcf87c20a612955ee60d238f9ae1189e7c5578fa19c9bf051e8fe61db69123",
+    "src/translation/polish.ts": "487a757060df6a2de9eb218ed24e6414a7db29308ce1d1fbbf9f041d18f72057",
+    "src/translation/proofread.ts": "8413c29c4ba3c5540b617e4213c56c1edad3fe95896b28a26343b108f6de33d5",
+    "src/translation/evaluate.ts": "e35bb14206f83dc55790e9af695d7c20eec6c25982660c1ede490553ccbfe649",
+    "src/translation/evaluate-paired.ts": "4116b9f9923c70a4a8f5e5c50cc2e7877f204989dbbff8ef6cbef20a151cded3",
+    "src/translation/evaluate-seeds.ts": "789d845a35ff3d6f5b445f212d2f11be14c035b300d97f75df9d6ef3fd465950",
+    "src/contracts.ts": "25ec54b973bd69254dde87700d0f01bf01a7e85f7ae69c1a75bd81b0d919153f",
+    "src/process.ts": "1cc72b4b2233fb0a097a0eb714dec8adeb7a2b4473317850a6f47241a60c9c9f",
+    "src/runner.ts": "505b92aa5c9cf0da24cd5b56b6966e2abb02e5bc1494cd6e2578e1639ae04cb1",
+    "src/score.ts": "d28cb49a5da59254cceb6c5be58d1d65bda2ecec233d58a7cf06e3bca0798193",
+    "src/io.ts": "5222ebfc3e80c1dc6e4666fbbd074dd9762ae139950cde307af5ab0a1766e689",
+    "src/targets/shared.ts": "e22b7bb5ba8d7a10ba3ac024dc81817d3853a209cc072bf67b106b862ee359e7",
+    "experiments/translation-improvement/corpus/import_epubs.py": "50abb61f1cadee92f10923ffb69e126cfee49068bc32fc06a63c88b9ab79d5e8",
+    "experiments/translation-improvement/reader/reader.py": "408ace560f445623fff0c8481bf366c4fd9265e89f3a877964c289454f2d9579",
+    "experiments/translation-improvement/EXPERIMENTS.md": "f43075211ae595722a6a2a08eb682de04f4f0e23eb137509b9c04163aa0fba6f",
+    "experiments/translation-improvement/PREREGISTRATION.md": "f3397f8e520882c76c465c53140c7895cd0a7a896e307ac1e4df5a7b79017f15"
+  },
+  "editor": {
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit@50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "weightsSha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "temperature": 0,
+    "maxTokens": 1024,
+    "server": "mlx-lm 0.32.2",
+    "mlx": "0.32.5",
+    "metalArch": "applegpu_g16g",
+    "node": "25.6.1"
+  },
+  "targets": [
+    "direct",
+    "proofread"
+  ],
+  "trial": 0,
+  "wholeChapters": {
+    "ri": [
+      561,
+      562,
+      563,
+      564,
+      565,
+      566,
+      695,
+      696,
+      697,
+      698,
+      699,
+      700
+    ],
+    "ml": [
+      1643,
+      1644,
+      1645
+    ]
+  },
+  "gates": {
+    "minExactDelta": 0.2,
+    "minLowerBoundExclusive": 0,
+    "minLocalDelta": -0.1,
+    "maxCollateralIncrease": 0,
+    "maxFlagIncrease": 0,
+    "unaligned": 0,
+    "maxInvalidRate": 0.1,
+    "maxTokenRatio": 1.5
+  }
+}
