@@ -18,6 +18,7 @@ import finish
 import line
 import reader
 import reconcile
+import refine
 import restore
 import scene
 import selective
@@ -39,6 +40,7 @@ EDITORS = {
     "line": line.process,
     "splice": splice.process,
     "selective": selective.process,
+    "refine": refine.process,
 }
 METHODS = (*EDITORS, "anchored")
 DRAFTS = {
@@ -50,9 +52,11 @@ DRAFTS = {
     "line": ("direct",),
     "splice": ("direct",),
     "selective": ("line",),
+    "refine": ("line",),
 }
 WITH_FINISH = ("finish", "reconcile")
-WITH_DIRECT = ("line", "splice", "selective")
+WITH_DIRECT = ("line", "splice", "selective", "refine")
+EFFORT_OVERRIDES = {"finish": WITH_FINISH, "direct": WITH_DIRECT, "refine": ("refine",)}
 STAGED_WITHHELD = (*WITH_FINISH, *WITH_DIRECT)
 EFFORTS = ("medium", "high", "xhigh", "max")
 
@@ -69,7 +73,9 @@ def parser():
     cli.add_argument("--finish-effort", choices=EFFORTS,
                      help="Override only the finishing pass for finish or reconcile")
     cli.add_argument("--direct-effort", choices=EFFORTS,
-                     help="Override only the initial direct draft for line, splice or selective")
+                     help="Override only the initial direct draft for line, splice, selective or refine")
+    cli.add_argument("--refine-effort", choices=EFFORTS,
+                     help="Override only the final phrase pass for refine")
     cli.add_argument("--batch", type=int, default=4)
     cli.add_argument("--audit", action="store_true", help="Run additional remote source checks")
     return cli
@@ -167,10 +173,8 @@ def propose(aligned, args, runner=None, *, withheld_by_stage=None):
         paths["candidate"] = paths.pop("line")
         paths["direct"] = args.out / "direct" / "proposals.jsonl"
     stage = _stage(args, method, **paths)
-    if method == "direct" and getattr(args, "direct_effort", None) is not None:
-        stage.effort = args.direct_effort
-    if method == "finish" and getattr(args, "finish_effort", None) is not None:
-        stage.effort = args.finish_effort
+    if method in EFFORT_OVERRIDES:
+        stage.effort = getattr(args, method + "_effort", None) or args.effort
     try:
         rows = process(aligned, stage, runner)
     except ValueError:
@@ -210,12 +214,16 @@ def _inputs(args):
 def process(args, runner=None):
     if args.method not in METHODS or min(args.batch, args.workers) < 1 or args.retry_failed < 0:
         raise WorkflowError("Check method, batch size, worker count and retry limit.")
-    finish_effort = getattr(args, "finish_effort", None)
-    if finish_effort is not None and (args.method not in WITH_FINISH or finish_effort not in EFFORTS):
-        raise WorkflowError("--finish-effort requires finish or reconcile and a supported effort level.")
-    direct_effort = getattr(args, "direct_effort", None)
-    if direct_effort is not None and (args.method not in WITH_DIRECT or direct_effort not in EFFORTS):
-        raise WorkflowError("--direct-effort requires line, splice or selective and a supported effort level.")
+    overrides = {}
+    for stage_name, methods in EFFORT_OVERRIDES.items():
+        key = stage_name + "_effort"
+        value = getattr(args, key, None)
+        if value is None:
+            continue
+        if args.method not in methods or value not in EFFORTS:
+            allowed = " or ".join(methods)
+            raise WorkflowError(f"--{stage_name}-effort requires {allowed} and a supported effort level.")
+        overrides[key] = value
     if args.input.samefile(args.source):
         raise WorkflowError("Provide separate English and Chinese files.")
     root = private_dir(args.out)
@@ -227,11 +235,8 @@ def process(args, runner=None):
         raise WorkflowError("Use a private run directory without symbolic links.")
     inputs = _inputs(args)
     data = chapter.prepare(args.input, args.source)
-    config = dict(version=1, **inputs, model=args.model, effort=args.effort, method=args.method, batch=args.batch)
-    if finish_effort is not None:
-        config["finish_effort"] = finish_effort
-    if direct_effort is not None:
-        config["direct_effort"] = direct_effort
+    config = dict(version=1, **inputs, model=args.model, effort=args.effort,
+                  method=args.method, batch=args.batch, **overrides)
     try:
         save(manifest, [config])
     except ValueError:

@@ -360,6 +360,64 @@ class ChapterWorkflow(unittest.TestCase):
                     self.assertEqual(self.calls.count("line"), 1)
                 self.assertTrue((folder / "proposed.txt").is_file())
 
+    def test_refine_applies_phrases_to_line_and_isolates_efforts(self):
+        flags = ("--direct-effort", "xhigh", "--refine-effort", "medium")
+        self.invoke("refine", *flags)
+        run, = load(self.out / "run.json")
+        self.assertEqual((run["direct_effort"], run["effort"], run["refine_effort"]), ("xhigh", "high", "medium"))
+        self.assertEqual(load(self.out / "direct/proposals.jsonl")[0]["english"], self.edits)
+        self.assertEqual(load(self.out / "line/proposals.jsonl")[0]["english"], ["Private evening.", "Lamplight."])
+        final, = load(self.out / "refine/proposals.jsonl")
+        self.assertEqual(final["method"], "refine")
+        self.assertEqual(final["english"], ["Private nightfall.", "Lamplight."])
+        self.assertEqual((self.out / "proposed.txt").read_bytes(), "\ufeff  Private nightfall. \r\n\r\n\tLamplight.\n".encode())
+        self.invoke("refine", *flags, "--audit")
+        self.invoke("refine", *flags, "--audit")
+        self.assertEqual(self.calls, ["matches", "edits", "line", "splice", "reviews"])
+        levels = {"alignment": "high", "direct": "xhigh", "line": "high", "refine": "medium", "audit/screen": "high"}
+        for name, level in levels.items():
+            self.assertEqual(load(self.out / name / "plan.json")[0]["effort"], level)
+            self.assertEqual(load(self.out / name / "calls/0000/receipt.json")[0]["effort"], level)
+
+    def test_refine_default_and_prior_settings_stay_immutable(self):
+        for method in ("line", "splice", "selective", "finish", "direct"):
+            self.invoke(method, "--refine-effort", "high", error="--refine-effort requires")
+        self.invoke("refine", "--finish-effort", "max", error="--finish-effort requires")
+        self.assertFalse(self.calls)
+        self.invoke("refine", "--effort", "medium")
+        manifest, = load(self.out / "run.json")
+        self.assertNotIn("refine_effort", manifest)
+        self.assertNotIn("direct_effort", manifest)
+        for stage in ("direct", "line", "refine"):
+            self.assertEqual(load(self.out / stage / "plan.json")[0]["effort"], "medium")
+        self.invoke("refine", "--effort", "medium", "--refine-effort", "medium", error="settings changed")
+        self.invoke("refine", "--effort", "medium", "--direct-effort", "high", error="settings changed")
+        self.assertEqual(self.calls, ["matches", "edits", "line", "splice"])
+
+    def test_refine_retry_keeps_earlier_passes_and_both_withheld_suggestions(self):
+        self.line_edits[0]["cue"] = "无据"
+        self.spans[0]["cue"] = "无据"
+        self.fail_stage = "splice"  # refine uses the splice request verbatim
+        self.invoke("refine", "--refine-effort", "xhigh", error="--retry-failed")
+        self.assertFalse((self.out / "proposed.txt").exists())
+        self.fail_stage = None
+        self.invoke("refine", error="settings changed")
+        self.invoke("refine", "--refine-effort", "xhigh", "--retry-failed", "1")
+        self.assertEqual(self.calls, ["matches", "edits", "line", "splice", "splice"])
+        self.assertEqual(load(self.out / "refine/usage.json")[0]["failed_attempts"], 1)
+        self.assertEqual(load(self.out / "refine/proposals.jsonl")[0]["english"], self.edits)
+        queue = load(self.out / "withheld.jsonl")
+        self.assertEqual([(r["stage"], r["paragraph"]) for r in queue], [("line", 2), ("refine", 1)])
+        self.assertEqual(queue[1]["before"], "evening")
+        self.assertEqual(load(self.out / "review.json")[0]["withheld_by_stage"],
+                         {"direct": 0, "line": 1, "refine": 1})
+
+    def test_invalid_line_stops_before_refinement(self):
+        self.line_edits[0]["number"] = 99
+        self.invoke("refine", error="line/review.html")
+        self.assertEqual(self.calls, ["matches", "edits", "line"])
+        self.assertFalse((self.out / "refine").exists())
+
     def test_scene_retry_reuses_interpretation(self):
         self.fail_stage = "edits"
         self.invoke("scene", error="--retry-failed")
