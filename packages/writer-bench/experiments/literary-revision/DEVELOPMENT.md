@@ -34,3 +34,16 @@ done
 ```
 
 The comparison uses four cases per request where possible, with each chapter in its own batch position. Interleave chapter halves in separate requests. Use `--workers` for independent requests. The output folders store private response receipts, timing, token counts and matched arrays including fallback decisions. Two paragraphs on each side are read-only evidence. `--chapter N --full` on the case command includes every paragraph of a specified chapter. Check the Chinese before accepting any edit.
+
+## Paired reading
+
+Keep the order and variant mapping out of the reviewer session. Each call receives up to five anonymous pairs. A separate session grades the reverse order. The [scorer](BLIND.md) awards a win only when both orders prefer the same version. The default English rubric includes diction, cadence, clarity, subtext, narrative distance and dialogue, without access to Chinese. The optional fidelity rubric asks which text preserves source meaning, independent of style.
+
+```sh
+d="$study/development"
+python3.11 -B evaluate.py --cases "$d/cases.jsonl" \
+  --left "$d/original/proposals.jsonl" --right "$d/direct/proposals.jsonl" \
+  --rubric prose --out "$d/prose-original-direct"
+```
+
+Repeat with direct on the left and each new candidate on the right. Keep the output folders separate. The same corpus fingerprint must accompany both versions. A positive net favors the right version, with every case in the denominator. `summary.json` contains counts. `ballots.jsonl` and `decisions.json` contain private judgments and outcomes. Do not use scores, keys or rationales in the editorial prompt. Count status, instability and material source errors separately from preference.
