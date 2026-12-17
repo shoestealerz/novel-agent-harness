@@ -99,3 +99,54 @@ class RepeatTests(unittest.TestCase):
         self.omit = True
         with self.assertRaises(ValueError):
             self.trial()
+
+    def test_third_and_fourth_run_only_one_stage_each(self):
+        prior = self.trial()
+        root = self.args.out.parent
+        for upstream, method, old, new in [
+            ("repeat", "third", "stepped softly", "crept"),
+            ("third", "fourth", "crept", "moved quietly"),
+        ]:
+            path = root / upstream / "proposals.jsonl"
+            save(path, reversed(prior))
+            args = argparse.Namespace(**vars(self.args))
+            args.out = root / method
+            args.refine = None
+            setattr(args, upstream, path)
+            self.spans = [dict(CHANGE, before=old, after=new)]
+            self.cards.clear()
+            with redirect_stdout(StringIO()):
+                rows = repeat.process(self.cases, args, self.runner)
+            self.assertEqual(load(args.out / "usage.json")[0]["calls"], 2)
+            for case, draft, card, row in zip(self.cases, prior, self.cards, rows, strict=True):
+                self.assertEqual(card["english"][0][1], draft["english"][0])
+                self.assertEqual(card["preserve"], draft["protected"])
+                self.assertEqual(row["id"], case["id"])
+                self.assertEqual(row["method"], method)
+                self.assertEqual(row["english"][0], draft["english"][0].replace(old, new))
+                self.assertEqual(row["evidence"][0]["before"], old)
+            self.assertEqual(load(path), prior[::-1])
+            prior = rows
+
+    def test_identical_card_for_identical_input_across_passes(self):
+        case, draft = self.cases[0], self.refined[0]
+        original = splice.prepare(case, draft | {"method": "direct"})
+        self.assertEqual(repeat.prepare(case, draft), original)
+        for upstream in ("repeat", "third"):
+            current = draft | {"method": upstream}
+            self.assertEqual(repeat.prepare(case, current, upstream), original)
+            for patch in [
+                {"method": "refine"}, {"input": "foreign"}, {"changed": False},
+                {"protected": [{"number": 1, "expressions": ["absent"]}]},
+            ]:
+                with self.subTest(upstream=upstream, patch=patch), self.assertRaises(ValueError):
+                    repeat.prepare(case, current | patch, upstream)
+
+    def test_refuse_mixed_or_missing_stage_before_requests(self):
+        save(self.args.refine, self.refined)
+        for options in [{}, {"refine": self.args.refine, "repeat": self.args.refine},
+                        {"repeat": self.args.refine}, {"third": self.args.refine}]:
+            args = argparse.Namespace(**{**vars(self.args), "refine": None, **options})
+            with self.subTest(options), self.assertRaises(ValueError):
+                repeat.process(self.cases, args, self.runner)
+        self.assertEqual(self.cards, [])
