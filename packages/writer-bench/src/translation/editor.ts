@@ -2,6 +2,7 @@ import { pathToFileURL } from "node:url"
 import { parseTask, protocolVersion, type ExecutionResponse, type ExecutionTask } from "../contracts.ts"
 import { readRequest } from "../targets/shared.ts"
 import { directMessages, passage } from "./baseline.ts"
+import { completeMessages, completeProposal, type Proposal } from "./editor-complete.ts"
 import { localChanges } from "./editor-local.ts"
 import { localCompletion, type Message } from "./model.ts"
 
@@ -9,6 +10,7 @@ type Draft = ReturnType<typeof passage>
 type Attempt = Pick<Awaited<ReturnType<typeof localCompletion>>, "text" | "complete" | "reason" | "usage" | "model" | "maxTokens">
 
 export const strategies = [
+  "copyedit", "copyedit-guarded", "copyedit-local", "source-lines",
   "source-check", "guarded", "guarded-window", "sparse", "sparse-guarded",
   "local", "sparse-local", "focused-local", "fragment-local",
   "focused", "focused-guarded", "fragment", "fragment-guarded",
@@ -30,6 +32,7 @@ export function messages(task: ExecutionTask, strategy: Strategy): Message[] {
   const direct = directMessages(task)
   const mode = generationFor(strategy)
   if (mode === "direct") return direct
+  if (mode === "copyedit" || mode === "source-lines") return completeMessages(task, mode, direct[0])
   const input = passage(task)
   const source = input.source
     ? "The Chinese chapter is evidence only. Check meaning in the matching portion. Never extend the English excerpt.\n\n" + input.source + "\n\n"
@@ -84,15 +87,16 @@ function fragment(original: string, change: string) {
   return original.slice(0, start) + after + original.slice(end)
 }
 
-function reconstruct(input: Draft, attempt: Attempt, mode: string) {
+function reconstruct(input: Draft, attempt: Attempt, mode: string): Proposal {
   if (mode === "source-check" && !input.source) throw new Error("Source checks require the corresponding Chinese passage")
   if (!attempt.complete) return { error: "incomplete" }
   const lines = attempt.text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
   if (!lines.length) return { error: "empty" }
+  if (mode === "copyedit" || mode === "source-lines") return completeProposal(input, lines, mode)
   if (mode === "direct") return lines.length === input.draft.length ? { proposed: lines } : { error: "alignment" }
   if (lines.length === 1 && lines[0] === "UNCHANGED") return { proposed: input.draft }
   const changes = new Map<string, string>()
-  const citations: { ref: string; quote: string; before: string; after: string }[] = []
+  const citations: Proposal["citations"] = []
   for (const line of lines) {
     const parts = /^([^\s|]+)\s*\|\s*(.+)$/u.exec(line)
     if (!parts || !parts[2].trim()) return { error: "format" }

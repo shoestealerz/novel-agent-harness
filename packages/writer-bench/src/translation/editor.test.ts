@@ -133,3 +133,16 @@ await test("source checks only propose literal, locatable evidence with a unique
     assert.equal(invalid.text, "She took three steps.")
   }
 })
+
+await test("numbered alternatives require complete coverage and keep source claims reviewable", () => {
+  const item = revisionTasks(readChapter({
+    corpus: "ml", chapter: 1602, split: "development", english: ["He went east."], chinese: ["他往西去。"],
+  }, "development"), "sample")[0]
+  assert.match(messages(item, "source-lines")[1].content, /c1 \| 他往西去/)
+  const correction = renderRevision(item, "source-lines", { ...response, text: "p1 | c1 | He went west." })
+  assert.equal(correction.text, "He went west.")
+  assert.deepEqual(correction.artifacts?.data?.citations, [{ ref: "p1", quote: "他往西去。", before: "He went east.", after: "He went west." }])
+  assert.throws(() => messages(task, "source-lines"), /Chinese/)
+  assert.equal(renderRevision(item, "copyedit", { ...response, text: "UNCHANGED" }).metadata?.status, "invalid")
+  assert.deepEqual(messages(item, "copyedit"), messages(item, "copyedit-local"))
+})

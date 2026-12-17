@@ -38,7 +38,7 @@ export async function runStudy(input: { suite: string; out: string; strategy: st
     throw new Error("Expected nonempty suite with distinct IDs")
   }
   const files = ["baseline-run.ts", "baseline.ts", "model.ts", "../runner.ts", "../process.ts", "../score.ts"]
-  if (target.id !== "identity" && target.id !== "direct") files.push("editor.ts", "editor-local.ts")
+  if (target.id !== "identity" && target.id !== "direct") files.push("editor.ts", "editor-local.ts", "editor-complete.ts")
   const code = await Promise.all(files.map(async (file) => [file, digest(await readFile(new URL(file, import.meta.url), "utf8"))]))
   const size = 5
   const manifest = JSON.stringify({ version: 1, size, suite: digest(JSON.stringify(tasks)), target, code })

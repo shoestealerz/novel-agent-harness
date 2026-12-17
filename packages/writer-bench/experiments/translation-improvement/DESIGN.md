@@ -60,8 +60,9 @@ All paths are relative to packages/writer-bench. Study files live in experiments
 | D7d3 | Recover safe local changes in otherwise risky proposals | src/translation/{editor*,baseline-run.ts}, study/{EXPERIMENTS,DESIGN}.md | D7d2 |
 | D7d4 | Register development confirmation and source review | study/{EXPERIMENTS,DESIGN}.md | D7d3 |
 | D7d5 | Test evidence-anchored source corrections on aligned passages | src/translation/{editor*,baseline-run.ts}, study/EXPERIMENTS.md | D7d4 |
-| D7d6 | Compare development results, refine proposals and register validation | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7d5 |
-| D7e | Validate selected method, make it usable on other chapters and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md | D7d6 |
+| D7d6 | Compare prompt pilots and test lossless numbered copies and evidence IDs | src/translation/{editor*,baseline-run.ts}, study/{EXPERIMENTS,DESIGN}.md | D7d5 |
+| D7d7 | Confirm leading methods, simplify the selection and register validation | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7d6 |
+| D7e | Validate selected method, make it usable on other chapters and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md | D7d7 |
 | D8 | Freeze the chosen comparison and run holdout evaluation | study/PREREGISTRATION.md, study/freeze.json, study/DESIGN.md | D7e |
 | D9 | Integrate, verify, document use, limitations, outcomes and next decisions | README.md, study/{RESULTS,README,DESIGN}.md, study/results | D8 |
 
@@ -80,6 +81,8 @@ D7d records a development finding. In the first 60 English probes the direct edi
 D7d3 adds a proposal filter that operates inside a paragraph. The first full development probe set lost 104 confirmed local restorations when the entire paragraph was withheld. Test the smaller unit on frozen direct outputs before selecting a request format. As with the other replays, charge all generation tokens. Defer validation until development comparisons finish.
 
 In the 36-passage development meaning challenge, exact source scoring left 35 altered drafts unresolved after direct editing with Chinese evidence. D7d4 adds a private, blinded fact audit with two model reviewers and explicit disagreement handling. D7d5 adds a separate evidence-anchored proposal format for aligned bilingual excerpts. The source-check strategy is a review tool for factual changes, separate from the primary English improvement track. Treat all findings from this set as development observations.
+
+D7d6 tests two format corrections before selecting the release candidate. The small editor copied most lines in sparse mode but aligned them well. Test an explicitly complete numbered response with a restrained editing brief. The four-field source contract failed on 33 of 36 original passages, often from echoed input or invented fields. Test paragraph IDs in place of generated citations. Preserve the strict earlier format for comparison. Keep issue discovery and a release choice in separate diffs.
 
 ## Open questions
 
