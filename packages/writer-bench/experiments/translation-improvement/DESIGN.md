@@ -50,8 +50,13 @@ All paths are relative to packages/writer-bench. Study files live in experiments
 | D6 | Build diagnostics, paired evaluation and private review tooling | src/translation/{evaluate,review}*.ts, study/EVALUATION.md | D4,D5 |
 | D6a | Build a Chinese-to-English public post-editing transfer diagnostic | study/transfer/{wmt.py,test_wmt.py,README.md} | D2,D5 |
 | D6b | Calibrate an English fluency reviewer against the public DITING sample | study/calibration/{diting.py,test_diting.py,README.md} | D3,D5 |
-| D7 | Implement and iterate on evidence-backed revision strategies | src/translation/*, study/EXPERIMENTS.md, study/fixtures, study/DESIGN.md | D2–D6b |
-| D8 | Freeze the chosen comparison and run holdout evaluation | study/PREREGISTRATION.md, study/freeze.json, study/DESIGN.md | D7 |
+| D7 | Register development experiments and separate controls | study/{EXPERIMENTS,DESIGN}.md | D2–D6b |
+| D7a | Curate private source-grounded minimal pairs and verify source coverage | study/grounding/{grounding.py,test_grounding.py,README.md} | D7 |
+| D7b | Render local manuscript comparisons for close reading | study/reader/{reader.py,test_reader.py,README.md} | D7 |
+| D7c | Implement sparse proposals and guarded full edits, preserve controls | src/translation/{editor*,baseline-run*,model*,baseline.ts}, study/{BASELINES,EXPERIMENTS}.md | D7 |
+| D7d | Iterate against development results and document rejected variants | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7a–D7c |
+| D7e | Validate selected method, make it usable on other chapters and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md | D7d |
+| D8 | Freeze the chosen comparison and run holdout evaluation | study/PREREGISTRATION.md, study/freeze.json, study/DESIGN.md | D7e |
 | D9 | Integrate, verify, document use, limitations, outcomes and next decisions | README.md, study/{RESULTS,README,DESIGN}.md, study/results | D8 |
 
 ## Registration amendments
@@ -59,6 +64,8 @@ All paths are relative to packages/writer-bench. Study files live in experiments
 D5 inspection found two hard line breaks inside English paragraphs. Normalizing those in the model view avoids fabricating additional paragraphs. The base runner persists results at batch end, so D5 adds restartable shards for the long local run. Chinese raw inventory also showed an anomalous interleaved member ahead of the regular sequence. D4 records that exclusion. Exclude chapter 1646 from bilingual fidelity claims unless its alignment is independently verified after freezing.
 
 D5 research identified two downloadable annotated resources with distinct uses. Add two parallel diagnostics to inform D7, with all downloaded text external. D6a maps a deterministic sample of human-reviewed Chinese WMT segments from the collaborative translation collection into ordinary one-paragraph revise tasks with a source-zh dependency, a general editing brief and separate professional post-edits. Compare outputs with those edits and the original, keeping overlap and agreement separate from quality. D6b turns the public DITING sample into blinded fluency comparisons with both orders and measures agreement against its annotations. Exclude ties from directional comparisons, retain counts of missing or indecisive judgments, and report reference-group dependence. Neither derivative is an official score. No private novels in these two adapters.
+
+D7 splits the study into smaller changes after direct edits changed established names and merged dialogue. Source probes and a chapter reader are independent of the editor. Keep book-specific evidence and the reader output outside Git. See [development protocol](EXPERIMENTS.md) for the evidence behind the intervention and how to run each comparison. Any further iterations must be recorded before validation.
 
 ## Open questions
 

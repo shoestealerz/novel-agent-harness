@@ -1,0 +1,32 @@
+# Development protocol
+
+D7 of the [translation improvement study](DESIGN.md). Registered during the direct development run. No validation or sealed passage has informed this plan.
+
+## What the first 70 direct edits revealed
+
+All 70 windows changed. Four no longer had one output paragraph per input paragraph. Of the 573 paragraphs in count-aligned windows, 387 changed. Inspection confirmed two different spelling errors introduced into the same main character's name. Other automatic alerts reflected benign paraphrases or changes of capitalization. The safety and usefulness of an edit must be tested separately.
+
+## What to compare
+
+1. Start with identity and a general direct edit. [Tan et al.](https://aclanthology.org/2026.acl-long.268/) found that a simple segment-level refinement is a serious baseline for literary translation. Preserve the same prompt, evidence, model and decoding for repeat controls.
+2. Reuse direct completions to test a postprocessor without a new model call. Validate line counts and content against the original. Compare conservative rejections at paragraph level with rejecting entire windows. Collect reasons, rejected edits and retained text separately. A rejected proposal is distinct from a model that chose to make no edits.
+3. Try a sparse alternative. Ask for changed paragraphs by ID, and allow an explicit empty set. Resolve each change against the exact original. Require unique known IDs, nonblank plain text, complete replies and the original paragraph structure. Report raw contract failures and repaired prose separately.
+4. Compare the simplest format at fixed cost with selective safeguards. [TARL](https://aclanthology.org/2026.wmt-main.119/) motivates protecting terms during later edits. [TermJudge](https://aclanthology.org/2026.wmt-main.6/) motivates looking past exact matches during review. These studies cover other domains. Test which locks help here. Count unsupported changes to character roles, quoted speech and degrees of certainty. Inspect valid variation as well as losses.
+5. Based on the errors, test a narrower request, a passage-specific term list, better context, a sentence-level local correction or a bounded retry. Change one factor per diagnostic where feasible. Keep failed experiments in the record. Keep source-grounded repairs distinct from English-only preservation. Conflicts with approved wording should go to review.
+6. Test full chapters in addition to window samples. Reconstruct them by passage ID, verify complete contiguous coverage, inspect window seams and provide a read-only local comparison. Make the selected revision path usable for fresh input through an explicit command with separate output files.
+
+## Controls and measurements
+
+The initial pilot covers English-only chapters 1–60 and Chinese-grounded chapters 1595–1600. Also use a distributed development sample for generalization and run the direct editor across all development windows. Development samples may overlap. They provide observations for optimization only. Natural and seeded suites remain separate. Compare raw and accepted edits at the same model setting. Limit the cost of exploratory variants by first testing on matched subsets. A filter applied to saved completions inherits all of their generation tokens and latency. Never claim inference savings from offline replay.
+
+Record exact planted recovery with no other changes and recovery of the edited paragraph. Check natural windows for substantive shifts in facts, names, ambiguity, terms, tense, dialogue and voice. Evaluate disagreements in both orders with a separate model, after checking its fluency decisions on DITING. Low agreement means preference is exploratory. Independent human review is still needed. Compare with general Chinese-to-English post-edits in a separate WMT diagnostic. Keep external and book measurements distinct.
+
+## Private source probes
+
+In development only, select a small set of matched Chinese and English passages across chapters 1595–1630. Manually inspect alignment of whole turns including mergers. Annotate one deliberate, unambiguous meaning error per item, such as an actor, quantity, relationship or polarity change. Keep original, defect, acceptable evidence and rationale in a separate key. Do not ask the generator to find a preannounced error. Compare clean and altered drafts, with and without the aligned Chinese text. Score specific repairs and damage separately, retaining unresolved cases. Report these as author-created diagnostics. No claim of independent professional labeling.
+
+## Reading the results
+
+A local reader consumes two complete single-target records files from the same tasks and an optional third. It shows the English input alongside the proposed prose, surfaces differences and available Chinese evidence, and reports coverage. Require complete matches of tasks and paragraphs before presenting a chapter as whole. Keep the reader offline and escape arbitrary text. A reading copy is private, never a public demo.
+
+The validation decision and minimum effect will be recorded before opening validation. Freeze the final models, code and evaluation before touching the sealed corpus. No prompt or threshold tuning on sealed outcomes.
