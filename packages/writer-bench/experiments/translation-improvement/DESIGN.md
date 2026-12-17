@@ -58,8 +58,10 @@ All paths are relative to packages/writer-bench. Study files live in experiments
 | D7d | Add localized repair measurement and register the next experiments | src/translation/evaluate*.ts, study/{EXPERIMENTS,DESIGN,EVALUATION}.md | D7a–D7c2 |
 | D7d2 | Test minimal editing, isolated replacements and explicit protected content | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7d |
 | D7d3 | Recover safe local changes in otherwise risky proposals | src/translation/{editor*,baseline-run.ts}, study/{EXPERIMENTS,DESIGN}.md | D7d2 |
-| D7d4 | Compare variations on development data, document failures and register validation | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7d3 |
-| D7e | Validate selected method, make it usable on other chapters and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md | D7d4 |
+| D7d4 | Register development confirmation and source review | study/{EXPERIMENTS,DESIGN}.md | D7d3 |
+| D7d5 | Test evidence-anchored source corrections on aligned passages | src/translation/{editor*,baseline-run.ts}, study/EXPERIMENTS.md | D7d4 |
+| D7d6 | Compare development results, refine proposals and register validation | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7d5 |
+| D7e | Validate selected method, make it usable on other chapters and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md | D7d6 |
 | D8 | Freeze the chosen comparison and run holdout evaluation | study/PREREGISTRATION.md, study/freeze.json, study/DESIGN.md | D7e |
 | D9 | Integrate, verify, document use, limitations, outcomes and next decisions | README.md, study/{RESULTS,README,DESIGN}.md, study/results | D8 |
 
@@ -76,6 +78,8 @@ The first completed DITING calibration had only 1 of 48 pairs consistently corre
 D7d records a development finding. In the first 60 English probes the direct editor restored 12 paragraphs and zero whole windows exactly. Close reading found real repairs with unrelated changes. Add an auxiliary count of restored local word sequences while retaining both exact metrics. Split measurement and subsequent editing changes for review. Unfamiliar paraphrases stay unresolved. D7d2 and D7d3 must keep editor code independent of the perturbation generator and its hidden labels.
 
 D7d3 adds a proposal filter that operates inside a paragraph. The first full development probe set lost 104 confirmed local restorations when the entire paragraph was withheld. Test the smaller unit on frozen direct outputs before selecting a request format. As with the other replays, charge all generation tokens. Defer validation until development comparisons finish.
+
+In the 36-passage development meaning challenge, exact source scoring left 35 altered drafts unresolved after direct editing with Chinese evidence. D7d4 adds a private, blinded fact audit with two model reviewers and explicit disagreement handling. D7d5 adds a separate evidence-anchored proposal format for aligned bilingual excerpts. The source-check strategy is a review tool for factual changes, separate from the primary English improvement track. Treat all findings from this set as development observations.
 
 ## Open questions
 
