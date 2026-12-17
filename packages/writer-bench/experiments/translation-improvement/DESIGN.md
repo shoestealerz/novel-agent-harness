@@ -26,7 +26,7 @@ Cover every eligible chapter with structural checks. Use deterministic window sa
 ## Interfaces
 
 - D4 imports explicit local EPUB paths into an external, private directory. One UTF-8 JSON object per line per chapter in development.jsonl, validation.jsonl or sealed.jsonl. Each has corpus ("ri" or "ml"), chapter (integer), split ("development", "validation" or "sealed"), english (nonempty array of paragraph strings), and for ml only chinese (nonempty array of paragraph strings). Strip navigation, headings and markup without fusing paragraphs. Emit a provenance and digest manifest separately. No raw data in logs or repo fixtures.
-- D5 builds public synthetic and private revise tasks with stable IDs, ordered manuscript paragraphs and optional explicit source or context evidence. Model targets consume protocol v1 ExecutionRequest on stdin and return ExecutionResponse on stdout with proposed text, usage and audit metadata. Keep existing generic protocols stable. Preserve raw completions privately for error analysis. Default to local execution, explicit endpoints and bounded outputs.
+- D5 builds public synthetic and private revise tasks with stable IDs, ordered manuscript paragraphs and optional explicit source or context evidence. Model targets consume protocol v1 ExecutionRequest on stdin and return ExecutionResponse on stdout with proposed text, usage and audit metadata. Keep existing generic protocols stable. Preserve raw completions privately for error analysis. Use an explicit loopback endpoint and bounded outputs. Preserve internal EPUB line breaks in the importer and normalize them to spaces within a single benchmark paragraph. For long runs add a checkpoint command that freezes suite, model identity, decoding and target code. Admit completed shards only after checking identity, membership and digests. Retain failures.
 - D6 adds separate diagnostics and anonymized paired review. Record denominators and uncertainty at chapter level. Identity and a strong direct edit under the same model serve as controls. Compare revision quality against the supplied English, and source meaning only where aligned evidence exists. Keep sealed keys outside generation and blinded review.
 - D7 records hypotheses, implementation variants, parameters and acceptance rules after exploratory work. Reversible changes only. D8 freezes settings and code identities before final generation. D9 publishes methods and aggregate results only.
 
@@ -46,11 +46,19 @@ All paths are relative to packages/writer-bench. Study files live in experiments
 | D2 | Review literary translation, editing and benchmark evidence | study/LITERATURE.md | D1 |
 | D3 | Analyze open agent implementations and translation workflows | study/HARNESSES.md | D1 |
 | D4 | Implement private EPUB ingestion and exact split validation | study/corpus/{import_epubs.py,test_import_epubs.py,README.md} | D1 |
-| D5 | Build revision tasks, direct and identity controls, local model adapter and test fixtures | src/translation/{tasks,model,baseline}*.ts, study/BASELINES.md, study/fixtures | D1 |
+| D5 | Build revision tasks, direct and identity controls, local model adapter, checkpoints and fixtures | src/translation/{tasks,model,baseline}*.ts, study/{BASELINES,DESIGN}.md, study/fixtures | D1 |
 | D6 | Build diagnostics, paired evaluation and private review tooling | src/translation/{evaluate,review}*.ts, study/EVALUATION.md | D4,D5 |
-| D7 | Implement and iterate on evidence-backed revision strategies | src/translation/*, study/EXPERIMENTS.md, study/fixtures, study/DESIGN.md | D2–D6 |
+| D6a | Build a Chinese-to-English public post-editing transfer diagnostic | study/transfer/{wmt.py,test_wmt.py,README.md} | D2,D5 |
+| D6b | Calibrate an English fluency reviewer against the public DITING sample | study/calibration/{diting.py,test_diting.py,README.md} | D3,D5 |
+| D7 | Implement and iterate on evidence-backed revision strategies | src/translation/*, study/EXPERIMENTS.md, study/fixtures, study/DESIGN.md | D2–D6b |
 | D8 | Freeze the chosen comparison and run holdout evaluation | study/PREREGISTRATION.md, study/freeze.json, study/DESIGN.md | D7 |
 | D9 | Integrate, verify, document use, limitations, outcomes and next decisions | README.md, study/{RESULTS,README,DESIGN}.md, study/results | D8 |
+
+## Registration amendments
+
+D5 inspection found two hard line breaks inside English paragraphs. Normalizing those in the model view avoids fabricating additional paragraphs. The base runner persists results at batch end, so D5 adds restartable shards for the long local run. Chinese raw inventory also showed an anomalous interleaved member ahead of the regular sequence. D4 records that exclusion. Exclude chapter 1646 from bilingual fidelity claims unless its alignment is independently verified after freezing.
+
+D5 research identified two downloadable annotated resources with distinct uses. Add two parallel diagnostics to inform D7, with all downloaded text external. D6a maps a deterministic sample of human-reviewed Chinese WMT segments from the collaborative translation collection into ordinary one-paragraph revise tasks with a source-zh dependency, a general editing brief and separate professional post-edits. Compare outputs with those edits and the original, keeping overlap and agreement separate from quality. D6b turns the public DITING sample into blinded fluency comparisons with both orders and measures agreement against its annotations. Exclude ties from directional comparisons, retain counts of missing or indecisive judgments, and report reference-group dependence. Neither derivative is an official score. No private novels in these two adapters.
 
 ## Open questions
 

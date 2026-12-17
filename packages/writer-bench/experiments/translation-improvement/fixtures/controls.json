@@ -1,0 +1,13 @@
+{
+  "systems": [
+    {
+      "id": "identity",
+      "command": ["{node}", "--experimental-strip-types", "src/translation/baseline.ts", "identity"]
+    },
+    {
+      "id": "direct",
+      "command": ["{node}", "--experimental-strip-types", "src/translation/baseline.ts", "direct"],
+      "timeoutMs": 200000
+    }
+  ]
+}
