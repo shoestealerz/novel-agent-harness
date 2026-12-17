@@ -57,3 +57,11 @@ The initial voice and source variants changed over 89% of development paragraphs
 3. Record dialogue and continuity alerts on real text. Check whether each alert actually exposes damage. Keep these diagnostics separate from blinded prose and semantic judgment.
 
 For each alternative compare prose against the direct control and assess material introduced errors independently. Carry the strongest options to direct head-to-head comparisons where needed. Count this as a single exploration round. Use consecutive follow-up tests to distinguish an exhausted idea from an overall plateau.
+
+### Checking the judges
+
+In the first English-only comparison, direct editing won both presentations in 13/20 passages, the supplied prose won two, and five decisions flipped. Voice against direct was 7–6 with seven unstable decisions. Source-first editing against direct was 5–11 with four unstable decisions. These preliminary results motivated two checks against reference information collected before this study.
+
+Use the earlier [DITING preparation](../translation-improvement/calibration/README.md) and the [aligned source controls](../translation-improvement/grounding/README.md). Run `calibrate.py --diting DIR --out "$study/diting"` and `calibrate.py --grounding-key KEY.jsonl --out "$study/facts"`. In both private output directories run `evaluate.py` with contrast on the left and reference on the right. Use rubric prose for the rating pairs and fidelity for the Chinese facts. Run `fidelity.py` separately on the facts with the contrast as the proposal. Count how often at least one confirmed issue concerns the actual planted change. The generic count of new issues alone cannot establish detection.
+
+Use the English preference result as a diagnostic of agreement on short, rating-separated sentences. Candidates and source groups repeat. Each controlled bilingual pair differs only in the nominated fact. Those pairs are easier than discovering subtle changes during a substantial rewrite. The calibration results do not replace natural bilingual inspection.
