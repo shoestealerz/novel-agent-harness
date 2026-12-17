@@ -32,9 +32,10 @@ Select a method explicitly. The example uses one direct editing pass.
 | `synthesis` | Generate voice and source drafts, then ask a fresh editor to combine or improve them |
 | `restore` | Revise an economy draft to recover source details, requiring a Chinese cue for each correction |
 | `anchored` | Recheck an economy draft against the Chinese and original English, withholding corrections that drop protected expressions |
+| `finish` | Run economy and anchored, then give the working English a [final pass for rhythm and diction](FINISH.md) against the Chinese |
 | `scene` | [Interpret the Chinese first](SCENE.md), then give a fresh editor those notes and the bilingual passage |
 
-The defaults are `--model gpt-6.3-astra`, `--effort high`, `--batch 4` passages per editing request and `--workers 3` concurrent requests per stage. Use fewer workers to reduce concurrent account use. Synthesis adds two drafting stages. Restore, anchored and scene each add one stage. The command runs all prerequisites and keeps separate receipts for each. Custom chapters do not import the study glossary. Check names and established terms separately.
+The defaults are `--model gpt-6.3-astra`, `--effort high`, `--batch 4` passages per editing request and `--workers 3` concurrent requests per stage. Use fewer workers to reduce concurrent account use. Synthesis and finish each add two stages. Restore, anchored and scene each add one stage. The command runs all prerequisites and keeps separate receipts for each. Custom chapters do not import the study glossary. Check names and established terms separately.
 
 Add `--audit` for extra [source fidelity checks](FIDELITY.md). You can add it later by repeating the same command with that flag. It screens changes against the source and can request independent verification. The audit cannot approve changes or guarantee correctness. A failed audit leaves the proposed copy available for inspection.
 
@@ -44,7 +45,7 @@ Open **`comparison.html`** locally. Compare each passage with the original, expa
 
 - `summary.json` records changes, partial alignments and continuity counts. Check `continuity/continuity.jsonl` for [warnings](CONTINUITY.md). A clear result only means no warning fired.
 - `alignment/review.html` shows numbered English and Chinese text with suggested ranges. `alignment/cases.jsonl` contains the aligned passages. Each editing stage keeps its own `proposals.jsonl`.
-- For restore or anchored, compare the working draft in `economy/proposals.jsonl` with the final method’s proposals. Review withheld suggestions in `anchored/proposals.jsonl`. For scene, check `scene/interpret/notes.jsonl` against the Chinese. A matching cue cannot establish that the interpretation is correct.
+- For restore, anchored or finish, compare the working draft in `economy/proposals.jsonl` with the final method’s proposals. Review withheld suggestions in `anchored/proposals.jsonl`. For scene, check `scene/interpret/notes.jsonl` against the Chinese. A matching cue cannot establish that the interpretation is correct.
 - With `--audit`, inspect `audit/audit.jsonl` and `audit/summary.json` for findings, disagreements and unresolved cases. The main summary stays independent of this optional stage.
 - Each model stage has a request plan, private call receipts and, once complete, a usage summary. Keep the entire directory private, including reports that open offline.
 
@@ -66,3 +67,7 @@ The command never guesses missing ranges, automatically publishes prose or adopt
 ## Inspect the corrections
 
 The private `review.json` lists passage and paragraph counts, partial source matches, continuity warnings, terminology warnings and withheld replacements. Inspect `terminology/terminology.jsonl` for lost expressions and possible substitutions. `withheld.jsonl` is empty when nothing was withheld. For the anchored method, it records a proposed replacement and either the protected phrase it would lose or an unsupported Chinese citation. The proposed copy retains the first-pass wording for that paragraph. For an explanation of the limits, see [protecting expressions](ANCHORED.md) and [terminology review](TERMINOLOGY.md).
+
+For `--method finish`, `withheld.jsonl` collects suggestions in stage order. Each entry has a `stage` identifying its origin and a chapter paragraph number. Two passes can withhold different suggestions for the same paragraph. Review both against the final text. A later supported correction can still change that paragraph. A finishing suggestion can also be held for changing double quotation marks. The `withheld` count in `review.json` totals suggestions across all passes, with separate counts in `withheld_by_stage`. Each stage keeps its own evidence and suggestions in its `proposals.jsonl`.
+
+Resume with `--method finish` and the same settings to reuse the economy and anchored drafts after a failed final pass. Use the retry option above for a recorded failure. Switching from a standalone anchored run to finish requires a fresh output directory.

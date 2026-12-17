@@ -13,6 +13,7 @@ import continuity
 import economy
 import edit
 import fidelity
+import finish
 import reader
 import restore
 import scene
@@ -28,9 +29,15 @@ EDITORS = {
     "synthesis": synthesis.process,
     "restore": restore.process,
     "scene": scene.process,
+    "finish": finish.process,
 }
 METHODS = (*EDITORS, "anchored")
-DRAFTS = {"synthesis": ("voice", "source"), "restore": ("economy",), "anchored": ("economy",)}
+DRAFTS = {
+    "synthesis": ("voice", "source"),
+    "restore": ("economy",),
+    "anchored": ("economy",),
+    "finish": ("anchored",),
+}
 
 
 class WorkflowError(RuntimeError):
@@ -121,7 +128,7 @@ def _align(data, args, runner):
     return aligned
 
 
-def propose(aligned, args, runner=None):
+def propose(aligned, args, runner=None, *, withheld_by_stage=None):
     """Run a method and its dependencies, retaining each stage independently."""
     method = args.method
     paths = {}
@@ -131,7 +138,8 @@ def propose(aligned, args, runner=None):
     else:
         process = EDITORS[method]
     for name in DRAFTS.get(method, ()):
-        propose(aligned, argparse.Namespace(**{**vars(args), "method": name}), runner)
+        draft = argparse.Namespace(**{**vars(args), "method": name})
+        propose(aligned, draft, runner, withheld_by_stage=withheld_by_stage)
         paths[name] = args.out / name / "proposals.jsonl"
     stage = _stage(args, method, **paths)
     try:
@@ -161,6 +169,8 @@ def propose(aligned, args, runner=None):
         _publish(stage.out / "review.html", lambda path: reader.publish(path, page))
         raise WorkflowError(f"Incomplete edits. Inspect {method}/review.html and private receipts. "
                             "No complete proposal was produced. Use a new --out for another attempt.") from None
+    if withheld_by_stage is not None:
+        withheld_by_stage[method] = [item for row in rows for item in row.get("withheld", [])]
     return rows
 
 
@@ -189,7 +199,8 @@ def process(args, runner=None):
         raise WorkflowError("Inputs or model settings changed. Restore them or choose a new --out.") from None
     runner = runner or _resume
     aligned = _align(data, _stage(args, "alignment"), runner)
-    rows = propose(aligned, args, runner)
+    withheld_by_stage = {}
+    rows = propose(aligned, args, runner, withheld_by_stage=withheld_by_stage)
     records = continuity.inspect_versions(aligned, rows)
     counts = continuity.summarize(records)
     save(root / "continuity/continuity.jsonl", records)
@@ -198,7 +209,10 @@ def process(args, runner=None):
     term_counts = terminology.summarize(terms)
     save(root / "terminology/terminology.jsonl", terms)
     save(root / "terminology/summary.json", [term_counts])
-    withheld = [item for row in rows for item in row.get("withheld", [])]
+    # Keep earlier methods' immutable review files byte-identical on replay.
+    withheld = withheld_by_stage[args.method]
+    if args.method == "finish":
+        withheld = [dict(item, stage=name) for name, items in withheld_by_stage.items() for item in items]
     save(root / "withheld.jsonl", withheld)
     if counts["invalid"]:
         raise WorkflowError("Invalid structure. Inspect continuity/continuity.jsonl before proceeding.")
@@ -215,6 +229,8 @@ def process(args, runner=None):
     save(root / "summary.json", [result])
     result["terminology"] = term_counts
     result["withheld"] = len(withheld)
+    if args.method == "finish":
+        result["withheld_by_stage"] = {name: len(items) for name, items in withheld_by_stage.items()}
     save(root / "review.json", [result])
     if args.audit:
         stage = _stage(args, "audit")

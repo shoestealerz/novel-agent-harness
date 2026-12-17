@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import finish
 from inference import InferenceError
 from protocol import load
 import revise
@@ -32,12 +33,13 @@ class ChapterWorkflow(unittest.TestCase):
         self.fail_stage = None
         self.omit = False
         self.evidence = "灯火"
+        self.polish = [{"number": 2, "replacement": "Lamps shone.", "cue": "灯火"}]
         self.enterContext(patch("inference._exec", self.transcript))
 
     def transcript(self, args, prompt, schema, timeout):
         data = json.loads(prompt.rsplit("\n", 1)[-1])
         fields = json.loads(schema)["properties"]
-        stage = next(iter(fields))
+        stage = "finish" if prompt.startswith(finish.PROMPT) else next(iter(fields))
         self.calls.append(stage)
         if stage == self.fail_stage:
             raise InferenceError("Synthetic failure")
@@ -50,6 +52,8 @@ class ChapterWorkflow(unittest.TestCase):
             answer = {"readings": [
                 dict(id=card["id"], notes=[dict(cue=self.evidence, reading="灯光。")]) for card in data
             ]}
+        elif stage == "finish":
+            answer = {"edits": [dict(id=card["id"], corrections=self.polish) for card in data]}
         elif stage == "edits":
             properties = fields[stage]["items"]["properties"]
             if "changes" in properties:
@@ -126,7 +130,10 @@ class ChapterWorkflow(unittest.TestCase):
         self.invoke("anchored")
         self.assertEqual(self.calls, ["matches", "edits", "edits"])
         self.assertEqual(load(self.out / "review.json")[0]["withheld"], 1)
-        self.assertEqual(load(self.out / "withheld.jsonl")[0]["reason"], "unsupported_cue")
+        withheld, = load(self.out / "withheld.jsonl")
+        self.assertEqual(withheld["reason"], "unsupported_cue")
+        self.assertNotIn("stage", withheld)
+        self.assertNotIn("withheld_by_stage", load(self.out / "review.json")[0])
         self.assertEqual((self.out / "proposed.txt").read_bytes(), self.original.replace("dusk", "evening").encode())
         self.assertEqual(load(self.out / "terminology/summary.json")[0]["passages"], 1)
         self.invoke("anchored", "--audit")
@@ -136,6 +143,53 @@ class ChapterWorkflow(unittest.TestCase):
         self.invoke("anchored")
         self.assertIn(b"Lamplight.", (self.out / "proposed.txt").read_bytes())
         self.assertEqual(load(self.out / "review.json")[0]["withheld"], 0)
+
+    def test_finish_preserves_each_withheld_suggestion_for_the_same_paragraph(self):
+        self.evidence = "无据"
+        self.polish[0]["replacement"] = "“Lights!”"
+        self.invoke("finish")
+        self.assertEqual(self.calls, ["matches", "edits", "edits", "finish"])
+        queue = load(self.out / "withheld.jsonl")
+        self.assertEqual([r["stage"] for r in queue], ["anchored", "finish"])
+        self.assertEqual([r["paragraph"] for r in queue], [2, 2])
+        self.assertEqual(queue[0]["reason"], "unsupported_cue")
+        self.assertTrue(queue[1]["quotation_change"])
+        for row in queue:
+            stage = row["stage"]
+            proposal, = load(self.out / stage / "proposals.jsonl")
+            self.assertEqual(row, dict(proposal["withheld"][0], stage=stage))
+        report, = load(self.out / "review.json")
+        self.assertEqual(report["withheld"], 2)
+        self.assertEqual(report["withheld_by_stage"], {"economy": 0, "anchored": 1, "finish": 1})
+        self.assertEqual((self.out / "proposed.txt").read_bytes(), self.original.replace("dusk", "evening").encode())
+        self.invoke("finish", "--audit")
+        self.assertEqual(self.calls, ["matches", "edits", "edits", "finish", "reviews"])
+        self.assertEqual(load(self.out / "withheld.jsonl"), queue)
+
+    def test_finish_retries_only_the_final_stage(self):
+        self.fail_stage = "finish"
+        self.invoke("finish", error="--retry-failed")
+        self.assertFalse((self.out / "proposed.txt").exists())
+        self.fail_stage = None
+        self.invoke("finish", "--retry-failed", "1")
+        self.invoke("finish", "--retry-failed", "1")
+        self.assertEqual(self.calls, ["matches", "edits", "edits", "finish", "finish"])
+        self.assertEqual(load(self.out / "anchored/proposals.jsonl")[0]["english"][1], "Lamplight.")
+        self.assertEqual(load(self.out / "finish/usage.json")[0]["failed_attempts"], 1)
+        self.assertIn(b"Lamps shone.", (self.out / "proposed.txt").read_bytes())
+        self.assertEqual((self.out / "withheld.jsonl").read_bytes(), b"")
+
+    def test_finish_can_keep_an_earlier_change_and_apply_a_sibling(self):
+        self.polish = [
+            {"number": 1, "replacement": "Evening fell.", "cue": "黄昏"},
+            {"number": 2, "replacement": "Darkness.", "cue": "无据"},
+        ]
+        self.invoke("finish")
+        final, = load(self.out / "finish/proposals.jsonl")
+        self.assertEqual(final["english"], ["Evening fell.", "Lamplight."])
+        withheld, = load(self.out / "withheld.jsonl")
+        self.assertEqual(withheld["stage"], "finish")
+        self.assertTrue(withheld["unsupported"])
 
     def test_scene_retry_reuses_interpretation(self):
         self.fail_stage = "edits"
