@@ -46,10 +46,12 @@ export WRITER_BENCH_BASE_URL=http://127.0.0.1:18238/v1
 export WRITER_BENCH_MODEL=default_model
 export WRITER_BENCH_MAX_TOKENS=1024
 model=mlx-community/Qwen3-4B-Instruct-2507-4bit@50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b
-node --experimental-strip-types src/translation/baseline-run.ts \
+NO_PROXY='127.0.0.1,[::1]' no_proxy='127.0.0.1,[::1]' node --experimental-strip-types src/translation/baseline-run.ts \
   --suite "$study/fixtures/smoke.jsonl" --out "$private/direct" \
   --strategy direct --model-id "$model"
 ```
+
+The inline proxy exclusions apply only to that command. Keep them on all model and reviewer invocations when using a proxy-enabled Node environment. Confirm that the server runs inference locally.
 
 Use the actual loaded model revision for `--model-id`. The runner records the supplied identity and cannot verify a server's weights. Greedy decoding uses temperature zero. The direct control gets an explicit literary editing brief, the same English and the same source evidence available to the candidate. The model returns plain English, one paragraph per line. Blank separators and edge whitespace are ignored. Empty or truncated completions get empty scored output. Wrong paragraph counts retain the text for diagnostic scoring without proposing any mapped edits. The raw completion is kept separately.
 

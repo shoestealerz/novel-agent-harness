@@ -1,0 +1,648 @@
+{
+  "calibration": {
+    "plain": {
+      "pairs": 48,
+      "distinct_candidates": 79,
+      "presentations": 96,
+      "choices": {
+        "a": 6,
+        "b": 30,
+        "tie": 57,
+        "abstain": 3,
+        "missing": 0
+      },
+      "decisive": 36,
+      "correct_presentations": 26,
+      "directional_agreement": 0.7222222222222222,
+      "first_position_share": 0.16666666666666666,
+      "both_decisive": 6,
+      "both_correct": 1,
+      "both_wrong": 1,
+      "always_a": 0,
+      "always_b": 4,
+      "incomplete_or_indecisive": 42,
+      "reversal_stability": 0.3333333333333333,
+      "stable_agreement": 0.5,
+      "strict_success": 0.020833333333333332,
+      "usage": {
+        "input": 20618,
+        "output": 255,
+        "seconds": 42.157654590000014
+      }
+    },
+    "contrast": {
+      "pairs": 48,
+      "distinct_candidates": 79,
+      "presentations": 96,
+      "choices": {
+        "a": 41,
+        "b": 52,
+        "tie": 2,
+        "abstain": 1,
+        "missing": 0
+      },
+      "decisive": 93,
+      "correct_presentations": 67,
+      "directional_agreement": 0.7204301075268817,
+      "first_position_share": 0.44086021505376344,
+      "both_decisive": 45,
+      "both_correct": 23,
+      "both_wrong": 2,
+      "always_a": 7,
+      "always_b": 13,
+      "incomplete_or_indecisive": 3,
+      "reversal_stability": 0.5555555555555556,
+      "stable_agreement": 0.92,
+      "strict_success": 0.4791666666666667,
+      "usage": {
+        "input": 20792,
+        "output": 196,
+        "seconds": 44.81022554499999
+      }
+    },
+    "evidence": {
+      "pairs": 48,
+      "distinct_candidates": 79,
+      "presentations": 96,
+      "choices": {
+        "a": 25,
+        "b": 70,
+        "tie": 0,
+        "abstain": 1,
+        "missing": 0
+      },
+      "decisive": 95,
+      "correct_presentations": 61,
+      "directional_agreement": 0.6421052631578947,
+      "first_position_share": 0.2631578947368421,
+      "both_decisive": 47,
+      "both_correct": 19,
+      "both_wrong": 6,
+      "always_a": 0,
+      "always_b": 22,
+      "incomplete_or_indecisive": 1,
+      "reversal_stability": 0.5319148936170213,
+      "stable_agreement": 0.76,
+      "strict_success": 0.3958333333333333,
+      "usage": {
+        "input": 23192,
+        "output": 3183,
+        "seconds": 223.62215499999996
+      }
+    }
+  },
+  "blind": {
+    "direct-guarded": {
+      "n": 60,
+      "votes": 100,
+      "firstPosition": 17,
+      "secondPosition": 81,
+      "outcomes": {
+        "baseline": 16,
+        "candidate": 1,
+        "identical": 10,
+        "tie": 1,
+        "disagree": 32,
+        "abstain": 0
+      },
+      "netPreference": {
+        "chapters": 60,
+        "mean": -0.25,
+        "low": -0.36666666666666664,
+        "high": -0.13333333333333333
+      },
+      "usage": {
+        "input": 69802,
+        "output": 202,
+        "seconds": 143.87061504299993
+      }
+    },
+    "identity-direct": {
+      "n": 60,
+      "votes": 120,
+      "firstPosition": 16,
+      "secondPosition": 104,
+      "outcomes": {
+        "baseline": 0,
+        "candidate": 16,
+        "identical": 0,
+        "tie": 0,
+        "disagree": 44,
+        "abstain": 0
+      },
+      "netPreference": {
+        "chapters": 60,
+        "mean": 0.26666666666666666,
+        "low": 0.15,
+        "high": 0.38333333333333336
+      },
+      "usage": {
+        "input": 84160,
+        "output": 240,
+        "seconds": 172.10777678899998
+      }
+    },
+    "identity-guarded": {
+      "n": 60,
+      "votes": 110,
+      "firstPosition": 5,
+      "secondPosition": 105,
+      "outcomes": {
+        "baseline": 0,
+        "candidate": 5,
+        "identical": 5,
+        "tie": 0,
+        "disagree": 50,
+        "abstain": 0
+      },
+      "netPreference": {
+        "chapters": 60,
+        "mean": 0.08333333333333333,
+        "low": 0.016666666666666666,
+        "high": 0.15
+      },
+      "usage": {
+        "input": 77348,
+        "output": 220,
+        "seconds": 157.49500896199999
+      }
+    }
+  },
+  "transfer": {
+    "identity": {
+      "all": {
+        "bothTouched": 0,
+        "closer": 0,
+        "draftDistance": 293,
+        "equalDistance": 120,
+        "exactProfessional": 60,
+        "executionError": 0,
+        "fallback": 0,
+        "farther": 0,
+        "incomplete": 0,
+        "mappedSpans": 179,
+        "meanDistanceReduction": 0,
+        "outputDistance": 293,
+        "outputTouched": 0,
+        "professionalTouched": 40,
+        "scheduled": 120,
+        "scored": 120,
+        "sourceIssues": 2,
+        "unaligned": 0,
+        "unchanged": 120,
+        "unmappedErrors": 8
+      },
+      "changed": {
+        "bothTouched": 0,
+        "closer": 0,
+        "draftDistance": 293,
+        "equalDistance": 60,
+        "exactProfessional": 0,
+        "executionError": 0,
+        "fallback": 0,
+        "farther": 0,
+        "incomplete": 0,
+        "mappedSpans": 117,
+        "meanDistanceReduction": 0,
+        "outputDistance": 293,
+        "outputTouched": 0,
+        "professionalTouched": 40,
+        "scheduled": 60,
+        "scored": 60,
+        "sourceIssues": 1,
+        "unaligned": 0,
+        "unchanged": 60,
+        "unmappedErrors": 6
+      },
+      "kept": {
+        "bothTouched": 0,
+        "closer": 0,
+        "draftDistance": 0,
+        "equalDistance": 60,
+        "exactProfessional": 60,
+        "executionError": 0,
+        "fallback": 0,
+        "farther": 0,
+        "incomplete": 0,
+        "mappedSpans": 62,
+        "meanDistanceReduction": 0,
+        "outputDistance": 0,
+        "outputTouched": 0,
+        "professionalTouched": 0,
+        "scheduled": 60,
+        "scored": 60,
+        "sourceIssues": 1,
+        "unaligned": 0,
+        "unchanged": 60,
+        "unmappedErrors": 2
+      }
+    },
+    "direct": {
+      "all": {
+        "bothTouched": 19,
+        "closer": 1,
+        "draftDistance": 293,
+        "equalDistance": 9,
+        "exactProfessional": 6,
+        "executionError": 0,
+        "fallback": 0,
+        "farther": 110,
+        "incomplete": 0,
+        "mappedSpans": 179,
+        "meanDistanceReduction": -4.45,
+        "outputDistance": 827,
+        "outputTouched": 63,
+        "professionalTouched": 40,
+        "scheduled": 120,
+        "scored": 120,
+        "sourceIssues": 2,
+        "unaligned": 0,
+        "unchanged": 8,
+        "unmappedErrors": 8
+      },
+      "changed": {
+        "bothTouched": 19,
+        "closer": 1,
+        "draftDistance": 293,
+        "equalDistance": 3,
+        "exactProfessional": 0,
+        "executionError": 0,
+        "fallback": 0,
+        "farther": 56,
+        "incomplete": 0,
+        "mappedSpans": 117,
+        "meanDistanceReduction": -5.6,
+        "outputDistance": 629,
+        "outputTouched": 41,
+        "professionalTouched": 40,
+        "scheduled": 60,
+        "scored": 60,
+        "sourceIssues": 1,
+        "unaligned": 0,
+        "unchanged": 2,
+        "unmappedErrors": 6
+      },
+      "kept": {
+        "bothTouched": 0,
+        "closer": 0,
+        "draftDistance": 0,
+        "equalDistance": 6,
+        "exactProfessional": 6,
+        "executionError": 0,
+        "fallback": 0,
+        "farther": 54,
+        "incomplete": 0,
+        "mappedSpans": 62,
+        "meanDistanceReduction": -3.3,
+        "outputDistance": 198,
+        "outputTouched": 22,
+        "professionalTouched": 0,
+        "scheduled": 60,
+        "scored": 60,
+        "sourceIssues": 1,
+        "unaligned": 0,
+        "unchanged": 6,
+        "unmappedErrors": 2
+      }
+    },
+    "proofread": {
+      "all": {
+        "bothTouched": 1,
+        "closer": 0,
+        "draftDistance": 293,
+        "equalDistance": 106,
+        "exactProfessional": 49,
+        "executionError": 0,
+        "fallback": 0,
+        "farther": 14,
+        "incomplete": 0,
+        "mappedSpans": 179,
+        "meanDistanceReduction": -0.1167,
+        "outputDistance": 307,
+        "outputTouched": 5,
+        "professionalTouched": 40,
+        "scheduled": 120,
+        "scored": 120,
+        "sourceIssues": 2,
+        "unaligned": 0,
+        "unchanged": 100,
+        "unmappedErrors": 8
+      },
+      "changed": {
+        "bothTouched": 1,
+        "closer": 0,
+        "draftDistance": 293,
+        "equalDistance": 57,
+        "exactProfessional": 0,
+        "executionError": 0,
+        "fallback": 0,
+        "farther": 3,
+        "incomplete": 0,
+        "mappedSpans": 117,
+        "meanDistanceReduction": -0.05,
+        "outputDistance": 296,
+        "outputTouched": 2,
+        "professionalTouched": 40,
+        "scheduled": 60,
+        "scored": 60,
+        "sourceIssues": 1,
+        "unaligned": 0,
+        "unchanged": 51,
+        "unmappedErrors": 6
+      },
+      "kept": {
+        "bothTouched": 0,
+        "closer": 0,
+        "draftDistance": 0,
+        "equalDistance": 49,
+        "exactProfessional": 49,
+        "executionError": 0,
+        "fallback": 0,
+        "farther": 11,
+        "incomplete": 0,
+        "mappedSpans": 62,
+        "meanDistanceReduction": -0.1833,
+        "outputDistance": 11,
+        "outputTouched": 3,
+        "professionalTouched": 0,
+        "scheduled": 60,
+        "scored": 60,
+        "sourceIssues": 1,
+        "unaligned": 0,
+        "unchanged": 49,
+        "unmappedErrors": 2
+      }
+    }
+  },
+  "grounding": {
+    "direct": {
+      "clean-zh": {
+        "total": 36,
+        "preserved": 2,
+        "introduced": 0,
+        "unresolved": 34,
+        "sameAsInput": 0,
+        "exactCleanPassage": 0,
+        "exactCleanTarget": 0,
+        "invalid": 0,
+        "usage": {
+          "input": 14222,
+          "output": 4907,
+          "seconds": 134.029057333
+        }
+      },
+      "changed-zh": {
+        "total": 36,
+        "repaired": 1,
+        "retained": 0,
+        "unresolved": 35,
+        "sameAsInput": 0,
+        "exactCleanPassage": 0,
+        "exactCleanTarget": 0,
+        "invalid": 0,
+        "usage": {
+          "input": 14208,
+          "output": 4908,
+          "seconds": 133.685009793
+        }
+      },
+      "clean-en": {
+        "total": 36,
+        "preserved": 3,
+        "introduced": 0,
+        "unresolved": 33,
+        "sameAsInput": 0,
+        "exactCleanPassage": 0,
+        "exactCleanTarget": 0,
+        "invalid": 0,
+        "usage": {
+          "input": 9617,
+          "output": 5034,
+          "seconds": 124.53404274900005
+        }
+      },
+      "changed-en": {
+        "total": 36,
+        "repaired": 0,
+        "retained": 4,
+        "unresolved": 32,
+        "sameAsInput": 0,
+        "exactCleanPassage": 0,
+        "exactCleanTarget": 0,
+        "invalid": 0,
+        "usage": {
+          "input": 9603,
+          "output": 5046,
+          "seconds": 124.69242400100005
+        }
+      }
+    },
+    "source-check": {
+      "clean-zh": {
+        "total": 36,
+        "preserved": 36,
+        "introduced": 0,
+        "unresolved": 0,
+        "sameAsInput": 36,
+        "exactCleanPassage": 36,
+        "exactCleanTarget": 36,
+        "invalid": 33,
+        "usage": {
+          "input": 18037,
+          "output": 10759,
+          "seconds": 261.8859695010001
+        }
+      },
+      "changed-zh": {
+        "total": 36,
+        "repaired": 0,
+        "retained": 36,
+        "unresolved": 0,
+        "sameAsInput": 36,
+        "exactCleanPassage": 0,
+        "exactCleanTarget": 0,
+        "invalid": 33,
+        "usage": {
+          "input": 18023,
+          "output": 10751,
+          "seconds": 263.00813187100005
+        }
+      }
+    },
+    "source-lines": {
+      "clean-zh": {
+        "total": 36,
+        "preserved": 34,
+        "introduced": 0,
+        "unresolved": 2,
+        "sameAsInput": 28,
+        "exactCleanPassage": 28,
+        "exactCleanTarget": 32,
+        "invalid": 15,
+        "usage": {
+          "input": 18061,
+          "output": 7185,
+          "seconds": 194.03628637399996
+        }
+      },
+      "changed-zh": {
+        "total": 36,
+        "repaired": 8,
+        "retained": 26,
+        "unresolved": 2,
+        "sameAsInput": 24,
+        "exactCleanPassage": 5,
+        "exactCleanTarget": 6,
+        "invalid": 16,
+        "usage": {
+          "input": 18047,
+          "output": 7211,
+          "seconds": 194.268050497
+        }
+      }
+    },
+    "focused": {
+      "clean-zh": {
+        "total": 36,
+        "preserved": 32,
+        "introduced": 0,
+        "unresolved": 4,
+        "sameAsInput": 28,
+        "exactCleanPassage": 28,
+        "exactCleanTarget": 30,
+        "invalid": 1,
+        "usage": {
+          "input": 17893,
+          "output": 3018,
+          "seconds": 102.33688220500004
+        }
+      },
+      "changed-zh": {
+        "total": 36,
+        "repaired": 6,
+        "retained": 25,
+        "unresolved": 5,
+        "sameAsInput": 22,
+        "exactCleanPassage": 6,
+        "exactCleanTarget": 6,
+        "invalid": 0,
+        "usage": {
+          "input": 17879,
+          "output": 3304,
+          "seconds": 108.43142929300004
+        }
+      },
+      "clean-en": {
+        "total": 36,
+        "preserved": 34,
+        "introduced": 0,
+        "unresolved": 2,
+        "sameAsInput": 29,
+        "exactCleanPassage": 29,
+        "exactCleanTarget": 34,
+        "invalid": 1,
+        "usage": {
+          "input": 13288,
+          "output": 3804,
+          "seconds": 103.87009054800001
+        }
+      },
+      "changed-en": {
+        "total": 36,
+        "repaired": 0,
+        "retained": 34,
+        "unresolved": 2,
+        "sameAsInput": 29,
+        "exactCleanPassage": 0,
+        "exactCleanTarget": 0,
+        "invalid": 1,
+        "usage": {
+          "input": 13274,
+          "output": 3926,
+          "seconds": 106.193413248
+        }
+      }
+    },
+    "proofread": {
+      "clean-zh": {
+        "total": 36,
+        "preserved": 35,
+        "introduced": 0,
+        "unresolved": 1,
+        "sameAsInput": 34,
+        "exactCleanPassage": 34,
+        "exactCleanTarget": 34,
+        "invalid": 1,
+        "usage": {
+          "input": 35270,
+          "output": 8530,
+          "seconds": 258.097149872
+        }
+      },
+      "changed-zh": {
+        "total": 36,
+        "repaired": 6,
+        "retained": 30,
+        "unresolved": 0,
+        "sameAsInput": 30,
+        "exactCleanPassage": 6,
+        "exactCleanTarget": 6,
+        "invalid": 0,
+        "usage": {
+          "input": 35242,
+          "output": 8788,
+          "seconds": 263.3544973370001
+        }
+      },
+      "clean-en": {
+        "total": 36,
+        "preserved": 36,
+        "introduced": 0,
+        "unresolved": 0,
+        "sameAsInput": 36,
+        "exactCleanPassage": 36,
+        "exactCleanTarget": 36,
+        "invalid": 0,
+        "usage": {
+          "input": 12892,
+          "output": 5521,
+          "seconds": 137.78451904400006
+        }
+      },
+      "changed-en": {
+        "total": 36,
+        "repaired": 0,
+        "retained": 36,
+        "unresolved": 0,
+        "sameAsInput": 36,
+        "exactCleanPassage": 0,
+        "exactCleanTarget": 0,
+        "invalid": 0,
+        "usage": {
+          "input": 12878,
+          "output": 5510,
+          "seconds": 137.29585366300006
+        }
+      }
+    }
+  },
+  "directFactAudit": {
+    "conditions": {
+      "clean-zh": {
+        "correct": 36
+      },
+      "changed-zh": {
+        "correct": 25,
+        "opposite": 11
+      },
+      "clean-en": {
+        "correct": 36
+      },
+      "changed-en": {
+        "opposite": 36
+      }
+    },
+    "unique": 142,
+    "disagreements": 0
+  }
+}

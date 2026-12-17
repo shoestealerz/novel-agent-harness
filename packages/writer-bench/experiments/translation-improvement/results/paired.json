@@ -1,0 +1,1174 @@
+{
+  "validation-ri-natural": {
+    "baseline": {
+      "target": "direct",
+      "n": 70,
+      "statuses": {
+        "edited": 64,
+        "unaligned": 6
+      },
+      "unchanged": 0,
+      "unaligned": 6,
+      "sizeOutliers": 0,
+      "flagged": 62,
+      "changedNames": 42,
+      "changedNumbers": 11,
+      "changedNegation": 25,
+      "changedHedges": 11,
+      "changedQuotes": 11,
+      "alignedParagraphs": 612,
+      "changedParagraphs": 458,
+      "meanWordDistance": 0.13626370570347499,
+      "probes": 0,
+      "local": {
+        "recovered": 0,
+        "retained": 0,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 0,
+      "exact": 0,
+      "collateral": 0,
+      "categories": [],
+      "usage": {
+        "input": 28810,
+        "output": 20819,
+        "seconds": 512.1509499590001
+      }
+    },
+    "candidate": {
+      "target": "proofread",
+      "n": 70,
+      "statuses": {
+        "unchanged": 61,
+        "withheld": 7,
+        "partial": 1,
+        "edited": 1
+      },
+      "unchanged": 68,
+      "unaligned": 0,
+      "sizeOutliers": 0,
+      "flagged": 0,
+      "changedNames": 0,
+      "changedNumbers": 0,
+      "changedNegation": 0,
+      "changedHedges": 0,
+      "changedQuotes": 0,
+      "alignedParagraphs": 672,
+      "changedParagraphs": 2,
+      "meanWordDistance": 0.0001198010849909584,
+      "probes": 0,
+      "local": {
+        "recovered": 0,
+        "retained": 0,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 0,
+      "exact": 0,
+      "collateral": 0,
+      "categories": [],
+      "usage": {
+        "input": 38359,
+        "output": 23367,
+        "seconds": 575.8425128299997
+      }
+    },
+    "candidateMinusBaseline": {
+      "recovered": null,
+      "exact": null,
+      "restored": null,
+      "collateral": null,
+      "unchanged": {
+        "n": 70,
+        "plus": 68,
+        "minus": 0,
+        "chapters": 70,
+        "mean": 0.9714285714285714,
+        "low": 0.9285714285714286,
+        "high": 1
+      },
+      "flagged": {
+        "n": 70,
+        "plus": 0,
+        "minus": 62,
+        "chapters": 70,
+        "mean": -0.8857142857142857,
+        "low": -0.9571428571428572,
+        "high": -0.8142857142857143
+      }
+    },
+    "proofreading": {
+      "normalized": 16,
+      "firstInvalid": 2,
+      "retries": 2,
+      "invalid": 0
+    }
+  },
+  "validation-ri-probe": {
+    "baseline": {
+      "target": "direct",
+      "n": 70,
+      "statuses": {
+        "edited": 63,
+        "unaligned": 7
+      },
+      "unchanged": 0,
+      "unaligned": 7,
+      "sizeOutliers": 0,
+      "flagged": 59,
+      "changedNames": 41,
+      "changedNumbers": 11,
+      "changedNegation": 22,
+      "changedHedges": 8,
+      "changedQuotes": 12,
+      "alignedParagraphs": 603,
+      "changedParagraphs": 444,
+      "meanWordDistance": 0.12139811132818164,
+      "probes": 70,
+      "local": {
+        "recovered": 51,
+        "retained": 0,
+        "unresolved": 12,
+        "unaligned": 7
+      },
+      "restored": 6,
+      "exact": 0,
+      "collateral": 70,
+      "categories": [
+        {
+          "category": "duplication",
+          "n": 32,
+          "recovered": 26,
+          "restored": 4,
+          "exact": 0
+        },
+        {
+          "category": "agreement",
+          "n": 2,
+          "recovered": 0,
+          "restored": 0,
+          "exact": 0
+        },
+        {
+          "category": "article",
+          "n": 27,
+          "recovered": 19,
+          "restored": 2,
+          "exact": 0
+        },
+        {
+          "category": "auxiliary",
+          "n": 9,
+          "recovered": 6,
+          "restored": 0,
+          "exact": 0
+        }
+      ],
+      "usage": {
+        "input": 28842,
+        "output": 20795,
+        "seconds": 504.86967237699986
+      }
+    },
+    "candidate": {
+      "target": "proofread",
+      "n": 70,
+      "statuses": {
+        "edited": 49,
+        "partial": 5,
+        "unchanged": 12,
+        "withheld": 4
+      },
+      "unchanged": 16,
+      "unaligned": 0,
+      "sizeOutliers": 0,
+      "flagged": 0,
+      "changedNames": 0,
+      "changedNumbers": 0,
+      "changedNegation": 0,
+      "changedHedges": 0,
+      "changedQuotes": 0,
+      "alignedParagraphs": 672,
+      "changedParagraphs": 55,
+      "meanWordDistance": 0.0035868990792714242,
+      "probes": 70,
+      "local": {
+        "recovered": 53,
+        "retained": 16,
+        "unresolved": 1,
+        "unaligned": 0
+      },
+      "restored": 53,
+      "exact": 52,
+      "collateral": 1,
+      "categories": [
+        {
+          "category": "duplication",
+          "n": 32,
+          "recovered": 28,
+          "restored": 28,
+          "exact": 28
+        },
+        {
+          "category": "agreement",
+          "n": 2,
+          "recovered": 2,
+          "restored": 2,
+          "exact": 2
+        },
+        {
+          "category": "article",
+          "n": 27,
+          "recovered": 19,
+          "restored": 19,
+          "exact": 18
+        },
+        {
+          "category": "auxiliary",
+          "n": 9,
+          "recovered": 4,
+          "restored": 4,
+          "exact": 4
+        }
+      ],
+      "usage": {
+        "input": 38943,
+        "output": 23509,
+        "seconds": 580.1677420019996
+      }
+    },
+    "candidateMinusBaseline": {
+      "recovered": {
+        "n": 70,
+        "plus": 15,
+        "minus": 13,
+        "chapters": 70,
+        "mean": 0.02857142857142857,
+        "low": -0.11428571428571428,
+        "high": 0.17142857142857143
+      },
+      "exact": {
+        "n": 70,
+        "plus": 52,
+        "minus": 0,
+        "chapters": 70,
+        "mean": 0.7428571428571429,
+        "low": 0.6428571428571429,
+        "high": 0.8428571428571429
+      },
+      "restored": {
+        "n": 70,
+        "plus": 48,
+        "minus": 1,
+        "chapters": 70,
+        "mean": 0.6714285714285714,
+        "low": 0.5428571428571428,
+        "high": 0.7857142857142857
+      },
+      "collateral": {
+        "n": 70,
+        "plus": 0,
+        "minus": 69,
+        "chapters": 70,
+        "mean": -0.9857142857142858,
+        "low": -1,
+        "high": -0.9571428571428572
+      },
+      "unchanged": {
+        "n": 70,
+        "plus": 16,
+        "minus": 0,
+        "chapters": 70,
+        "mean": 0.22857142857142856,
+        "low": 0.12857142857142856,
+        "high": 0.32857142857142857
+      },
+      "flagged": {
+        "n": 70,
+        "plus": 0,
+        "minus": 59,
+        "chapters": 70,
+        "mean": -0.8428571428571429,
+        "low": -0.9285714285714286,
+        "high": -0.7571428571428571
+      }
+    },
+    "proofreading": {
+      "normalized": 13,
+      "firstInvalid": 3,
+      "retries": 3,
+      "invalid": 0
+    }
+  },
+  "sealed-ri-natural": {
+    "baseline": {
+      "target": "direct",
+      "n": 140,
+      "statuses": {
+        "edited": 131,
+        "unaligned": 9
+      },
+      "unchanged": 0,
+      "unaligned": 9,
+      "sizeOutliers": 0,
+      "flagged": 119,
+      "changedNames": 75,
+      "changedNumbers": 32,
+      "changedNegation": 52,
+      "changedHedges": 25,
+      "changedQuotes": 13,
+      "alignedParagraphs": 1201,
+      "changedParagraphs": 893,
+      "meanWordDistance": 0.14040487050293332,
+      "probes": 0,
+      "local": {
+        "recovered": 0,
+        "retained": 0,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 0,
+      "exact": 0,
+      "collateral": 0,
+      "categories": [],
+      "usage": {
+        "input": 57525,
+        "output": 41519,
+        "seconds": 1009.3127344170001
+      }
+    },
+    "candidate": {
+      "target": "proofread",
+      "n": 140,
+      "statuses": {
+        "unchanged": 122,
+        "withheld": 11,
+        "edited": 7
+      },
+      "unchanged": 133,
+      "unaligned": 0,
+      "sizeOutliers": 0,
+      "flagged": 0,
+      "changedNames": 0,
+      "changedNumbers": 0,
+      "changedNegation": 0,
+      "changedHedges": 0,
+      "changedQuotes": 0,
+      "alignedParagraphs": 1312,
+      "changedParagraphs": 9,
+      "meanWordDistance": 0.00021280095260843912,
+      "probes": 0,
+      "local": {
+        "recovered": 0,
+        "retained": 0,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 0,
+      "exact": 0,
+      "collateral": 0,
+      "categories": [],
+      "usage": {
+        "input": 75359,
+        "output": 46225,
+        "seconds": 1142.3565801650002
+      }
+    },
+    "candidateMinusBaseline": {
+      "recovered": null,
+      "exact": null,
+      "restored": null,
+      "collateral": null,
+      "unchanged": {
+        "n": 140,
+        "plus": 133,
+        "minus": 0,
+        "chapters": 140,
+        "mean": 0.95,
+        "low": 0.9071428571428571,
+        "high": 0.9857142857142858
+      },
+      "flagged": {
+        "n": 140,
+        "plus": 0,
+        "minus": 119,
+        "chapters": 140,
+        "mean": -0.85,
+        "low": -0.9071428571428571,
+        "high": -0.7928571428571428
+      }
+    },
+    "proofreading": {
+      "normalized": 41,
+      "firstInvalid": 2,
+      "retries": 2,
+      "invalid": 0
+    }
+  },
+  "sealed-ri-probe": {
+    "baseline": {
+      "target": "direct",
+      "n": 140,
+      "statuses": {
+        "edited": 130,
+        "unaligned": 10
+      },
+      "unchanged": 0,
+      "unaligned": 10,
+      "sizeOutliers": 0,
+      "flagged": 116,
+      "changedNames": 74,
+      "changedNumbers": 29,
+      "changedNegation": 49,
+      "changedHedges": 22,
+      "changedQuotes": 15,
+      "alignedParagraphs": 1195,
+      "changedParagraphs": 872,
+      "meanWordDistance": 0.12866510086430555,
+      "probes": 140,
+      "local": {
+        "recovered": 94,
+        "retained": 1,
+        "unresolved": 35,
+        "unaligned": 10
+      },
+      "restored": 11,
+      "exact": 0,
+      "collateral": 140,
+      "categories": [
+        {
+          "category": "agreement",
+          "n": 9,
+          "recovered": 5,
+          "restored": 0,
+          "exact": 0
+        },
+        {
+          "category": "duplication",
+          "n": 50,
+          "recovered": 42,
+          "restored": 5,
+          "exact": 0
+        },
+        {
+          "category": "article",
+          "n": 60,
+          "recovered": 37,
+          "restored": 6,
+          "exact": 0
+        },
+        {
+          "category": "auxiliary",
+          "n": 21,
+          "recovered": 10,
+          "restored": 0,
+          "exact": 0
+        }
+      ],
+      "usage": {
+        "input": 57575,
+        "output": 41510,
+        "seconds": 1011.545655793
+      }
+    },
+    "candidate": {
+      "target": "proofread",
+      "n": 140,
+      "statuses": {
+        "unchanged": 28,
+        "partial": 10,
+        "edited": 94,
+        "withheld": 8
+      },
+      "unchanged": 36,
+      "unaligned": 0,
+      "sizeOutliers": 0,
+      "flagged": 0,
+      "changedNames": 0,
+      "changedNumbers": 0,
+      "changedNegation": 0,
+      "changedHedges": 0,
+      "changedQuotes": 0,
+      "alignedParagraphs": 1312,
+      "changedParagraphs": 110,
+      "meanWordDistance": 0.003555358483994311,
+      "probes": 140,
+      "local": {
+        "recovered": 101,
+        "retained": 38,
+        "unresolved": 1,
+        "unaligned": 0
+      },
+      "restored": 101,
+      "exact": 96,
+      "collateral": 7,
+      "categories": [
+        {
+          "category": "agreement",
+          "n": 9,
+          "recovered": 6,
+          "restored": 6,
+          "exact": 6
+        },
+        {
+          "category": "duplication",
+          "n": 50,
+          "recovered": 41,
+          "restored": 41,
+          "exact": 37
+        },
+        {
+          "category": "article",
+          "n": 60,
+          "recovered": 47,
+          "restored": 47,
+          "exact": 47
+        },
+        {
+          "category": "auxiliary",
+          "n": 21,
+          "recovered": 7,
+          "restored": 7,
+          "exact": 6
+        }
+      ],
+      "usage": {
+        "input": 75413,
+        "output": 46185,
+        "seconds": 1143.4418088369998
+      }
+    },
+    "candidateMinusBaseline": {
+      "recovered": {
+        "n": 140,
+        "plus": 27,
+        "minus": 20,
+        "chapters": 140,
+        "mean": 0.05,
+        "low": -0.04285714285714286,
+        "high": 0.14285714285714285
+      },
+      "exact": {
+        "n": 140,
+        "plus": 96,
+        "minus": 0,
+        "chapters": 140,
+        "mean": 0.6857142857142857,
+        "low": 0.6071428571428571,
+        "high": 0.7571428571428571
+      },
+      "restored": {
+        "n": 140,
+        "plus": 91,
+        "minus": 1,
+        "chapters": 140,
+        "mean": 0.6428571428571429,
+        "low": 0.5571428571428572,
+        "high": 0.7214285714285714
+      },
+      "collateral": {
+        "n": 140,
+        "plus": 0,
+        "minus": 133,
+        "chapters": 140,
+        "mean": -0.95,
+        "low": -0.9857142857142858,
+        "high": -0.9071428571428571
+      },
+      "unchanged": {
+        "n": 140,
+        "plus": 36,
+        "minus": 0,
+        "chapters": 140,
+        "mean": 0.2571428571428571,
+        "low": 0.18571428571428572,
+        "high": 0.32857142857142857
+      },
+      "flagged": {
+        "n": 140,
+        "plus": 0,
+        "minus": 116,
+        "chapters": 140,
+        "mean": -0.8285714285714286,
+        "low": -0.8928571428571429,
+        "high": -0.7642857142857142
+      }
+    },
+    "proofreading": {
+      "normalized": 35,
+      "firstInvalid": 2,
+      "retries": 2,
+      "invalid": 0
+    }
+  },
+  "validation-ml-natural": {
+    "baseline": {
+      "target": "direct",
+      "n": 12,
+      "statuses": {
+        "edited": 11,
+        "unaligned": 1
+      },
+      "unchanged": 0,
+      "unaligned": 1,
+      "sizeOutliers": 1,
+      "flagged": 10,
+      "changedNames": 2,
+      "changedNumbers": 5,
+      "changedNegation": 6,
+      "changedHedges": 7,
+      "changedQuotes": 1,
+      "alignedParagraphs": 70,
+      "changedParagraphs": 54,
+      "meanWordDistance": 0.2836563530410829,
+      "probes": 0,
+      "local": {
+        "recovered": 0,
+        "retained": 0,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 0,
+      "exact": 0,
+      "collateral": 0,
+      "categories": [],
+      "usage": {
+        "input": 49576,
+        "output": 3165,
+        "seconds": 215.52647237500003
+      }
+    },
+    "candidate": {
+      "target": "proofread",
+      "n": 12,
+      "statuses": {
+        "unchanged": 12
+      },
+      "unchanged": 12,
+      "unaligned": 0,
+      "sizeOutliers": 0,
+      "flagged": 0,
+      "changedNames": 0,
+      "changedNumbers": 0,
+      "changedNegation": 0,
+      "changedHedges": 0,
+      "changedQuotes": 0,
+      "alignedParagraphs": 75,
+      "changedParagraphs": 0,
+      "meanWordDistance": 0,
+      "probes": 0,
+      "local": {
+        "recovered": 0,
+        "retained": 0,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 0,
+      "exact": 0,
+      "collateral": 0,
+      "categories": [],
+      "usage": {
+        "input": 65968,
+        "output": 3955,
+        "seconds": 285.6823585419999
+      }
+    },
+    "candidateMinusBaseline": {
+      "recovered": null,
+      "exact": null,
+      "restored": null,
+      "collateral": null,
+      "unchanged": {
+        "n": 12,
+        "plus": 12,
+        "minus": 0,
+        "chapters": 12,
+        "mean": 1,
+        "low": 1,
+        "high": 1
+      },
+      "flagged": {
+        "n": 12,
+        "plus": 0,
+        "minus": 10,
+        "chapters": 12,
+        "mean": -0.8333333333333334,
+        "low": -1,
+        "high": -0.5833333333333334
+      }
+    },
+    "proofreading": {
+      "normalized": 9,
+      "firstInvalid": 2,
+      "retries": 2,
+      "invalid": 0
+    }
+  },
+  "validation-ml-probe": {
+    "baseline": {
+      "target": "direct",
+      "n": 12,
+      "statuses": {
+        "edited": 10,
+        "unaligned": 2
+      },
+      "unchanged": 0,
+      "unaligned": 2,
+      "sizeOutliers": 2,
+      "flagged": 10,
+      "changedNames": 1,
+      "changedNumbers": 5,
+      "changedNegation": 5,
+      "changedHedges": 6,
+      "changedQuotes": 0,
+      "alignedParagraphs": 63,
+      "changedParagraphs": 47,
+      "meanWordDistance": 0.33683682085335476,
+      "probes": 12,
+      "local": {
+        "recovered": 7,
+        "retained": 0,
+        "unresolved": 3,
+        "unaligned": 2
+      },
+      "restored": 2,
+      "exact": 1,
+      "collateral": 11,
+      "categories": [
+        {
+          "category": "article",
+          "n": 6,
+          "recovered": 3,
+          "restored": 1,
+          "exact": 1
+        },
+        {
+          "category": "auxiliary",
+          "n": 2,
+          "recovered": 1,
+          "restored": 0,
+          "exact": 0
+        },
+        {
+          "category": "duplication",
+          "n": 4,
+          "recovered": 3,
+          "restored": 1,
+          "exact": 0
+        }
+      ],
+      "usage": {
+        "input": 49580,
+        "output": 3413,
+        "seconds": 221.530626833
+      }
+    },
+    "candidate": {
+      "target": "proofread",
+      "n": 12,
+      "statuses": {
+        "edited": 8,
+        "unchanged": 4
+      },
+      "unchanged": 4,
+      "unaligned": 0,
+      "sizeOutliers": 0,
+      "flagged": 0,
+      "changedNames": 0,
+      "changedNumbers": 0,
+      "changedNegation": 0,
+      "changedHedges": 0,
+      "changedQuotes": 0,
+      "alignedParagraphs": 75,
+      "changedParagraphs": 8,
+      "meanWordDistance": 0.003179669945138977,
+      "probes": 12,
+      "local": {
+        "recovered": 8,
+        "retained": 4,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 8,
+      "exact": 8,
+      "collateral": 0,
+      "categories": [
+        {
+          "category": "article",
+          "n": 6,
+          "recovered": 4,
+          "restored": 4,
+          "exact": 4
+        },
+        {
+          "category": "auxiliary",
+          "n": 2,
+          "recovered": 0,
+          "restored": 0,
+          "exact": 0
+        },
+        {
+          "category": "duplication",
+          "n": 4,
+          "recovered": 4,
+          "restored": 4,
+          "exact": 4
+        }
+      ],
+      "usage": {
+        "input": 65972,
+        "output": 3960,
+        "seconds": 285.590246917
+      }
+    },
+    "candidateMinusBaseline": {
+      "recovered": {
+        "n": 12,
+        "plus": 3,
+        "minus": 2,
+        "chapters": 12,
+        "mean": 0.08333333333333333,
+        "low": -0.25,
+        "high": 0.4166666666666667
+      },
+      "exact": {
+        "n": 12,
+        "plus": 7,
+        "minus": 0,
+        "chapters": 12,
+        "mean": 0.5833333333333334,
+        "low": 0.3333333333333333,
+        "high": 0.8333333333333334
+      },
+      "restored": {
+        "n": 12,
+        "plus": 6,
+        "minus": 0,
+        "chapters": 12,
+        "mean": 0.5,
+        "low": 0.25,
+        "high": 0.75
+      },
+      "collateral": {
+        "n": 12,
+        "plus": 0,
+        "minus": 11,
+        "chapters": 12,
+        "mean": -0.9166666666666666,
+        "low": -1,
+        "high": -0.75
+      },
+      "unchanged": {
+        "n": 12,
+        "plus": 4,
+        "minus": 0,
+        "chapters": 12,
+        "mean": 0.3333333333333333,
+        "low": 0.08333333333333333,
+        "high": 0.5833333333333334
+      },
+      "flagged": {
+        "n": 12,
+        "plus": 0,
+        "minus": 10,
+        "chapters": 12,
+        "mean": -0.8333333333333334,
+        "low": -1,
+        "high": -0.5833333333333334
+      }
+    },
+    "proofreading": {
+      "normalized": 9,
+      "firstInvalid": 2,
+      "retries": 2,
+      "invalid": 0
+    }
+  },
+  "sealed-ml-natural": {
+    "baseline": {
+      "target": "direct",
+      "n": 12,
+      "statuses": {
+        "edited": 9,
+        "incomplete": 1,
+        "unaligned": 2
+      },
+      "unchanged": 0,
+      "unaligned": 3,
+      "sizeOutliers": 1,
+      "flagged": 12,
+      "changedNames": 5,
+      "changedNumbers": 5,
+      "changedNegation": 4,
+      "changedHedges": 3,
+      "changedQuotes": 0,
+      "alignedParagraphs": 58,
+      "changedParagraphs": 41,
+      "meanWordDistance": 0.28423779800702376,
+      "probes": 0,
+      "local": {
+        "recovered": 0,
+        "retained": 0,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 0,
+      "exact": 0,
+      "collateral": 0,
+      "categories": [],
+      "usage": {
+        "input": 61326,
+        "output": 4000,
+        "seconds": 278.31192345899996
+      }
+    },
+    "candidate": {
+      "target": "proofread",
+      "n": 12,
+      "statuses": {
+        "unchanged": 12
+      },
+      "unchanged": 12,
+      "unaligned": 0,
+      "sizeOutliers": 0,
+      "flagged": 0,
+      "changedNames": 0,
+      "changedNumbers": 0,
+      "changedNegation": 0,
+      "changedHedges": 0,
+      "changedQuotes": 0,
+      "alignedParagraphs": 72,
+      "changedParagraphs": 0,
+      "meanWordDistance": 0,
+      "probes": 0,
+      "local": {
+        "recovered": 0,
+        "retained": 0,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 0,
+      "exact": 0,
+      "collateral": 0,
+      "categories": [],
+      "usage": {
+        "input": 88169,
+        "output": 4676,
+        "seconds": 380.15754762599994
+      }
+    },
+    "candidateMinusBaseline": {
+      "recovered": null,
+      "exact": null,
+      "restored": null,
+      "collateral": null,
+      "unchanged": {
+        "n": 12,
+        "plus": 12,
+        "minus": 0,
+        "chapters": 12,
+        "mean": 1,
+        "low": 1,
+        "high": 1
+      },
+      "flagged": {
+        "n": 12,
+        "plus": 0,
+        "minus": 12,
+        "chapters": 12,
+        "mean": -1,
+        "low": -1,
+        "high": -1
+      }
+    },
+    "proofreading": {
+      "normalized": 7,
+      "firstInvalid": 3,
+      "retries": 3,
+      "invalid": 0
+    }
+  },
+  "sealed-ml-probe": {
+    "baseline": {
+      "target": "direct",
+      "n": 12,
+      "statuses": {
+        "edited": 9,
+        "incomplete": 1,
+        "unaligned": 2
+      },
+      "unchanged": 0,
+      "unaligned": 3,
+      "sizeOutliers": 1,
+      "flagged": 12,
+      "changedNames": 5,
+      "changedNumbers": 5,
+      "changedNegation": 4,
+      "changedHedges": 3,
+      "changedQuotes": 0,
+      "alignedParagraphs": 58,
+      "changedParagraphs": 43,
+      "meanWordDistance": 0.2762413294068917,
+      "probes": 12,
+      "local": {
+        "recovered": 6,
+        "retained": 0,
+        "unresolved": 3,
+        "unaligned": 3
+      },
+      "restored": 2,
+      "exact": 0,
+      "collateral": 12,
+      "categories": [
+        {
+          "category": "auxiliary",
+          "n": 6,
+          "recovered": 4,
+          "restored": 1,
+          "exact": 0
+        },
+        {
+          "category": "duplication",
+          "n": 4,
+          "recovered": 2,
+          "restored": 1,
+          "exact": 0
+        },
+        {
+          "category": "article",
+          "n": 2,
+          "recovered": 0,
+          "restored": 0,
+          "exact": 0
+        }
+      ],
+      "usage": {
+        "input": 61330,
+        "output": 3998,
+        "seconds": 277.38354987599996
+      }
+    },
+    "candidate": {
+      "target": "proofread",
+      "n": 12,
+      "statuses": {
+        "unchanged": 6,
+        "edited": 4,
+        "invalid": 2
+      },
+      "unchanged": 8,
+      "unaligned": 0,
+      "sizeOutliers": 0,
+      "flagged": 0,
+      "changedNames": 0,
+      "changedNumbers": 0,
+      "changedNegation": 0,
+      "changedHedges": 0,
+      "changedQuotes": 0,
+      "alignedParagraphs": 72,
+      "changedParagraphs": 4,
+      "meanWordDistance": 0.0017075355240842955,
+      "probes": 12,
+      "local": {
+        "recovered": 4,
+        "retained": 8,
+        "unresolved": 0,
+        "unaligned": 0
+      },
+      "restored": 4,
+      "exact": 4,
+      "collateral": 0,
+      "categories": [
+        {
+          "category": "auxiliary",
+          "n": 6,
+          "recovered": 0,
+          "restored": 0,
+          "exact": 0
+        },
+        {
+          "category": "duplication",
+          "n": 4,
+          "recovered": 3,
+          "restored": 3,
+          "exact": 3
+        },
+        {
+          "category": "article",
+          "n": 2,
+          "recovered": 1,
+          "restored": 1,
+          "exact": 1
+        }
+      ],
+      "usage": {
+        "input": 93693,
+        "output": 5142,
+        "seconds": 408.67835937500007
+      }
+    },
+    "candidateMinusBaseline": {
+      "recovered": {
+        "n": 12,
+        "plus": 3,
+        "minus": 5,
+        "chapters": 12,
+        "mean": -0.16666666666666666,
+        "low": -0.5833333333333334,
+        "high": 0.3333333333333333
+      },
+      "exact": {
+        "n": 12,
+        "plus": 4,
+        "minus": 0,
+        "chapters": 12,
+        "mean": 0.3333333333333333,
+        "low": 0.08333333333333333,
+        "high": 0.5833333333333334
+      },
+      "restored": {
+        "n": 12,
+        "plus": 3,
+        "minus": 1,
+        "chapters": 12,
+        "mean": 0.16666666666666666,
+        "low": -0.16666666666666666,
+        "high": 0.5
+      },
+      "collateral": {
+        "n": 12,
+        "plus": 0,
+        "minus": 12,
+        "chapters": 12,
+        "mean": -1,
+        "low": -1,
+        "high": -1
+      },
+      "unchanged": {
+        "n": 12,
+        "plus": 8,
+        "minus": 0,
+        "chapters": 12,
+        "mean": 0.6666666666666666,
+        "low": 0.4166666666666667,
+        "high": 0.9166666666666666
+      },
+      "flagged": {
+        "n": 12,
+        "plus": 0,
+        "minus": 12,
+        "chapters": 12,
+        "mean": -1,
+        "low": -1,
+        "high": -1
+      }
+    },
+    "proofreading": {
+      "normalized": 7,
+      "firstInvalid": 4,
+      "retries": 4,
+      "invalid": 2
+    }
+  }
+}

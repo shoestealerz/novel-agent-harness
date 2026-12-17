@@ -6,6 +6,12 @@ Writer Harness Bench is a harness-neutral evaluation runner for long-form fictio
 
 The package is independent of OpenCode's runtime. A target is any command that accepts one JSON request on stdin and returns one JSON response on stdout. This makes raw model wrappers, generic agents, writer agents, and competing harnesses directly comparable.
 
+## Editing translated fiction
+
+Use [the local chapter command](experiments/translation-improvement/USAGE.md) to propose corrections to an English draft, optionally with Chinese evidence. It creates a separate copy and an offline comparison. Review the changes before adopting them.
+
+The [translation study](experiments/translation-improvement/README.md) compares direct editing and conservative proofreading with the same model. The [held-out results](experiments/translation-improvement/RESULTS.md) show a large gain on exact restoration of planted errors, along with missed faults and harmful changes to unaltered text. This experimental command is separate from the released Writer jobs.
+
 ## What is included
 
 - A versioned JSONL task format for explanation, diagnosis, brainstorming, planning, revision, story-state synchronization, generation, and translation.

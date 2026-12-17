@@ -1,0 +1,787 @@
+{
+  "english": [
+    {
+      "target": "direct",
+      "n": 490,
+      "natural": {
+        "invalid": 0,
+        "unaligned": 28,
+        "unchanged": 1,
+        "changedAligned": 3093,
+        "flags": 377,
+        "usage": {
+          "input": 200156,
+          "output": 143495,
+          "seconds": 4109.834955132003
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 28,
+        "unchanged": 0,
+        "changedAligned": 3030,
+        "flags": 363,
+        "usage": {
+          "input": 200362,
+          "output": 143513,
+          "seconds": 3667.2425219350002
+        },
+        "local": {
+          "recovered": 368,
+          "retained": 4,
+          "unresolved": 90,
+          "unaligned": 28
+        },
+        "restored": 80,
+        "exact": 2,
+        "collateral": 485
+      }
+    },
+    {
+      "target": "guarded",
+      "n": 490,
+      "natural": {
+        "invalid": 28,
+        "unaligned": 0,
+        "unchanged": 35,
+        "changedAligned": 1892,
+        "flags": 26,
+        "usage": {
+          "input": 200156,
+          "output": 143495,
+          "seconds": 4109.834955132003
+        }
+      },
+      "probe": {
+        "invalid": 28,
+        "unaligned": 0,
+        "unchanged": 35,
+        "changedAligned": 1971,
+        "flags": 26,
+        "usage": {
+          "input": 200362,
+          "output": 143513,
+          "seconds": 3667.2425219350002
+        },
+        "local": {
+          "recovered": 264,
+          "retained": 178,
+          "unresolved": 48,
+          "unaligned": 0
+        },
+        "restored": 80,
+        "exact": 3,
+        "collateral": 449
+      }
+    },
+    {
+      "target": "local",
+      "n": 490,
+      "natural": {
+        "invalid": 28,
+        "unaligned": 0,
+        "unchanged": 76,
+        "changedAligned": 1146,
+        "flags": 0,
+        "usage": {
+          "input": 200156,
+          "output": 143495,
+          "seconds": 4109.834955132003
+        }
+      },
+      "probe": {
+        "invalid": 28,
+        "unaligned": 0,
+        "unchanged": 46,
+        "changedAligned": 1256,
+        "flags": 0,
+        "usage": {
+          "input": 200362,
+          "output": 143513,
+          "seconds": 3667.2425219350002
+        },
+        "local": {
+          "recovered": 287,
+          "retained": 193,
+          "unresolved": 10,
+          "unaligned": 0
+        },
+        "restored": 212,
+        "exact": 47,
+        "collateral": 386
+      }
+    },
+    {
+      "target": "guarded-window",
+      "n": 490,
+      "natural": {
+        "invalid": 28,
+        "unaligned": 0,
+        "unchanged": 427,
+        "changedAligned": 293,
+        "flags": 2,
+        "usage": {
+          "input": 200156,
+          "output": 143495,
+          "seconds": 4109.834955132003
+        }
+      },
+      "probe": {
+        "invalid": 28,
+        "unaligned": 0,
+        "unchanged": 416,
+        "changedAligned": 334,
+        "flags": 3,
+        "usage": {
+          "input": 200362,
+          "output": 143513,
+          "seconds": 3667.2425219350002
+        },
+        "local": {
+          "recovered": 67,
+          "retained": 417,
+          "unresolved": 6,
+          "unaligned": 0
+        },
+        "restored": 26,
+        "exact": 2,
+        "collateral": 71
+      }
+    }
+  ],
+  "bilingual": [
+    {
+      "target": "direct",
+      "n": 36,
+      "natural": {
+        "invalid": 0,
+        "unaligned": 4,
+        "unchanged": 1,
+        "changedAligned": 130,
+        "flags": 27,
+        "usage": {
+          "input": 141726,
+          "output": 9386,
+          "seconds": 653.3124003369999
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 2,
+        "unchanged": 0,
+        "changedAligned": 140,
+        "flags": 27,
+        "usage": {
+          "input": 141739,
+          "output": 9514,
+          "seconds": 624.472015456
+        },
+        "local": {
+          "recovered": 24,
+          "retained": 0,
+          "unresolved": 10,
+          "unaligned": 2
+        },
+        "restored": 4,
+        "exact": 2,
+        "collateral": 34
+      }
+    },
+    {
+      "target": "guarded",
+      "n": 36,
+      "natural": {
+        "invalid": 4,
+        "unaligned": 0,
+        "unchanged": 14,
+        "changedAligned": 48,
+        "flags": 0,
+        "usage": {
+          "input": 141726,
+          "output": 9386,
+          "seconds": 653.3124003369999
+        }
+      },
+      "probe": {
+        "invalid": 2,
+        "unaligned": 0,
+        "unchanged": 9,
+        "changedAligned": 57,
+        "flags": 0,
+        "usage": {
+          "input": 141739,
+          "output": 9514,
+          "seconds": 624.472015456
+        },
+        "local": {
+          "recovered": 11,
+          "retained": 24,
+          "unresolved": 1,
+          "unaligned": 0
+        },
+        "restored": 4,
+        "exact": 3,
+        "collateral": 24
+      }
+    },
+    {
+      "target": "local",
+      "n": 36,
+      "natural": {
+        "invalid": 4,
+        "unaligned": 0,
+        "unchanged": 15,
+        "changedAligned": 44,
+        "flags": 0,
+        "usage": {
+          "input": 141726,
+          "output": 9386,
+          "seconds": 653.3124003369999
+        }
+      },
+      "probe": {
+        "invalid": 2,
+        "unaligned": 0,
+        "unchanged": 8,
+        "changedAligned": 53,
+        "flags": 0,
+        "usage": {
+          "input": 141739,
+          "output": 9514,
+          "seconds": 624.472015456
+        },
+        "local": {
+          "recovered": 13,
+          "retained": 23,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 6,
+        "exact": 4,
+        "collateral": 22
+      }
+    },
+    {
+      "target": "guarded-window",
+      "n": 36,
+      "natural": {
+        "invalid": 4,
+        "unaligned": 0,
+        "unchanged": 33,
+        "changedAligned": 8,
+        "flags": 0,
+        "usage": {
+          "input": 141726,
+          "output": 9386,
+          "seconds": 653.3124003369999
+        }
+      },
+      "probe": {
+        "invalid": 2,
+        "unaligned": 0,
+        "unchanged": 31,
+        "changedAligned": 10,
+        "flags": 0,
+        "usage": {
+          "input": 141739,
+          "output": 9514,
+          "seconds": 624.472015456
+        },
+        "local": {
+          "recovered": 5,
+          "retained": 31,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 2,
+        "exact": 2,
+        "collateral": 3
+      }
+    }
+  ],
+  "pilot": [
+    {
+      "target": "direct",
+      "n": 60,
+      "natural": {
+        "invalid": 0,
+        "unaligned": 4,
+        "unchanged": 0,
+        "changedAligned": 330,
+        "flags": 40,
+        "usage": {
+          "input": 24292,
+          "output": 17273,
+          "seconds": 431.645145294
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 3,
+        "unchanged": 0,
+        "changedAligned": 322,
+        "flags": 37,
+        "usage": {
+          "input": 24316,
+          "output": 17304,
+          "seconds": 429.8525385459997
+        },
+        "local": {
+          "recovered": 46,
+          "retained": 1,
+          "unresolved": 10,
+          "unaligned": 3
+        },
+        "restored": 12,
+        "exact": 0,
+        "collateral": 60
+      }
+    },
+    {
+      "target": "sparse",
+      "n": 60,
+      "natural": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 0,
+        "changedAligned": 309,
+        "flags": 31,
+        "usage": {
+          "input": 28317,
+          "output": 19344,
+          "seconds": 471.1258589599998
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 0,
+        "changedAligned": 301,
+        "flags": 32,
+        "usage": {
+          "input": 28341,
+          "output": 19305,
+          "seconds": 472.6228880010001
+        },
+        "local": {
+          "recovered": 54,
+          "retained": 0,
+          "unresolved": 6,
+          "unaligned": 0
+        },
+        "restored": 17,
+        "exact": 0,
+        "collateral": 59
+      }
+    },
+    {
+      "target": "sparse-guarded",
+      "n": 60,
+      "natural": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 2,
+        "changedAligned": 239,
+        "flags": 0,
+        "usage": {
+          "input": 28317,
+          "output": 19344,
+          "seconds": 471.1258589599998
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 0,
+        "changedAligned": 236,
+        "flags": 0,
+        "usage": {
+          "input": 28341,
+          "output": 19305,
+          "seconds": 472.6228880010001
+        },
+        "local": {
+          "recovered": 49,
+          "retained": 7,
+          "unresolved": 4,
+          "unaligned": 0
+        },
+        "restored": 17,
+        "exact": 2,
+        "collateral": 57
+      }
+    },
+    {
+      "target": "fragment",
+      "n": 60,
+      "natural": {
+        "invalid": 15,
+        "unaligned": 0,
+        "unchanged": 45,
+        "changedAligned": 15,
+        "flags": 2,
+        "usage": {
+          "input": 33177,
+          "output": 7840,
+          "seconds": 233.25524829499994
+        }
+      },
+      "probe": {
+        "invalid": 14,
+        "unaligned": 0,
+        "unchanged": 29,
+        "changedAligned": 31,
+        "flags": 1,
+        "usage": {
+          "input": 33201,
+          "output": 4659,
+          "seconds": 162.91936646
+        },
+        "local": {
+          "recovered": 23,
+          "retained": 37,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 23,
+        "exact": 23,
+        "collateral": 8
+      }
+    },
+    {
+      "target": "focused-guarded",
+      "n": 60,
+      "natural": {
+        "invalid": 7,
+        "unaligned": 0,
+        "unchanged": 56,
+        "changedAligned": 4,
+        "flags": 0,
+        "usage": {
+          "input": 31977,
+          "output": 8087,
+          "seconds": 236.46717333199993
+        }
+      },
+      "probe": {
+        "invalid": 3,
+        "unaligned": 0,
+        "unchanged": 23,
+        "changedAligned": 37,
+        "flags": 0,
+        "usage": {
+          "input": 32001,
+          "output": 6289,
+          "seconds": 196.831853411
+        },
+        "local": {
+          "recovered": 33,
+          "retained": 25,
+          "unresolved": 2,
+          "unaligned": 0
+        },
+        "restored": 33,
+        "exact": 33,
+        "collateral": 2
+      }
+    },
+    {
+      "target": "copyedit-guarded",
+      "n": 60,
+      "natural": {
+        "invalid": 10,
+        "unaligned": 0,
+        "unchanged": 58,
+        "changedAligned": 2,
+        "flags": 0,
+        "usage": {
+          "input": 31336,
+          "output": 19293,
+          "seconds": 476.68971374499984
+        }
+      },
+      "probe": {
+        "invalid": 10,
+        "unaligned": 0,
+        "unchanged": 16,
+        "changedAligned": 46,
+        "flags": 0,
+        "usage": {
+          "input": 31360,
+          "output": 19297,
+          "seconds": 474.51595808900026
+        },
+        "local": {
+          "recovered": 44,
+          "retained": 16,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 44,
+        "exact": 42,
+        "collateral": 2
+      }
+    },
+    {
+      "target": "numbered",
+      "n": 60,
+      "natural": {
+        "invalid": 2,
+        "unaligned": 0,
+        "unchanged": 58,
+        "changedAligned": 2,
+        "flags": 0,
+        "usage": {
+          "input": 31336,
+          "output": 19293,
+          "seconds": 476.68971374499984
+        }
+      },
+      "probe": {
+        "invalid": 2,
+        "unaligned": 0,
+        "unchanged": 10,
+        "changedAligned": 52,
+        "flags": 0,
+        "usage": {
+          "input": 31360,
+          "output": 19297,
+          "seconds": 474.51595808900026
+        },
+        "local": {
+          "recovered": 50,
+          "retained": 10,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 50,
+        "exact": 48,
+        "collateral": 2
+      }
+    },
+    {
+      "target": "polish",
+      "n": 60,
+      "natural": {
+        "invalid": 1,
+        "unaligned": 0,
+        "unchanged": 58,
+        "changedAligned": 2,
+        "flags": 0,
+        "usage": {
+          "input": 32374,
+          "output": 20406,
+          "seconds": 503.4137226619999
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 10,
+        "changedAligned": 52,
+        "flags": 0,
+        "usage": {
+          "input": 32399,
+          "output": 19466,
+          "seconds": 480.0748502560003
+        },
+        "local": {
+          "recovered": 50,
+          "retained": 10,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 50,
+        "exact": 48,
+        "collateral": 2
+      }
+    },
+    {
+      "target": "compact",
+      "n": 60,
+      "natural": {
+        "invalid": 1,
+        "unaligned": 0,
+        "unchanged": 60,
+        "changedAligned": 0,
+        "flags": 0,
+        "usage": {
+          "input": 32374,
+          "output": 20406,
+          "seconds": 503.4137226619999
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 10,
+        "changedAligned": 50,
+        "flags": 0,
+        "usage": {
+          "input": 32399,
+          "output": 19466,
+          "seconds": 480.0748502560003
+        },
+        "local": {
+          "recovered": 50,
+          "retained": 10,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 50,
+        "exact": 50,
+        "collateral": 0
+      }
+    },
+    {
+      "target": "proofread",
+      "n": 60,
+      "natural": {
+        "invalid": 1,
+        "unaligned": 0,
+        "unchanged": 60,
+        "changedAligned": 0,
+        "flags": 0,
+        "usage": {
+          "input": 32374,
+          "output": 20406,
+          "seconds": 503.4137226619999
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 12,
+        "changedAligned": 48,
+        "flags": 0,
+        "usage": {
+          "input": 32399,
+          "output": 19466,
+          "seconds": 480.0748502560003
+        },
+        "local": {
+          "recovered": 48,
+          "retained": 12,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 48,
+        "exact": 48,
+        "collateral": 0
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "target": "direct",
+      "n": 95,
+      "natural": {
+        "invalid": 0,
+        "unaligned": 9,
+        "unchanged": 0,
+        "changedAligned": 572,
+        "flags": 71,
+        "usage": {
+          "input": 38858,
+          "output": 27782,
+          "seconds": 829.5863704550014
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 9,
+        "unchanged": 0,
+        "changedAligned": 574,
+        "flags": 69,
+        "usage": {
+          "input": 38896,
+          "output": 27758,
+          "seconds": 714.1093511640004
+        },
+        "local": {
+          "recovered": 67,
+          "retained": 0,
+          "unresolved": 19,
+          "unaligned": 9
+        },
+        "restored": 17,
+        "exact": 0,
+        "collateral": 95
+      }
+    },
+    {
+      "target": "compact",
+      "n": 95,
+      "natural": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 89,
+        "changedAligned": 6,
+        "flags": 0,
+        "usage": {
+          "input": 52620,
+          "output": 31631,
+          "seconds": 780.5612691739996
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 26,
+        "changedAligned": 74,
+        "flags": 0,
+        "usage": {
+          "input": 53173,
+          "output": 31783,
+          "seconds": 785.7381040470005
+        },
+        "local": {
+          "recovered": 68,
+          "retained": 27,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 68,
+        "exact": 63,
+        "collateral": 6
+      }
+    },
+    {
+      "target": "proofread",
+      "n": 95,
+      "natural": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 94,
+        "changedAligned": 1,
+        "flags": 0,
+        "usage": {
+          "input": 52620,
+          "output": 31631,
+          "seconds": 780.5612691739996
+        }
+      },
+      "probe": {
+        "invalid": 0,
+        "unaligned": 0,
+        "unchanged": 29,
+        "changedAligned": 67,
+        "flags": 0,
+        "usage": {
+          "input": 53173,
+          "output": 31783,
+          "seconds": 785.7381040470005
+        },
+        "local": {
+          "recovered": 65,
+          "retained": 30,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "restored": 65,
+        "exact": 64,
+        "collateral": 2
+      }
+    }
+  ]
+}

@@ -14,11 +14,11 @@ export WRITER_BENCH_BASE_URL=http://127.0.0.1:18238/v1
 export WRITER_BENCH_MODEL=default_model
 export WRITER_BENCH_MAX_TOKENS=1024
 model=mlx-community/Qwen3-4B-Instruct-2507-4bit@50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b
-bun run revise --input "$HOME/chapters/english.txt" \
+NO_PROXY='127.0.0.1,[::1]' no_proxy='127.0.0.1,[::1]' bun run revise --input "$HOME/chapters/english.txt" \
   --out "$HOME/chapters/review-01" --model-id "$model"
 ```
 
-Provide the actual model revision loaded on the server. It is recorded for reproducibility. The endpoint accepts only HTTP loopback IP addresses and rejects redirects. Neither the command nor the bench needs hosted API credentials. A loopback proxy could still forward material elsewhere, so check your own server's behavior.
+Provide the actual model revision loaded on the server. It is recorded for reproducibility. The endpoint accepts only HTTP loopback IP addresses and rejects redirects. Neither the command nor the bench needs hosted API credentials. The command bypasses environment proxies for this invocation. Keep that prefix when Node uses proxy settings, and check that the server itself processes text locally.
 
 | Option | When to use it |
 | --- | --- |
