@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 import finish
 import line
+import precision
 from inference import InferenceError
 from protocol import load
 import revise
@@ -40,6 +41,8 @@ class ChapterWorkflow(unittest.TestCase):
         self.line_edits = [{"number": 2, "cue": "灯火", "replacement": "Lamplight."}]
         self.spans = [{"number": 1, "before": "evening", "after": "nightfall", "cue": "黄昏"}]
         self.repeat_spans = [{"number": 1, "before": "nightfall", "after": "twilight", "cue": "黄昏"}]
+        self.third_spans = [{"number": 1, "before": "twilight", "after": "sunset", "cue": "黄昏"}]
+        self.fourth_spans = [{"number": 1, "before": "sunset", "after": "dusk", "cue": "黄昏"}]
         self.choice = "take"
         self.enterContext(patch("inference._exec", self.transcript))
 
@@ -51,9 +54,12 @@ class ChapterWorkflow(unittest.TestCase):
             stage = "reconcile"
         if prompt.startswith(line.PROMPT):
             stage = "line"
+        elif prompt.startswith(precision.PROMPT):
+            stage = "precision"
         elif stage == "edits" and "spans" in fields["edits"]["items"]["properties"]:
-            # Both passes have the same schema. Recognize the revised fixture by its working text.
-            stage = "repeat" if data[0]["english"][0][1] == "Private nightfall." else "splice"
+            # Repeated passes share a prompt. Distinguish their immediate inputs.
+            stage = {"Private nightfall.": "repeat", "Private twilight.": "third",
+                     "Private sunset.": "fourth"}.get(data[0]["english"][0][1], "splice")
         elif stage == "edits" and "decisions" in fields["edits"]["items"]["properties"]:
             stage = "selective"
         self.calls.append(stage)
@@ -70,8 +76,9 @@ class ChapterWorkflow(unittest.TestCase):
             ]}
         elif stage == "line":
             answer = {"edits": [dict(id=card["id"], corrections=self.line_edits) for card in data]}
-        elif stage in ("splice", "repeat"):
-            spans = self.repeat_spans if stage == "repeat" else self.spans
+        elif stage in ("splice", "repeat", "third", "fourth", "precision"):
+            spans = {"repeat": self.repeat_spans, "third": self.third_spans,
+                     "fourth": self.fourth_spans}.get(stage, self.spans)
             answer = {"edits": [dict(id=card["id"], spans=spans) for card in data]}
         elif stage == "selective":
             self.readings.extend(data)
@@ -456,6 +463,68 @@ class ChapterWorkflow(unittest.TestCase):
                          [("line", 2), ("refine", 2), ("repeat", 1)])
         self.assertEqual(load(self.out / "review.json")[0]["withheld_by_stage"],
                          {"direct": 0, "line": 1, "refine": 1, "repeat": 1})
+
+    def test_late_phrase_passes_use_preceding_text_and_base_effort(self):
+        flags = ("--direct-effort", "medium", "--refine-effort", "xhigh")
+        for method, stages, wording in [
+            ("third", ["repeat", "third"], "Private sunset."),
+            ("fourth", ["repeat", "third", "fourth"], "Private dusk."),
+        ]:
+            with self.subTest(method=method):
+                root = self.out / method
+                self.args[-1] = str(root)
+                self.calls.clear()
+                self.invoke(method, *flags)
+                self.invoke(method, *flags, "--audit")
+                self.invoke(method, *flags, "--audit")
+                self.assertEqual(self.calls, ["matches", "edits", "line", "splice", *stages, "reviews"])
+                self.assertEqual(load(root / method / "proposals.jsonl")[0]["english"], [wording, "Lamplight."])
+                for name in ("alignment", "direct", "line", "refine", *stages, "audit/screen"):
+                    expected = {"direct": "medium", "refine": "xhigh"}.get(name, "high")
+                    self.assertEqual(load(root / name / "calls/0000/receipt.json")[0]["effort"], expected)
+
+    def test_fourth_retry_and_withheld_fragments(self):
+        self.third_spans.append(dict(number=2, before="Lamplight", after="Lamp", cue="无据"))
+        self.fourth_spans[0]["cue"] = "无据"
+        self.fail_stage = "fourth"
+        self.invoke("fourth", error="--retry-failed")
+        self.assertFalse((self.out / "proposed.txt").exists())
+        self.fail_stage = None
+        self.invoke("fourth", "--retry-failed", "1")
+        self.invoke("fourth", "--retry-failed", "1")
+        self.assertEqual(self.calls, ["matches", "edits", "line", "splice", "repeat", "third", "fourth", "fourth"])
+        self.assertEqual(load(self.out / "fourth/usage.json")[0]["failed_attempts"], 1)
+        self.assertEqual([r["stage"] for r in load(self.out / "withheld.jsonl")], ["third", "fourth"])
+        self.assertIn("Private sunset.", (self.out / "proposed.txt").read_text())
+
+    def test_invalid_third_paragraph_prevents_fourth(self):
+        self.third_spans[0]["number"] = 9
+        self.invoke("fourth", error="third/review.html")
+        self.assertFalse((self.out / "fourth").exists())
+        self.assertFalse((self.out / "proposed.txt").exists())
+
+    def test_precision_uses_line_and_requires_lexical_evidence(self):
+        self.invoke("precision", "--refine-effort", "xhigh", error="--refine-effort requires")
+        self.assertFalse(self.calls)
+        self.spans[0]["cue"] = "。"
+        flags = ("--direct-effort", "xhigh")
+        self.invoke("precision", *flags)
+        self.invoke("precision", *flags)
+        self.assertEqual(self.calls, ["matches", "edits", "line", "precision"])
+        self.assertEqual(load(self.out / "direct/plan.json")[0]["effort"], "xhigh")
+        self.assertEqual(load(self.out / "precision/plan.json")[0]["effort"], "high")
+        self.assertFalse((self.out / "refine").exists())
+        self.assertEqual(load(self.out / "precision/proposals.jsonl")[0]["english"], ["Private evening.", "Lamplight."])
+        item, = load(self.out / "withheld.jsonl")
+        self.assertEqual((item["stage"], item["reason"], item["cue"]), ("precision", "unsupported_cue", "。"))
+
+    def test_precision_retry_reuses_line(self):
+        self.fail_stage = "precision"
+        self.invoke("precision", error="--retry-failed")
+        self.fail_stage = None
+        self.invoke("precision", "--retry-failed", "1")
+        self.assertEqual(self.calls, ["matches", "edits", "line", "precision", "precision"])
+        self.assertEqual(load(self.out / "precision/proposals.jsonl")[0]["english"], ["Private nightfall.", "Lamplight."])
 
     def test_scene_retry_reuses_interpretation(self):
         self.fail_stage = "edits"

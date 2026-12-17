@@ -16,6 +16,7 @@ import edit
 import fidelity
 import finish
 import line
+import precision
 import reader
 import reconcile
 import refine
@@ -30,6 +31,7 @@ from inference import run_model
 from protocol import compact, match, options, private_dir, save, trials
 
 
+PHRASE_INPUTS = {"repeat": "refine", "third": "repeat", "fourth": "third"}
 EDITORS = {
     **dict.fromkeys(edit.BRIEFS, edit.process),
     "economy": economy.process,
@@ -42,7 +44,8 @@ EDITORS = {
     "splice": splice.process,
     "selective": selective.process,
     "refine": refine.process,
-    "repeat": repeat.process,
+    "precision": precision.process,
+    **dict.fromkeys(PHRASE_INPUTS, repeat.process),
 }
 METHODS = (*EDITORS, "anchored")
 DRAFTS = {
@@ -55,11 +58,13 @@ DRAFTS = {
     "splice": ("direct",),
     "selective": ("line",),
     "refine": ("line",),
-    "repeat": ("refine",),
+    "precision": ("line",),
+    **{stage: (previous,) for stage, previous in PHRASE_INPUTS.items()},
 }
 WITH_FINISH = ("finish", "reconcile")
-WITH_DIRECT = ("line", "splice", "selective", "refine", "repeat")
-EFFORT_OVERRIDES = {"finish": WITH_FINISH, "direct": WITH_DIRECT, "refine": ("refine", "repeat")}
+WITH_REFINE = ("refine", *PHRASE_INPUTS)
+WITH_DIRECT = ("line", "splice", "selective", "precision", *WITH_REFINE)
+EFFORT_OVERRIDES = {"finish": WITH_FINISH, "direct": WITH_DIRECT, "refine": WITH_REFINE}
 STAGED_WITHHELD = (*WITH_FINISH, *WITH_DIRECT)
 EFFORTS = ("medium", "high", "xhigh", "max")
 
@@ -76,9 +81,9 @@ def parser():
     cli.add_argument("--finish-effort", choices=EFFORTS,
                      help="Override only the finishing pass for finish or reconcile")
     cli.add_argument("--direct-effort", choices=EFFORTS,
-                     help="Override only the initial direct draft for line, splice, selective, refine or repeat")
+                     help="Override only the initial direct draft for " + ", ".join(WITH_DIRECT))
     cli.add_argument("--refine-effort", choices=EFFORTS,
-                     help="Override only the first phrase pass for refine or repeat")
+                     help="Override only the first phrase pass for " + ", ".join(WITH_REFINE))
     cli.add_argument("--batch", type=int, default=4)
     cli.add_argument("--audit", action="store_true", help="Run additional remote source checks")
     return cli
