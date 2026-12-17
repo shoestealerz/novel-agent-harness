@@ -12,9 +12,13 @@ from edit import evidence
 from protocol import digest, load, match, private_dir
 
 
-def text(value):
-    if not isinstance(value, str) or not value.strip() or "\r" in value or "\0" in value:
-        raise ValueError("Expected nonempty text without CR or NUL")
+def text(value, *, optional=False):
+    if not isinstance(value, str) or "\r" in value or "\0" in value:
+        raise ValueError("Expected text without CR or NUL")
+    if not value.strip():
+        if optional:
+            return ""
+        raise ValueError("Expected nonempty text")
     return escape(value)
 
 
@@ -114,8 +118,9 @@ def passage(case, proposals):
         body.append(f'<div class="status">Alignment · {text(alignment["confidence"])}</div>')
     body.append('<div lang="zh">' + paragraphs(e["zh_focus"], lo) + '</div>')
     body.append(context(e["zh_before"], lo, e["zh_after"], hi, "Chinese"))
-    if alignment.get("note"):
-        body.append(f'<details><summary>Alignment note</summary><p>{text(alignment["note"])}</p></details>')
+    note = text(alignment.get("note", ""), optional=True)
+    if note:
+        body.append(f'<details><summary>Alignment note</summary><p>{note}</p></details>')
     return "".join(body) + "</aside></div></article>"
 
 

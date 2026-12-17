@@ -113,6 +113,31 @@ class ReaderTests(unittest.TestCase):
             self.assertIn(status + " · 2", page)
             self.assertNotIn("hidden-field", page)
 
+    def test_missing_and_blank_alignment_notes_render_identically(self):
+        c = passage()
+        del c["alignment"]["note"]
+        expected = render([c], [[edit(c)]])
+        self.assertNotIn("Alignment note", expected)
+        self.assertIn("Alignment · partial", expected)
+        for note in ("", "   ", "\n\t\u3000"):
+            with self.subTest(note=note):
+                c["alignment"]["note"] = note
+                self.assertEqual(render([c], [[edit(c)]]), expected)
+        c["alignment"]["note"] = "  Keep <this> & that.\n"
+        page = render([c], [[edit(c)]])
+        self.assertIn("<summary>Alignment note</summary><p>  Keep &lt;this&gt; &amp; that.\n</p>", page)
+
+    def test_optional_note_does_not_relax_text_validation(self):
+        c = passage()
+        for note in (False, 0, [], {}, None, "\r", "a\rb", " \0 "):
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                c["alignment"]["note"] = note
+                render([c], [[edit(c)]])
+        c["alignment"]["note"] = " "
+        c["terms"] = [["双桨", " "]]
+        with self.assertRaises(ValueError):
+            render([c], [[edit(c)]])
+
     def test_untrusted_names_notes_and_text_are_inert(self):
         attack = '"><img src=x onerror=alert(1)><script>bad()</script></style>'
         c = passage()
