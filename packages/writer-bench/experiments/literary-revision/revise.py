@@ -9,12 +9,14 @@ from tempfile import TemporaryDirectory
 
 import cases
 import chapter
+import concerns
 import continuity
 import economy
 import edit
 import fidelity
 import finish
 import reader
+import reconcile
 import restore
 import scene
 import synthesis
@@ -30,6 +32,7 @@ EDITORS = {
     "restore": restore.process,
     "scene": scene.process,
     "finish": finish.process,
+    "reconcile": reconcile.process,
 }
 METHODS = (*EDITORS, "anchored")
 DRAFTS = {
@@ -37,7 +40,10 @@ DRAFTS = {
     "restore": ("economy",),
     "anchored": ("economy",),
     "finish": ("anchored",),
+    "reconcile": ("finish", "direct"),
 }
+WITH_FINISH = ("finish", "reconcile")
+EFFORTS = ("medium", "high", "xhigh", "max")
 
 
 class WorkflowError(RuntimeError):
@@ -49,6 +55,8 @@ def parser():
     cli.add_argument("--input", required=True, type=Path, help="English UTF-8 chapter")
     cli.add_argument("--source", required=True, type=Path, help="Corresponding Chinese UTF-8 chapter")
     cli.add_argument("--method", required=True, choices=METHODS)
+    cli.add_argument("--finish-effort", choices=EFFORTS,
+                     help="Override only the finishing pass for finish or reconcile")
     cli.add_argument("--batch", type=int, default=4)
     cli.add_argument("--audit", action="store_true", help="Run additional remote source checks")
     return cli
@@ -142,6 +150,8 @@ def propose(aligned, args, runner=None, *, withheld_by_stage=None):
         propose(aligned, draft, runner, withheld_by_stage=withheld_by_stage)
         paths[name] = args.out / name / "proposals.jsonl"
     stage = _stage(args, method, **paths)
+    if method == "finish" and getattr(args, "finish_effort", None) is not None:
+        stage.effort = args.finish_effort
     try:
         rows = process(aligned, stage, runner)
     except ValueError:
@@ -181,6 +191,9 @@ def _inputs(args):
 def process(args, runner=None):
     if args.method not in METHODS or min(args.batch, args.workers) < 1 or args.retry_failed < 0:
         raise WorkflowError("Check method, batch size, worker count and retry limit.")
+    finish_effort = getattr(args, "finish_effort", None)
+    if finish_effort is not None and (args.method not in WITH_FINISH or finish_effort not in EFFORTS):
+        raise WorkflowError("--finish-effort requires finish or reconcile and a supported effort level.")
     if args.input.samefile(args.source):
         raise WorkflowError("Provide separate English and Chinese files.")
     root = private_dir(args.out)
@@ -193,6 +206,8 @@ def process(args, runner=None):
     inputs = _inputs(args)
     data = chapter.prepare(args.input, args.source)
     config = dict(version=1, **inputs, model=args.model, effort=args.effort, method=args.method, batch=args.batch)
+    if finish_effort is not None:
+        config["finish_effort"] = finish_effort
     try:
         save(manifest, [config])
     except ValueError:
@@ -211,7 +226,7 @@ def process(args, runner=None):
     save(root / "terminology/summary.json", [term_counts])
     # Keep earlier methods' immutable review files byte-identical on replay.
     withheld = withheld_by_stage[args.method]
-    if args.method == "finish":
+    if args.method in WITH_FINISH:
         withheld = [dict(item, stage=name) for name, items in withheld_by_stage.items() for item in items]
     save(root / "withheld.jsonl", withheld)
     if counts["invalid"]:
@@ -229,7 +244,7 @@ def process(args, runner=None):
     save(root / "summary.json", [result])
     result["terminology"] = term_counts
     result["withheld"] = len(withheld)
-    if args.method == "finish":
+    if args.method in WITH_FINISH:
         result["withheld_by_stage"] = {name: len(items) for name, items in withheld_by_stage.items()}
     save(root / "review.json", [result])
     if args.audit:
@@ -238,7 +253,16 @@ def process(args, runner=None):
         save(stage.out / "audit.jsonl", audit)
         save(stage.out / "summary.json", [summary])
         result["audit"] = summary
-    return result
+
+    # The reader uses records on disk even if this invocation omitted --audit.
+    # Keep snapshots of distinct coverage separate, including a stopped audit.
+    report = "concerns.html"
+    if (root / "audit/audit.jsonl").exists():
+        report = "concerns-audited.html"
+    elif (root / "audit").exists():
+        report = "concerns-incomplete.html"
+    _publish(root / report, lambda path: concerns.build(root, path))
+    return {**result, "report": report}
 
 
 def main():
@@ -261,9 +285,8 @@ def main():
         print("Check partial source boundaries and flagged passages before accepting edits.", file=sys.stderr)
     if args.audit:
         print("Inspect audit/audit.jsonl for disputed or unresolved meaning changes.", file=sys.stderr)
-    print("Review comparison.html before adopting changes. Check review.json, withheld.jsonl, "
-          "continuity/continuity.jsonl and terminology/terminology.jsonl. proposed.txt is a reading copy.",
-          file=sys.stderr)
+    print(f'Check {result["report"]} for concerns and comparison.html for the complete comparison. '
+          'Review proposed.txt before adopting changes.', file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -34,12 +34,16 @@ class ChapterWorkflow(unittest.TestCase):
         self.omit = False
         self.evidence = "灯火"
         self.polish = [{"number": 2, "replacement": "Lamps shone.", "cue": "灯火"}]
+        self.repairs = [{"number": 2, "replacement": "The lamps burned.", "cue": "灯火"}]
+        self.readings = []
         self.enterContext(patch("inference._exec", self.transcript))
 
     def transcript(self, args, prompt, schema, timeout):
         data = json.loads(prompt.rsplit("\n", 1)[-1])
         fields = json.loads(schema)["properties"]
         stage = "finish" if prompt.startswith(finish.PROMPT) else next(iter(fields))
+        if stage == "edits" and "other_reading" in data[0]:
+            stage = "reconcile"
         self.calls.append(stage)
         if stage == self.fail_stage:
             raise InferenceError("Synthetic failure")
@@ -52,6 +56,9 @@ class ChapterWorkflow(unittest.TestCase):
             answer = {"readings": [
                 dict(id=card["id"], notes=[dict(cue=self.evidence, reading="灯光。")]) for card in data
             ]}
+        elif stage == "reconcile":
+            self.readings.extend(data)
+            answer = {"edits": [dict(id=card["id"], corrections=self.repairs) for card in data]}
         elif stage == "finish":
             answer = {"edits": [dict(id=card["id"], corrections=self.polish) for card in data]}
         elif stage == "edits":
@@ -190,6 +197,69 @@ class ChapterWorkflow(unittest.TestCase):
         withheld, = load(self.out / "withheld.jsonl")
         self.assertEqual(withheld["stage"], "finish")
         self.assertTrue(withheld["unsupported"])
+
+    def test_reconcile_routes_two_readings_and_limits_effort_to_finish(self):
+        self.invoke("reconcile", "--effort", "medium", "--finish-effort", "xhigh", "--audit")
+        self.assertEqual(self.calls, ["matches", "edits", "edits", "finish", "edits", "reconcile", "reviews"])
+        self.assertEqual(self.readings[0]["english"][1], [2, "Lamps shone."])
+        self.assertEqual(self.readings[0]["other_reading"], self.edits)
+        self.assertIn("The lamps burned.", (self.out / "proposed.txt").read_text())
+        self.assertEqual(load(self.out / "run.json")[0]["finish_effort"], "xhigh")
+        for name in ("alignment", "economy", "anchored", "finish", "direct", "reconcile", "audit/screen"):
+            expected = "xhigh" if name == "finish" else "medium"
+            self.assertEqual(load(self.out / name / "plan.json")[0]["effort"], expected)
+            self.assertEqual(load(self.out / name / "calls/0000/receipt.json")[0]["effort"], expected)
+
+    def test_finish_effort_is_explicit_and_immutable(self):
+        self.invoke("direct", "--finish-effort", "high", error="requires finish")
+        self.assertFalse(self.calls)
+        self.invoke("finish", "--finish-effort", "max")
+        self.assertEqual(load(self.out / "finish/plan.json")[0]["effort"], "max")
+        self.assertEqual(load(self.out / "anchored/plan.json")[0]["effort"], "high")
+        self.invoke("finish", error="settings changed")
+        self.invoke("finish", "--finish-effort", "high", error="settings changed")
+        self.invoke("finish", "--finish-effort", "max")
+        self.assertEqual(self.calls, ["matches", "edits", "edits", "finish"])
+
+    def test_reconcile_queues_withheld_changes_and_adds_audit_separately(self):
+        self.evidence = "无据"
+        self.polish[0]["replacement"] = "“Lights!”"
+        self.repairs[0]["cue"] = "无据"
+        self.invoke("reconcile")
+        self.assertNotIn("finish_effort", load(self.out / "run.json")[0])
+        queue = load(self.out / "withheld.jsonl")
+        self.assertEqual([row["stage"] for row in queue], ["anchored", "finish", "reconcile"])
+        self.assertEqual(load(self.out / "review.json")[0]["withheld_by_stage"],
+                         {"economy": 0, "anchored": 1, "finish": 1, "direct": 0, "reconcile": 1})
+        first = self.out / "concerns.html"
+        original = first.read_bytes()
+        self.assertIn(b"Source audit unavailable", original)
+        self.assertIn(b"Reconcile pass", original)
+        self.invoke("reconcile", "--audit")
+        second = self.out / "concerns-audited.html"
+        audited = second.read_bytes()
+        self.assertNotIn(b"Source audit unavailable", audited)
+        self.invoke("reconcile", "--audit")
+        self.invoke("reconcile")
+        self.assertEqual(self.calls, ["matches", "edits", "edits", "finish", "edits", "reconcile", "reviews"])
+        self.assertEqual(first.read_bytes(), original)
+        self.assertEqual(second.read_bytes(), audited)
+
+    def test_interrupted_audit_and_pre_report_replay(self):
+        self.invoke()
+        first = self.out / "concerns.html"
+        first.unlink()  # Older runs predate automatic reports.
+        self.invoke()
+        original = first.read_bytes()
+        self.fail_stage = "reviews"
+        self.invoke("direct", "--audit", error="--retry-failed")
+        self.invoke()
+        self.assertIn("Source audit incomplete", (self.out / "concerns-incomplete.html").read_text())
+        self.fail_stage = None
+        self.invoke("direct", "--audit", "--retry-failed", "1")
+        self.assertTrue((self.out / "concerns-audited.html").is_file())
+        self.assertEqual(first.read_bytes(), original)
+        self.assertEqual(self.calls, ["matches", "edits", "reviews", "reviews"])
 
     def test_scene_retry_reuses_interpretation(self):
         self.fail_stage = "edits"

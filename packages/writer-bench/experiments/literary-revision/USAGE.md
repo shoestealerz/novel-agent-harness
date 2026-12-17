@@ -33,25 +33,38 @@ Select a method explicitly. The example uses one direct editing pass.
 | `restore` | Revise an economy draft to recover source details, requiring a Chinese cue for each correction |
 | `anchored` | Recheck an economy draft against the Chinese and original English, withholding corrections that drop protected expressions |
 | `finish` | Run economy and anchored, then give the working English a [final pass for rhythm and diction](FINISH.md) against the Chinese |
+| `reconcile` | Compare the finished version with an independent direct edit and [resolve differences against the Chinese](RECONCILE.md) |
 | `scene` | [Interpret the Chinese first](SCENE.md), then give a fresh editor those notes and the bilingual passage |
 
-The defaults are `--model gpt-6.3-astra`, `--effort high`, `--batch 4` passages per editing request and `--workers 3` concurrent requests per stage. Use fewer workers to reduce concurrent account use. Synthesis and finish each add two stages. Restore, anchored and scene each add one stage. The command runs all prerequisites and keeps separate receipts for each. Custom chapters do not import the study glossary. Check names and established terms separately.
+The defaults are `--model gpt-6.3-astra`, `--effort high`, `--batch 4` passages per editing request and `--workers 3` concurrent requests per stage. Use fewer workers to reduce concurrent account use. Synthesis and finish each add two stages. Reconcile runs economy, anchored and finish in sequence, then generates a direct edit and compares the two readings. Restore, anchored and scene each add one stage. The command runs all prerequisites and keeps separate receipts for each. Custom chapters do not import the study glossary. Check names and established terms separately.
+
+For `finish` and `reconcile` only, `--finish-effort` overrides the effort of the finish stage. For example, `--method reconcile --effort high --finish-effort xhigh` uses xhigh for finish and high for alignment, economy, anchored, direct, reconciliation and any source audit. Without the override, all stages use `--effort`. Available effort names are `medium`, `high`, `xhigh` and `max`. Choose a level supported by your model and CLI.
 
 Add `--audit` for extra [source fidelity checks](FIDELITY.md). You can add it later by repeating the same command with that flag. It screens changes against the source and can request independent verification. The audit cannot approve changes or guarantee correctness. A failed audit leaves the proposed copy available for inspection.
 
 ## Review the output
 
+Start with the [offline concerns report](CONCERNS.md). Expand findings to compare numbered passages against Chinese. The command selects the report filename from the audit records on disk, including any saved on a prior visit.
+
+| File | Coverage |
+| --- | --- |
+| `concerns.html` | Editorial and mechanical checks before a source audit |
+| `concerns-audited.html` | Includes the saved source audit, which can contain unresolved findings |
+| `concerns-incomplete.html` | A replay without `--audit` found an interrupted audit with no final records |
+
+Adding `--audit` on a later visit preserves the original report and writes the audited one separately. Replaying without `--audit` uses existing audit records without making new audit calls.
+
 Open **`comparison.html`** locally. Compare each passage with the original, expand the Chinese context and check alignment notes. Partial alignments have literal source anchors but may include neighboring clauses. **`proposed.txt`** retains the English file's indentation, whitespace between paragraphs, line endings and optional byte order mark. Make your own separate working copy before editing.
 
 - `summary.json` records changes, partial alignments and continuity counts. Check `continuity/continuity.jsonl` for [warnings](CONTINUITY.md). A clear result only means no warning fired.
 - `alignment/review.html` shows numbered English and Chinese text with suggested ranges. `alignment/cases.jsonl` contains the aligned passages. Each editing stage keeps its own `proposals.jsonl`.
-- For restore, anchored or finish, compare the working draft in `economy/proposals.jsonl` with the final method’s proposals. Review withheld suggestions in `anchored/proposals.jsonl`. For scene, check `scene/interpret/notes.jsonl` against the Chinese. A matching cue cannot establish that the interpretation is correct.
+- For restore, anchored, finish or reconcile, compare the working draft in `economy/proposals.jsonl` with the final method’s proposals. Review withheld suggestions in `anchored/proposals.jsonl`. For scene, check `scene/interpret/notes.jsonl` against the Chinese. A matching cue cannot establish that the interpretation is correct.
 - With `--audit`, inspect `audit/audit.jsonl` and `audit/summary.json` for findings, disagreements and unresolved cases. The main summary stays independent of this optional stage.
 - Each model stage has a request plan, private call receipts and, once complete, a usage summary. Keep the entire directory private, including reports that open offline.
 
 ## Resume or recover
 
-Repeat the command with the same files, output directory, method, batch size, model and effort. You may change workers. The run checks both input files byte for byte, including whitespace. It revalidates saved results and can recreate missing review copies. A different existing review copy is never overwritten.
+Repeat the command with the same files, output directory, method, batch size, model and effort. Repeat `--finish-effort` exactly when originally supplied. Omit it for runs created without the flag, including older runs. You may change workers. The run checks both input files byte for byte, including whitespace. It revalidates saved results and can recreate missing review copies. A different existing review copy is never overwritten.
 
 | Situation | Recovery |
 | --- | --- |
@@ -68,6 +81,6 @@ The command never guesses missing ranges, automatically publishes prose or adopt
 
 The private `review.json` lists passage and paragraph counts, partial source matches, continuity warnings, terminology warnings and withheld replacements. Inspect `terminology/terminology.jsonl` for lost expressions and possible substitutions. `withheld.jsonl` is empty when nothing was withheld. For the anchored method, it records a proposed replacement and either the protected phrase it would lose or an unsupported Chinese citation. The proposed copy retains the first-pass wording for that paragraph. For an explanation of the limits, see [protecting expressions](ANCHORED.md) and [terminology review](TERMINOLOGY.md).
 
-For `--method finish`, `withheld.jsonl` collects suggestions in stage order. Each entry has a `stage` identifying its origin and a chapter paragraph number. Two passes can withhold different suggestions for the same paragraph. Review both against the final text. A later supported correction can still change that paragraph. A finishing suggestion can also be held for changing double quotation marks. The `withheld` count in `review.json` totals suggestions across all passes, with separate counts in `withheld_by_stage`. Each stage keeps its own evidence and suggestions in its `proposals.jsonl`.
+For `--method finish` or `--method reconcile`, `withheld.jsonl` collects suggestions in stage order. Each entry has a `stage` identifying its origin and a chapter paragraph number. Several passes can withhold different suggestions for the same paragraph. Check each against the final text. A later supported correction can still change that paragraph. A finishing suggestion can also be held for changing double quotation marks. The `withheld` count in `review.json` totals suggestions across all passes, with separate counts in `withheld_by_stage`. Each stage keeps its own evidence and suggestions in its `proposals.jsonl`.
 
-Resume with `--method finish` and the same settings to reuse the economy and anchored drafts after a failed final pass. Use the retry option above for a recorded failure. Switching from a standalone anchored run to finish requires a fresh output directory.
+Resume with the same method and settings to reuse the completed drafts after a failed final pass. Use the retry option above for a recorded failure. Switching from a standalone anchored run to finish requires a fresh output directory.
