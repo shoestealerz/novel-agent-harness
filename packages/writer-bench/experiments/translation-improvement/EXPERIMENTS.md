@@ -30,3 +30,28 @@ In development only, select a small set of matched Chinese and English passages 
 A local reader consumes two complete single-target records files from the same tasks and an optional third. It shows the English input alongside the proposed prose, surfaces differences and available Chinese evidence, and reports coverage. Require complete matches of tasks and paragraphs before presenting a chapter as whole. Keep the reader offline and escape arbitrary text. A reading copy is private, never a public demo.
 
 The validation decision and minimum effect will be recorded before opening validation. Freeze the final models, code and evaluation before touching the sealed corpus. No prompt or threshold tuning on sealed outcomes.
+
+## D7c implementation
+
+From `packages/writer-bench`, use the environment from [the controls](BASELINES.md). All below use the same endpoint and greedy decoding. The two direct variants use identical prompts and change what the application accepts after generation.
+
+```sh
+# A fresh sparse run
+node --experimental-strip-types src/translation/baseline-run.ts \
+  --suite "$private/ri-sample.jsonl" --out "$private/sparse" \
+  --strategy sparse --model-id "$model"
+
+# Exact replay using the raw completions already collected
+node --experimental-strip-types src/translation/editor-replay.ts \
+  "$direct/records.jsonl" "$private/local" guarded
+node --experimental-strip-types src/translation/editor-replay.ts \
+  "$direct/records.jsonl" "$private/window" guarded-window
+node --experimental-strip-types src/translation/editor-replay.ts \
+  "$private/sparse/records.jsonl" "$private/checked-sparse" sparse-guarded
+```
+
+The sparse request names each editable paragraph and permits a single UNCHANGED result. Unknown and duplicate IDs, malformed lines, empty edits and incomplete generations invalidate the response. Copying an original paragraph is allowed. The original text is always used for omitted IDs. Raw outputs and rejected IDs remain in private artifacts.
+
+The local guard checks changes in multiword capitalized phrases, numbers, negation, modal expressions, speaker pronouns, quotation count, format and the fraction of shared words. Withhold a changed paragraph if it introduces or drops more than a quarter of its words, allowing one changed word when at least one word is retained. The window variant withholds the entire window on any such alert. The local and sparse guard variants withhold only affected lines. Format or count failures return the original and an explicit invalid status. A changed paragraph that requires a source-supported change of speaker, number or polarity will also be withheld. Test this limitation on the bilingual challenge.
+
+These rules partly overlap the automatic alerts. A drop in alert rate alone is expected by construction. Check independent repair outcomes, blind preference, rejection reasons and actual name errors. A word inventory cannot reliably detect reordering or an altered causal relationship. The original and replacement remain available for human review.

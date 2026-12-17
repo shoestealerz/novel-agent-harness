@@ -7,6 +7,7 @@ import { parseArgs } from "node:util"
 import { parseTask, requireObject, requireString, type RunRecord, type Target, type Task } from "../contracts.ts"
 import { readJsonl } from "../io.ts"
 import { runBenchmark } from "../runner.ts"
+import { strategyName } from "./editor.ts"
 import { localEndpoint } from "./model.ts"
 
 function digest(input: string) {
@@ -14,7 +15,8 @@ function digest(input: string) {
 }
 
 function targetFor(strategy: string, modelId?: string): Target {
-  if (!["identity", "direct"].includes(strategy)) throw new Error("Expected identity or direct")
+  const editor = strategy !== "identity" && strategy !== "direct"
+  if (editor) strategyName(strategy)
   const local = strategy !== "identity"
   const baseModel = local ? requireString(modelId, "--model-id with exact model revision") : "identity"
   const env = local ? {
@@ -24,7 +26,7 @@ function targetFor(strategy: string, modelId?: string): Target {
   } : undefined
   return {
     id: strategy, baseModel, timeoutMs: 200_000, env,
-    command: ["{node}", "--experimental-strip-types", fileURLToPath(new URL("baseline.ts", import.meta.url)), strategy],
+    command: ["{node}", "--experimental-strip-types", fileURLToPath(new URL(editor ? "editor.ts" : "baseline.ts", import.meta.url)), strategy],
     comparisonKey: JSON.stringify([baseModel, 0, env?.WRITER_BENCH_MAX_TOKENS]),
   }
 }
@@ -36,6 +38,7 @@ export async function runStudy(input: { suite: string; out: string; strategy: st
     throw new Error("Expected nonempty suite with distinct IDs")
   }
   const files = ["baseline-run.ts", "baseline.ts", "model.ts", "../runner.ts", "../process.ts", "../score.ts"]
+  if (target.id !== "identity" && target.id !== "direct") files.push("editor.ts")
   const code = await Promise.all(files.map(async (file) => [file, digest(await readFile(new URL(file, import.meta.url), "utf8"))]))
   const size = 5
   const manifest = JSON.stringify({ version: 1, size, suite: digest(JSON.stringify(tasks)), target, code })

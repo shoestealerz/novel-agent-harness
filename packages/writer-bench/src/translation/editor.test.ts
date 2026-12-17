@@ -1,0 +1,62 @@
+import assert from "node:assert/strict"
+import test from "node:test"
+import { directMessages } from "./baseline.ts"
+import { messages, renderRevision, reviewReasons, strategyName } from "./editor.ts"
+import { readChapter, revisionTasks } from "./tasks.ts"
+
+const lines = ["Min Xiu had three seals.", "The gates was shut.", "The gates was shut."]
+const task = revisionTasks(readChapter({ corpus: "ri", chapter: 1, split: "development", english: lines }, "development"), "full")[0]
+const original = lines.join("\n")
+const response = {
+  model: "synthetic", reason: "stop", maxTokens: 100, complete: true,
+  usage: { inputTokens: 60, outputTokens: 31 },
+}
+
+await test("replays direct completions at two rejection granularities with the same prompt", () => {
+  const text = ["Min Xin had three seals.", "The gates were shut.", lines[2]].join("\n")
+  const local = renderRevision(task, "guarded", { ...response, text })
+  const all = renderRevision(task, "guarded-window", { ...response, text })
+  assert.equal(local.text, [lines[0], "The gates were shut.", lines[2]].join("\n"))
+  assert.equal(local.metadata?.status, "partial")
+  assert.deepEqual(local.artifacts?.edits, [{ target: "p2", replacement: "The gates were shut." }])
+  assert.equal(all.text, original)
+  assert.equal(all.metadata?.status, "withheld")
+  assert.equal(all.artifacts?.data?.raw, text)
+  assert.deepEqual(all.usage, local.usage)
+  assert.deepEqual(messages(task, "guarded"), directMessages(task))
+  assert.throws(() => strategyName("bad"))
+})
+
+await test("resolves sparse changes by ID, including repeated text and out-of-order proposals", () => {
+  const text = "p3 | The gates were shut.\np1 | Min Xiu carried three seals."
+  const output = renderRevision(task, "sparse-guarded", { ...response, text })
+  assert.equal(output.text, "Min Xiu carried three seals.\nThe gates was shut.\nThe gates were shut.")
+  assert.equal(output.metadata?.status, "edited")
+  assert.deepEqual(output.artifacts?.edits?.map((edit) => edit.target), ["p1", "p3"])
+  const unchanged = renderRevision(task, "sparse", { ...response, text: "UNCHANGED" })
+  assert.equal(unchanged.metadata?.status, "unchanged")
+  assert.equal(unchanged.text, original)
+})
+
+await test("an invalid contract withholds the whole batch even alongside a valid first change", () => {
+  for (const invalid of ["p2 | Another change", "p7 | Unknown", "p1 | ", "UNCHANGED", "Consider the following"]) {
+    const text = "p2 | The gates were shut.\n" + invalid
+    const output = renderRevision(task, "sparse", { ...response, text })
+    assert.equal(output.text, original)
+    assert.equal(output.metadata?.status, "invalid")
+    assert.deepEqual(output.artifacts?.edits, [])
+  }
+  const truncated = renderRevision(task, "sparse", { ...response, text: "p1 | Min Xiu", complete: false, reason: "length" })
+  assert.equal(truncated.metadata?.error, "incomplete")
+  const merged = renderRevision(task, "guarded", { ...response, text: lines.join(" ") })
+  assert.equal(merged.metadata?.error, "alignment")
+  assert.equal(merged.text, original)
+})
+
+await test("protects identity, modality, quantity, speaker and polarity independently", () => {
+  for (const [from, to, issue] of [
+    ["Lord Yin", "Lord Yan", "names"], ["might", "did", "modality"], ["four", "five", "quantities"],
+    ["her", "his", "speakers"], ["could not", "could", "polarity"], ['"Go."', "Go.", "dialogue"],
+  ]) assert.ok(reviewReasons(from, to).includes(issue))
+  assert.deepEqual(reviewReasons("The gates was shut.", "The gates were shut."), [])
+})
