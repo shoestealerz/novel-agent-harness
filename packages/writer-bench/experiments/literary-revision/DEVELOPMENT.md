@@ -47,3 +47,13 @@ python3.11 -B evaluate.py --cases "$d/cases.jsonl" \
 ```
 
 Repeat with direct on the left and each new candidate on the right. Keep the output folders separate. The same corpus fingerprint must accompany both versions. A positive net favors the right version, with every case in the denominator. `summary.json` contains counts. `ballots.jsonl` and `decisions.json` contain private judgments and outcomes. Do not use scores, keys or rationales in the editorial prompt. Count status, instability and material source errors separately from preference.
+
+## Next comparisons before seeing preference outcomes
+
+The initial voice and source variants changed over 89% of development paragraphs and increased word count by roughly 16%. In one scene both restored the scale of a group's past actions where the draft had described only an attitude. We also saw repeated adverbs, a lost quotation mark and sometimes useful name-for-pronoun substitutions.
+
+1. Test an economical edit. Preserve precise details and the writer's handling of silence, use the source to recover meaning, and remove explanatory padding. Do not set an arbitrary word budget.
+2. Test independent synthesis using the voice and source outputs. The synthesizer gets the original and both drafts with no preferred ordering or grading information. Keep the original material available to avoid compounding drift. Compare the entire pipeline's token use with each single-pass method.
+3. Record dialogue and continuity alerts on real text. Check whether each alert actually exposes damage. Keep these diagnostics separate from blinded prose and semantic judgment.
+
+For each alternative compare prose against the direct control and assess material introduced errors independently. Carry the strongest options to direct head-to-head comparisons where needed. Count this as a single exploration round. Use consecutive follow-up tests to distinguish an exhausted idea from an overall plateau.
