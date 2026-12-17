@@ -159,3 +159,16 @@ The narrow factual check left 20 of 20 development passages unchanged. It change
 The fourth phrase pass gave a different result. It won 14–3 on prose and 10–2 on meaning against line in development. Its qualification results against line were 5–1 on prose and 8–0 on meaning. A second reviewer favored it 4–2 and 8–1. Both reviewers had six unstable prose judgments in twelve passages. Against direct it won 6–1 and 8–0 on qualification. Its audit found seven confirmed material repairs, no confirmed material introductions and one unresolved case. The screen for line found eight repairs and none unresolved.
 
 A separate re-reading confirmed the shortfall correction and several gains in intent, timing and ownership. Some physical detail was weaker, as were a few rhythms and references. There were 37 different paragraphs from line out of 51. The fourth treatment changed 17 relative to its immediate input. It had no complete paragraph reversions on this sample. The earlier spelling error no longer appeared. Keep this as the strongest challenger to line. The intervals for both reviewers' English advantage still include zero. The favorable fourth result follows several attempts on the same chapters.
+
+### Stop after two inconsistent gains
+
+Each entry below gives the later treatment's stable wins and losses **against the same fourth pass**. The two columns of each split use separate ballots. Both comparisons used GPT-6.3 Astra high and the existing direct and line drafts. The later treatments inherit all the same preceding edits.
+
+| Treatment | Development prose | Development meaning | Qualification prose | Qualification meaning |
+| --- | ---: | ---: | ---: | ---: |
+| Fifth | 10–4 | 5–0 | 3–5 | 3–1 |
+| Sixth | 6–7 | 5–1 | 7–1 | 2–1 |
+
+The fifth lost on qualification prose. The sixth lost on development prose and lost 0–3 for meaning against the fifth on qualification, despite a 7–1 English win against the fourth there. In qualification the fifth changed 14 paragraphs and the sixth changed ten. Three and four respectively returned to earlier readings. In development those counts were 21 and 16 with two reversions in each. A separate bilingual review of the sixth found some small gains in imagery and timing, but also a less clear observer and a clipped denial. The strongest known threshold correction remained intact.
+
+GPT-6.2 Astra also favored sixth over fourth on qualification (6–2 English and 4–1 meaning). The positive result on six reused chapters does not override the development requirement. The fifth and sixth both missed the prespecified cross-split criterion. The same-family reviewers, repeated comparisons and small chapter count make a precise optimal pass count unknowable here.

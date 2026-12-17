@@ -43,3 +43,5 @@ Repeat is a single additional span edit of the existing refinement. Its full wor
 Third and fourth count one span stage each after repeat. To price a third span pass include direct, line, refine, repeat and third. For the fourth include all five earlier stages plus fourth. The [trajectory](TRAJECTORY.md) counts paragraphs touched in each stage against its immediate input. Proposal totals measure net differences from the original.
 
 Precision adds one factual pass directly to line. Include direct and line once each for the complete workflow. Leaving all words unchanged still consumes the pass.
+
+Fifth and sixth add one call per batch each to fourth and fifth respectively. The [coverage report](COVERAGE.md) and [trajectory](TRAJECTORY.md) run locally and consume no model calls.
