@@ -45,6 +45,36 @@ class AccountingTests(unittest.TestCase):
         self.assertEqual(data["unrecognized_directories"], 0)
         self.assertEqual(data["totals"]["calls"], 1)
 
+    def test_proof_terms_and_protected_suggestions(self):
+        row = render(self.case, self.case, "proof")
+        row["withheld"] = [{"suggestion": "private"}]
+        save(self.root / "proof/proposals.jsonl", [row])
+        stage(self.root / "proof")
+        data = dict(passages=1, clear=0, review=1, unavailable=0, flags=1, recurrent=1,
+                    possible_substitutions=0, speech=0, pronoun=1, secret="private")
+        save(self.root / "terminology-proof/summary.json", [data])
+        result = report(self.root)
+        self.assertEqual(result["incomplete_runs"], 0)
+        self.assertEqual(result["totals"]["calls"], 1)
+        self.assertEqual(result["runs"]["proof"]["counts"]["withheld_suggestions"], 1)
+        self.assertEqual(result["runs"]["terminology-proof"]["summary"]["recurrent"], 1)
+        self.assertNotIn("private", compact(result))
+        save(self.root / "terminology-source/summary.json", [dict(data, flags=0)])
+        self.assertEqual(report(self.root)["incomplete_runs"], 1)
+
+    def test_discarded_batches_with_abstentions(self):
+        folder = self.root / "prose-anchored-proof"
+        stage(folder)
+        data = dict(n=1, chapters=1, left="anchored", right="proof", rubric="prose", net=0, ci95=None,
+                    counts=dict(left=0, right=0, tie=0, identical=0, disagreement=0, abstain=1),
+                    failures=dict(opposed=0, split_tie=0, one_abstain=1, both_abstain=0))
+        save(folder / "summary.json", [data])
+        save(folder / "invalid-batches.json", [dict(batches=1, ballots=1, details=["private"])])
+        result = report(self.root)
+        self.assertEqual(result["incomplete_runs"], 0)
+        self.assertEqual(result["runs"][folder.name]["summary"]["discarded"], {"batches": 1, "ballots": 1})
+        self.assertNotIn("private", compact(result))
+
     def test_retry_reuse_and_unknown_token_counts(self):
         attempt(self.root, status="failed", usage=None)
         attempt(self.root, "0000-retry-1")

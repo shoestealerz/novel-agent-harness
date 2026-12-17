@@ -10,7 +10,7 @@ from protocol import compact, digest, keyed, load
 from reader import versions
 
 CONTROLS = ("original", "standard", "contrast", "reference")
-METHODS = (*CONTROLS, "direct", "voice", "source", "economy", "synthesis", "restore", "scene", "anchored", "finish")
+METHODS = (*CONTROLS, "direct", "voice", "source", "economy", "synthesis", "restore", "scene", "anchored", "finish", "proof")
 FLAGS = ("layout", "unavailable", "proposal_status", "term_count", "quote_balance",
          "number_change", "duplicate_boundary")
 VERDICTS = ("screen_only", "unsupported", "inconsistent", "uncertain", "dismissed", "disputed",
@@ -66,6 +66,14 @@ def outcome(data, label, kind):
         eligible = agree + votes["disagreement"]
         return dict(result, counts=votes, failures=failures, net=net, ci95=ci, agreements=agree,
                     agreement_n=eligible, agreement_rate=agree / eligible if eligible else None)
+
+    if kind == "terminology":
+        categories = ("clear", "review", "unavailable")
+        cautions = ("recurrent", "possible_substitutions", "speech", "pronoun")
+        result = counts(data, ("passages", *categories, "flags", *cautions))
+        require(sum(result[k] for k in categories) == result["passages"])
+        require(result["review"] <= result["flags"] and all(result[k] <= result["flags"] for k in cautions))
+        return result
 
     statuses = ("clear", "review", "invalid") if kind == "continuity" else (
         "complete", "unresolved", "invalid", "withheld")
@@ -168,7 +176,7 @@ def volume(rows):
 def labels():
     for method in METHODS:
         yield method, "edit"
-        for prefix in ("audit", "continuity"):
+        for prefix in ("audit", "continuity", "terminology"):
             yield f"{prefix}-{method}", prefix
         for right in METHODS:
             if method != right:
@@ -213,12 +221,20 @@ def report(root, *, aggregates_only=False):
                         require(list(versions(cases, [rows])) == [label])
                         run["counts"] = volume(rows)
                         run["counts"]["changed"] = sum(row["changed"] for row in rows)
+                        require(all(isinstance(r.get("withheld", []), list) for r in rows))
+                        run["counts"]["withheld_suggestions"] = sum(len(r.get("withheld", [])) for r in rows)
                         run["counts"]["statuses"] = sparse(Counter(row["status"] for row in rows),
                             ("edited", "unchanged", "invalid", "partial", "review", "withheld"))
             else:
                 result = outcome(read(path / "summary.json"), label, kind)
                 if cases:
                     require(result.get("passages", result.get("n")) == len(cases))
+                rejected = path / "invalid-batches.json"
+                if kind in ("prose", "fidelity") and rejected.exists():
+                    excluded = counts(read(rejected), ("batches", "ballots"))
+                    require(0 <= excluded["batches"] <= excluded["ballots"] <= 2 * result["counts"]["abstain"])
+                    require(bool(excluded["ballots"]) == bool(excluded["batches"]))
+                    result["discarded"] = excluded
                 run["summary"] = result
         except INVALID:
             issues.add("missing_or_invalid_output")
@@ -235,7 +251,7 @@ def report(root, *, aggregates_only=False):
         elif kind == "alignment" and not any((path / name).exists() for name in ("plan.json", "calls", "usage.json")):
             # Independently supplied cases (e.g. transfer) have no alignment invocation.
             stages = []
-        elif kind == "continuity" or label in CONTROLS and not (path / "calls").exists():
+        elif kind in ("continuity", "terminology") or (label in CONTROLS and not (path / "calls").exists()):
             stages = []
         elif (kind in ("prose", "fidelity") and summary and summary["counts"]["identical"] == summary["n"]
               and not (path / "calls").exists()):
