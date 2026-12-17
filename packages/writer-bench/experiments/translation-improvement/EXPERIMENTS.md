@@ -118,3 +118,22 @@ Try two simpler contracts, with no changes to the earlier variants.
 2. **Source lines** asks for complete English lines citing a Chinese paragraph ID. Require every ID to exist and every English line to be represented once. Resolve evidence directly from the source. Withhold substitutions too broad for a factual check. Accepting a citation is a mechanical check, never automatic approval. Rate both original and altered bilingual inputs, and inspect the evidence for actual support.
 
 All confirmation runs use fresh output directories. The initial focused English probe run overlapped adding a separate bilingual mode to the shared target file. Repeat that focused pilot from a single code revision and check whether outputs match. Report any difference.
+
+## D7d7 recovery policy
+
+Strict complete copyediting with paragraph checks restored all text exactly on 42 of the 60 perturbed English passages and altered two paragraphs on the corresponding natural sample. Ten responses failed ID checks in each condition. Eight had the correct numeric ID sequence with the p prefix omitted throughout. The other two contained a shifted sequence and IDs starting at one for a noninitial passage.
+
+The two experimental postprocessors retain the original raw output. First allow a bare numeric representation only when the complete ordered list of numbers matches the p-prefixed focus list one-for-one. A partial set, mixed notation, changed order or a Chinese c prefix is never rebound. Then consider one separate focused reply solely for remaining invalid cases, with the same task and decoding. Use the existing separate generations for this estimate and charge their full measured token and time cost on those cases. Never inspect gold edits to choose whether to retry. Keep invalid outputs, content vetoes, returned unchanged text and accepted revisions distinct. Do not call an identity fallback a successful repair.
+
+Compare sparse, focused and complete modes on the disjoint development sample. Prefer the least complex method that achieves high local repair and exact full-window recovery while seldom changing unrelated paragraphs. Evaluate changed wording on the unaltered sample. Treat high rejection or excessive caution as a limitation. Record final criteria before the separate validation split is opened.
+
+In the initial pilot, accepting the eight complete numeric sequences raised exact-window recovery from 42 to 48 of 60. Retrying two invalid cases recovered no additional exact windows. On natural input the two proposals that passed ordinary paragraph checks were both harmful. One introduced spurious markup in a name and the other inserted an ungrammatical string of function words. Keep those results. Add an explicit conservative alternative that accepts at most a single word insertion, deletion or substitution within a changed paragraph and withholds new markup, while retaining the standard paragraph checks. Score this variation independently. It cannot certify factual correctness or style.
+
+Replay examples use separate, matched checkpoint runs from the same tasks and model. Here `first` is a copyedit run and `second` a focused run. The second is needed for the paired-file check even in the no-retry replay.
+
+```sh
+node --experimental-strip-types src/translation/polish-replay.ts \
+  "$first/records.jsonl" "$second/records.jsonl" "$private/compact" compact
+```
+
+The first 60 English probes yielded 50 entirely restored windows using the single-word limit, ID normalization and a single retry where needed. The unaltered pilot kept all 60 windows. One of those 60 was an invalid-response fallback. These are development results. The perturbations typically involve one word, so this comparison favors restraint and says little about how to fix longer mistranslations. Verify independently on natural prose and source-based cases.
