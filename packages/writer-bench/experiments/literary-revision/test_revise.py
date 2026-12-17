@@ -39,6 +39,7 @@ class ChapterWorkflow(unittest.TestCase):
         self.readings = []
         self.line_edits = [{"number": 2, "cue": "灯火", "replacement": "Lamplight."}]
         self.spans = [{"number": 1, "before": "evening", "after": "nightfall", "cue": "黄昏"}]
+        self.repeat_spans = [{"number": 1, "before": "nightfall", "after": "twilight", "cue": "黄昏"}]
         self.choice = "take"
         self.enterContext(patch("inference._exec", self.transcript))
 
@@ -51,7 +52,8 @@ class ChapterWorkflow(unittest.TestCase):
         if prompt.startswith(line.PROMPT):
             stage = "line"
         elif stage == "edits" and "spans" in fields["edits"]["items"]["properties"]:
-            stage = "splice"
+            # Both passes have the same schema. Recognize the revised fixture by its working text.
+            stage = "repeat" if data[0]["english"][0][1] == "Private nightfall." else "splice"
         elif stage == "edits" and "decisions" in fields["edits"]["items"]["properties"]:
             stage = "selective"
         self.calls.append(stage)
@@ -68,8 +70,9 @@ class ChapterWorkflow(unittest.TestCase):
             ]}
         elif stage == "line":
             answer = {"edits": [dict(id=card["id"], corrections=self.line_edits) for card in data]}
-        elif stage == "splice":
-            answer = {"edits": [dict(id=card["id"], spans=self.spans) for card in data]}
+        elif stage in ("splice", "repeat"):
+            spans = self.repeat_spans if stage == "repeat" else self.spans
+            answer = {"edits": [dict(id=card["id"], spans=spans) for card in data]}
         elif stage == "selective":
             self.readings.extend(data)
             answer = {"edits": [dict(id=card["id"], decisions=[
@@ -417,6 +420,42 @@ class ChapterWorkflow(unittest.TestCase):
         self.invoke("refine", error="line/review.html")
         self.assertEqual(self.calls, ["matches", "edits", "line"])
         self.assertFalse((self.out / "refine").exists())
+
+    def test_repeat_reuses_refined_lines_and_base_effort(self):
+        flags = ("--direct-effort", "xhigh", "--refine-effort", "medium")
+        console = self.invoke("repeat", *flags)
+        stages = {"alignment": "high", "direct": "xhigh", "line": "high", "refine": "medium", "repeat": "high"}
+        for name, effort in stages.items():
+            self.assertEqual(console.count(f'"stage":"{name}"'), 1)
+            self.assertEqual(load(self.out / name / "plan.json")[0]["effort"], effort)
+            self.assertEqual(load(self.out / name / "calls/0000/receipt.json")[0]["effort"], effort)
+        self.assertEqual(load(self.out / "refine/proposals.jsonl")[0]["english"], ["Private nightfall.", "Lamplight."])
+        final, = load(self.out / "repeat/proposals.jsonl")
+        self.assertEqual(final["method"], "repeat")
+        self.assertEqual(final["english"], ["Private twilight.", "Lamplight."])
+        self.invoke("repeat", "--direct-effort", "xhigh", error="settings changed")
+        self.invoke("repeat", *flags, "--audit")
+        self.invoke("repeat", *flags, "--audit")
+        self.assertEqual(self.calls, ["matches", "edits", "line", "splice", "repeat", "reviews"])
+
+    def test_repeat_retry_preserves_stage_history_and_withheld_suggestions(self):
+        self.line_edits[0]["cue"] = "无据"
+        self.spans.append(dict(number=2, before="Lights", after="Lamps", cue="无据"))
+        self.repeat_spans[0]["cue"] = "无据"
+        self.fail_stage = "repeat"
+        self.invoke("repeat", error="--retry-failed")
+        self.assertFalse((self.out / "proposed.txt").exists())
+        self.fail_stage = None
+        self.invoke("repeat", "--retry-failed", "1")
+        self.invoke("repeat", "--retry-failed", "1")
+        self.assertEqual(self.calls, ["matches", "edits", "line", "splice", "repeat", "repeat"])
+        self.assertEqual(load(self.out / "repeat/usage.json")[0]["failed_attempts"], 1)
+        self.assertEqual(load(self.out / "repeat/proposals.jsonl")[0]["english"], ["Private nightfall.", "Lights."])
+        queue = load(self.out / "withheld.jsonl")
+        self.assertEqual([(r["stage"], r["paragraph"]) for r in queue],
+                         [("line", 2), ("refine", 2), ("repeat", 1)])
+        self.assertEqual(load(self.out / "review.json")[0]["withheld_by_stage"],
+                         {"direct": 0, "line": 1, "refine": 1, "repeat": 1})
 
     def test_scene_retry_reuses_interpretation(self):
         self.fail_stage = "edits"

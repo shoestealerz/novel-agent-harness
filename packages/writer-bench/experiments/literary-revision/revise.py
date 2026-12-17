@@ -19,6 +19,7 @@ import line
 import reader
 import reconcile
 import refine
+import repeat
 import restore
 import scene
 import selective
@@ -41,6 +42,7 @@ EDITORS = {
     "splice": splice.process,
     "selective": selective.process,
     "refine": refine.process,
+    "repeat": repeat.process,
 }
 METHODS = (*EDITORS, "anchored")
 DRAFTS = {
@@ -53,10 +55,11 @@ DRAFTS = {
     "splice": ("direct",),
     "selective": ("line",),
     "refine": ("line",),
+    "repeat": ("refine",),
 }
 WITH_FINISH = ("finish", "reconcile")
-WITH_DIRECT = ("line", "splice", "selective", "refine")
-EFFORT_OVERRIDES = {"finish": WITH_FINISH, "direct": WITH_DIRECT, "refine": ("refine",)}
+WITH_DIRECT = ("line", "splice", "selective", "refine", "repeat")
+EFFORT_OVERRIDES = {"finish": WITH_FINISH, "direct": WITH_DIRECT, "refine": ("refine", "repeat")}
 STAGED_WITHHELD = (*WITH_FINISH, *WITH_DIRECT)
 EFFORTS = ("medium", "high", "xhigh", "max")
 
@@ -73,9 +76,9 @@ def parser():
     cli.add_argument("--finish-effort", choices=EFFORTS,
                      help="Override only the finishing pass for finish or reconcile")
     cli.add_argument("--direct-effort", choices=EFFORTS,
-                     help="Override only the initial direct draft for line, splice, selective or refine")
+                     help="Override only the initial direct draft for line, splice, selective, refine or repeat")
     cli.add_argument("--refine-effort", choices=EFFORTS,
-                     help="Override only the final phrase pass for refine")
+                     help="Override only the first phrase pass for refine or repeat")
     cli.add_argument("--batch", type=int, default=4)
     cli.add_argument("--audit", action="store_true", help="Run additional remote source checks")
     return cli
