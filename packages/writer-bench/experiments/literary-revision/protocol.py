@@ -39,6 +39,7 @@ def options(parser: argparse.ArgumentParser):
     parser.add_argument("--model", default="gpt-6.3-astra")
     parser.add_argument("--effort", default="high", choices=("medium", "high", "xhigh", "max"))
     parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--retry-failed", type=int, default=0)
     return parser
 
 
@@ -105,6 +106,10 @@ def trials(args, jobs, runner=None):
     if runner is None:
         from inference import run_model
         runner = run_model
+    from inference import RecordedFailure
+    limit = getattr(args, "retry_failed", 0)
+    if limit < 0:
+        raise ValueError("Expected nonnegative retry limit")
     if args.workers < 1 or not jobs:
         raise ValueError("Expected at least one worker and one request")
     root = private_dir(args.out)
@@ -112,8 +117,18 @@ def trials(args, jobs, runner=None):
     run = {"model": args.model, "effort": args.effort, "requests": [digest(job) for job in jobs]}
     save(root / "plan.json", [run])
 
+    previous = [[] for _ in jobs]
+
     def run_one(i):
-        return runner(*jobs[i], calls / f"{i:04d}", model=args.model, effort=args.effort)
+        for attempt in range(limit + 1):
+            suffix = f"-retry-{attempt}" if attempt else ""
+            destination = calls / f"{i:04d}{suffix}"
+            try:
+                return runner(*jobs[i], destination, model=args.model, effort=args.effort)
+            except RecordedFailure as failure:
+                if attempt == limit:
+                    raise
+                previous[i].append((failure.seconds, failure.usage))
 
     results = [None] * len(jobs)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -130,6 +145,14 @@ def trials(args, jobs, runner=None):
     tokens = {key: sum(r["usage"][key] for r in results)
               for key in ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens")}
     summary = {**tokens, "seconds": round(sum(r["seconds"] for r in results), 3), "calls": len(results)}
+    prior = [entry for group in previous for entry in group]
+    if prior:
+        summary["calls"] += len(prior)
+        summary["failed_attempts"] = len(prior)
+        summary["unknown_usage"] = sum(usage is None for _, usage in prior)
+        summary["seconds"] = round(summary["seconds"] + sum(seconds for seconds, _ in prior), 3)
+        for key in tokens:
+            summary[key] += sum(usage[key] for _, usage in prior if usage is not None)
     save(root / "usage.json", [summary])
     print(compact(summary), flush=True)
     return [r["answer"] for r in results]

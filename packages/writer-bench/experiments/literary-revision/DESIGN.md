@@ -99,3 +99,13 @@ The first development prose ballot preferred direct to unchanged English on both
 | P7e | Reuse independent controls to check the new reviewers | study/{DESIGN.md,DEVELOPMENT.md,calibrate.py,test_calibrate.py} | P6,P6a |
 
 Apply the new reading rubric to the same 48 rating-separated pairs from the earlier public DITING diagnostic. This tests only sentence-level agreement with fluency ratings. Expect shared candidates and only six source groups. For meaning, blind the new fidelity reviewer to the established direction of the 36 development-only Chinese contrasts from the first study. Also run the error detector on clean input with an altered proposal. Distinguish discovering an error, correctly identifying a disputed contrast and spotting natural subtle errors. Never use either set as a clean final evaluation of prose. Reviewers cannot see answer keys. Keep the same model and effort as the main ballots.
+
+### P7f explicit recovery
+
+During parallel model review five completed CLI streams contained an unexpected event. Their answers were rejected. The temporary logs do not establish whether that event involved a tool. The existing check must remain strict. Repeating the entire run would charge for the same successful work. Extend the receipt mechanism to resume only verified, failed entries, at the operator's explicit request.
+
+| ID | Scope | Files | Depends on |
+| --- | --- | --- | --- |
+| P7f | Add opt-in retries of recorded failures, with separate attempt costs | study/{inference.py,protocol.py,test_retry.py,DESIGN.md,INFERENCE.md} | P7e |
+
+A nonnegative `--retry-failed N` permits moving past at most N already-failed receipts per job in the original directory and numbered retry directories. Never bypass active, damaged, partial or mismatched receipts. Do not retry a fresh failure within the invocation. Count previous elapsed time, calls, tokens and any unavailable costs. Leave the prompt, model, reviewer ordering and inputs unchanged. Keep old contracts and successful receipts compatible.

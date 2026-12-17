@@ -38,3 +38,9 @@ The owner-only `receipt.json` starts in `running` state before launch and is rep
 Results contain `answer`, original wall time in `seconds`, `cached` and `usage`. Usage contains `input_tokens`, `cached_input_tokens`, `output_tokens` and `reasoning_output_tokens`. Count each receipt once. Cached inputs and reasoning are subsets of input and output respectively. A local replay incurs no new model usage. Failed receipts retain elapsed time, a sanitized reason and valid final usage when available. Missing usage means unknown cost. Keep receipts private. The runner neither prints nor saves CLI event streams, stderr or raw prompts.
 
 Run `python3.11 -B -m unittest` here for offline tests, including a synthetic executable that exercises process isolation, concurrent resume, failure handling and receipt integrity.
+
+### Resuming a failed study invocation
+
+The higher-level commands also accept `--retry-failed N`. With the default 0, failures stop the run. After inspecting a failed attempt, repeat the identical command with `--retry-failed 1` to reuse prior successes and allow a separate attempt for each verified failed request. The retry directory has a suffix such as `-retry-1`. Keep using that flag for replays. A new failure stops that invocation. Inspect it before increasing the allowed number of existing failures. A running receipt or a mismatch always stops the process.
+
+The stage total includes failed attempts with known usage and time. `unknown_usage` counts attempts whose tokens were unavailable. In that situation the cost is a lower bound. Canceled jobs can leave a partial stage. Report failures from those private receipts even when no stage summary exists.
