@@ -31,6 +31,7 @@ class ChapterWorkflow(unittest.TestCase):
         self.calls = []
         self.fail_stage = None
         self.omit = False
+        self.evidence = "灯火"
         self.enterContext(patch("inference._exec", self.transcript))
 
     def transcript(self, args, prompt, schema, timeout):
@@ -45,10 +46,16 @@ class ChapterWorkflow(unittest.TestCase):
                 id=card["id"], first=1, last=2, first_cue="私密", last_cue=self.cue,
                 confidence=self.confidence, note="Private <script>boundary</script>",
             ) for card in data["focuses"]]}
+        elif stage == "readings":
+            answer = {"readings": [
+                dict(id=card["id"], notes=[dict(cue=self.evidence, reading="灯光。")]) for card in data
+            ]}
         elif stage == "edits":
-            economy = "changes" in fields[stage]["items"]["properties"]
-            if economy:
+            properties = fields[stage]["items"]["properties"]
+            if "changes" in properties:
                 edit = {"changes": [{"number": 1, "replacement": self.edits[0]}]}
+            elif "corrections" in properties:
+                edit = {"corrections": [{"number": 2, "replacement": "Lamplight.", "cue": self.evidence}]}
             else:
                 edit = {"english": self.edits}
             answer = {"edits": [] if self.omit else [dict(id=card["id"], **edit) for card in data]}
@@ -102,6 +109,41 @@ class ChapterWorkflow(unittest.TestCase):
                 self.assertEqual(self.calls, requested + ["reviews"])
                 self.assertEqual(load(folder / "audit/summary.json")[0]["complete"], 1)
                 self.assertTrue(all(not p.stat().st_mode & 0o077 for p in folder.rglob("*")))
+
+    def test_restore_uses_validated_economy_draft_and_replays_both_stages(self):
+        self.invoke("restore")
+        draft, = load(self.out / "economy/proposals.jsonl")
+        restored, = load(self.out / "restore/proposals.jsonl")
+        self.assertEqual(draft["english"], self.edits)
+        self.assertEqual(restored["english"], [draft["english"][0], "Lamplight."])
+        self.assertEqual(restored["evidence"], [{"paragraph": 2, "cue": "灯火"}])
+        self.assertIn(b"Lamplight.", (self.out / "proposed.txt").read_bytes())
+        self.invoke("restore", "--audit")
+        self.assertEqual(self.calls, ["matches", "edits", "edits", "reviews"])
+
+    def test_scene_retry_reuses_interpretation(self):
+        self.fail_stage = "edits"
+        self.invoke("scene", error="--retry-failed")
+        notes, = load(self.out / "scene/interpret/notes.jsonl")
+        self.assertEqual(notes["notes"][0]["cue"], "灯火")
+        self.fail_stage = None
+        self.invoke("scene", "--retry-failed", "1")
+        self.invoke("scene", "--retry-failed", "1")
+        self.assertEqual(self.calls, ["matches", "readings", "edits", "edits"])
+        self.assertEqual(load(self.out / "scene/edit/usage.json")[0]["failed_attempts"], 1)
+        self.assertEqual(load(self.out / "scene/proposals.jsonl")[0]["english"], self.edits)
+
+    def test_unsupported_cues_stop_before_export(self):
+        self.evidence = "无据"
+        for method, error, expected in [("scene", "scene/interpret", ["matches", "readings"]),
+                                        ("restore", "restore/review.html", ["matches", "edits", "edits"])]:
+            with self.subTest(method=method):
+                folder = self.out / method
+                self.args[-1] = str(folder)
+                self.calls.clear()
+                self.invoke(method, error=error)
+                self.assertEqual(self.calls, expected)
+                self.assertFalse((folder / "proposed.txt").exists())
 
     def test_uncertain_or_unsupported_alignment_stops_before_edit(self):
         for confidence, cue in [("uncertain", "灯火"), ("clear", "wrong cue")]:

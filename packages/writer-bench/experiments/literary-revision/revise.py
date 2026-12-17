@@ -14,12 +14,22 @@ import economy
 import edit
 import fidelity
 import reader
+import restore
+import scene
 import synthesis
 from inference import run_model
 from protocol import compact, match, options, private_dir, save, trials
 
 
-METHODS = (*edit.BRIEFS, "economy", "synthesis")
+EDITORS = {
+    **dict.fromkeys(edit.BRIEFS, edit.process),
+    "economy": economy.process,
+    "synthesis": synthesis.process,
+    "restore": restore.process,
+    "scene": scene.process,
+}
+METHODS = (*EDITORS, "anchored")
+DRAFTS = {"synthesis": ("voice", "source"), "restore": ("economy",), "anchored": ("economy",)}
 
 
 class WorkflowError(RuntimeError):
@@ -114,18 +124,21 @@ def propose(aligned, args, runner=None):
     """Run a method and its dependencies, retaining each stage independently."""
     method = args.method
     paths = {}
-    process = edit.process
-    if method == "economy":
-        process = economy.process
-    elif method == "synthesis":
-        for name in ("voice", "source"):
-            propose(aligned, argparse.Namespace(**{**vars(args), "method": name}), runner)
-            paths[name] = args.out / name / "proposals.jsonl"
-        process = synthesis.process
+    if method == "anchored":
+        import anchored
+        process = anchored.process
+    else:
+        process = EDITORS[method]
+    for name in DRAFTS.get(method, ()):
+        propose(aligned, argparse.Namespace(**{**vars(args), "method": name}), runner)
+        paths[name] = args.out / name / "proposals.jsonl"
     stage = _stage(args, method, **paths)
     try:
         rows = process(aligned, stage, runner)
     except ValueError:
+        if method == "scene":
+            raise WorkflowError("Check scene/interpret and scene/edit for unsupported Chinese notes, "
+                                "mismatched IDs or changed inputs. Preserve the run and use a new --out.") from None
         raise WorkflowError("Editor response IDs or stage inputs do not match. Check the latest stage's "
                             "private plan and receipts. Keep those files and use a new --out.") from None
     edit.publish(stage, rows)

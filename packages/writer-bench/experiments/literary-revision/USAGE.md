@@ -30,8 +30,11 @@ Select a method explicitly. The example uses one direct editing pass.
 | `source` | Source-first reading of meaning, imagery and agency |
 | `economy` | Selective paragraph replacements |
 | `synthesis` | Generate voice and source drafts, then ask a fresh editor to combine or improve them |
+| `restore` | Revise an economy draft to recover source details, requiring a Chinese cue for each correction |
+| `anchored` | Recheck an economy draft against the Chinese and original English, withholding corrections that drop protected expressions |
+| `scene` | [Interpret the Chinese first](SCENE.md), then give a fresh editor those notes and the bilingual passage |
 
-The defaults are `--model gpt-6.3-astra`, `--effort high`, `--batch 4` passages per editing request and `--workers 3` concurrent requests per stage. Use fewer workers to reduce concurrent account use. Synthesis adds two drafting stages. Custom chapters do not import the study glossary. Check names and established terms separately.
+The defaults are `--model gpt-6.3-astra`, `--effort high`, `--batch 4` passages per editing request and `--workers 3` concurrent requests per stage. Use fewer workers to reduce concurrent account use. Synthesis adds two drafting stages. Restore, anchored and scene each add one stage. The command runs all prerequisites and keeps separate receipts for each. Custom chapters do not import the study glossary. Check names and established terms separately.
 
 Add `--audit` for extra [source fidelity checks](FIDELITY.md). You can add it later by repeating the same command with that flag. It screens changes against the source and can request independent verification. The audit cannot approve changes or guarantee correctness. A failed audit leaves the proposed copy available for inspection.
 
@@ -41,6 +44,7 @@ Open **`comparison.html`** locally. Compare each passage with the original, expa
 
 - `summary.json` records changes, partial alignments and continuity counts. Check `continuity/continuity.jsonl` for [warnings](CONTINUITY.md). A clear result only means no warning fired.
 - `alignment/review.html` shows numbered English and Chinese text with suggested ranges. `alignment/cases.jsonl` contains the aligned passages. Each editing stage keeps its own `proposals.jsonl`.
+- For restore or anchored, compare the working draft in `economy/proposals.jsonl` with the final method’s proposals. Review withheld suggestions in `anchored/proposals.jsonl`. For scene, check `scene/interpret/notes.jsonl` against the Chinese. A matching cue cannot establish that the interpretation is correct.
 - With `--audit`, inspect `audit/audit.jsonl` and `audit/summary.json` for findings, disagreements and unresolved cases. The main summary stays independent of this optional stage.
 - Each model stage has a request plan, private call receipts and, once complete, a usage summary. Keep the entire directory private, including reports that open offline.
 
@@ -54,6 +58,7 @@ Repeat the command with the same files, output directory, method, batch size, mo
 | Recorded CLI failure | Inspect the private failed receipt. After fixing the cause, repeat with `--retry-failed 1`. Keep that flag on future replays. Each increment permits one more verified previous failure per request. Fresh failures stop immediately. |
 | Running, damaged or mismatched receipt | Check whether a worker is still active. Do not edit or delete receipts. Preserve the directory and use a fresh `--out` if recovery is impossible. A fresh run incurs new model calls. |
 | Unsupported or uncertain alignment | Editing stops. Read `alignment/review.html` and `alignment/response.json`. Verify the chapters correspond and correct the input pairing or layout before a fresh run. |
+| Unsupported scene notes | Check `scene/interpret` for missing Chinese cues. Editing stops if any passage has no supported note. Preserve the run and use a fresh directory to try again. |
 | Invalid edits | Check the affected method's `review.html` for valid passages and labeled original fallbacks. For missing or mismatched response IDs, consult the stage receipts and numbered alignment review. No complete reading copy is issued. A completed but unusable response requires a new run. |
 
 The command never guesses missing ranges, automatically publishes prose or adopts revisions. Run the synthetic tests from this study directory with `python3.11 -B -m unittest test_revise`.
