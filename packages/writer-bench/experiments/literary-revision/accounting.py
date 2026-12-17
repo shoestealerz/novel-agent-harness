@@ -10,7 +10,8 @@ from protocol import compact, digest, keyed, load
 from reader import versions
 
 CONTROLS = ("original", "standard", "contrast", "reference")
-METHODS = (*CONTROLS, "direct", "voice", "source", "economy", "synthesis", "restore", "scene", "anchored", "finish", "proof")
+METHODS = (*CONTROLS, "direct", "voice", "source", "economy", "synthesis", "restore", "scene", "anchored", "finish", "proof",
+           "texture", "reconcile", "detail", "refinish")
 FLAGS = ("layout", "unavailable", "proposal_status", "term_count", "quote_balance",
          "number_change", "duplicate_boundary")
 VERDICTS = ("screen_only", "unsupported", "inconsistent", "uncertain", "dismissed", "disputed",

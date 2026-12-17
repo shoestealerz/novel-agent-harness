@@ -45,6 +45,16 @@ class AccountingTests(unittest.TestCase):
         self.assertEqual(data["unrecognized_directories"], 0)
         self.assertEqual(data["totals"]["calls"], 1)
 
+    def test_composed_passes_count_incremental_work(self):
+        stages = ("texture", "reconcile", "detail", "refinish")
+        for name in stages:
+            save(self.root / name / "proposals.jsonl", [render(self.case, self.case, name)])
+            stage(self.root / name)
+        data = report(self.root)
+        self.assertEqual(data["incomplete_runs"], 0)
+        self.assertEqual(data["unrecognized_directories"], 0)
+        self.assertEqual(data["totals"]["calls"], len(stages))
+
     def test_proof_terms_and_protected_suggestions(self):
         row = render(self.case, self.case, "proof")
         row["withheld"] = [{"suggestion": "private"}]
