@@ -21,10 +21,20 @@ Send only the relevant `cards` to each isolated session with the grading instruc
 
 ## Interpret the result
 
-Votes are lists of objects carrying the exact public `id` and `choice` of `A`, `B`, `tie` or `abstain`. Return exactly one vote per presented card, in any order. The scorer rejects incomplete, duplicate, unknown or invalid votes and mismatched presentations. A failed review requires explicit handling by the caller. Never fill missing votes with abstentions.
+Votes are lists of objects carrying the exact public `id` and `choice` of `A`, `B`, `tie` or `abstain`. Return exactly one vote per presented card, in any order. The scorer rejects incomplete, duplicate, unknown or invalid votes and mismatched presentations. The evaluator stops on an invalid batch by default. Never fill individual gaps in a partial ballot.
 
 - `counts` partitions all `n` passages. Two votes for the same underlying version produce `right` or `left`. Two ties give `tie`. Automatic ties are counted separately as `identical`. Any abstention gives `abstain`. Other splits give `disagreement`.
 - `failures` subdivides disagreements into `opposed` and `split_tie`, and abstentions into `one_abstain` and `both_abstain`. The private `outcomes` maps each original ID to its count category. Remove this field before publishing aggregates.
 - `agreements` counts stable choices including explicit ties. `agreement_n` counts presented pairs with two non-abstaining votes. `agreement_rate` divides the two, or is null when undefined.
 - `net` is (stable right wins − stable left wins) / `n`. All other categories contribute zero. Multiply by 100 for percentage points. Positive values favor the right version.
 - `chapters` counts distinct chapters. `ci95` gives descriptive 2.5th and 97.5th percentiles of 10,000 bootstrap net estimates (fixed seed 0), or null for one chapter. Each draw samples the same number of chapters with replacement, including every passage in each chosen chapter and recomputing the denominator. With few chapters or identical effects this interval can be coarse or collapse to one value. It cannot capture shared reviewer bias or establish that a revision preserved meaning.
+
+## Discard an unusable review batch
+
+[P7u](DESIGN.md) adds the optional `--abstain-invalid-batch` switch to `evaluate.py`. Decide on the policy before reviewing preferences. The default still rejects a batch with missing, duplicate or foreign card IDs or a blank rationale.
+
+With the switch enabled, a schema-valid reply with either defect loses **every vote in that batch**. The evaluator records one abstention per expected card ID, using the original packet as its only source of IDs. Each generated ballot has an `invalid_batch` flag of `card_coverage` or `blank_rationale`. Valid batches, including those in the other presentation, remain intact. Scoring still includes every passage in the net denominator. Transport errors, failed receipts, schema errors and invalid inputs still stop evaluation.
+
+The private `invalid-batches.json` file counts discarded `batches` and affected `ballots` separately, including zeros on a clean opt-in run. Each entry in `details` gives the zero-based `job` index matching the call directory, presentation direction (`reverse`), flag and expected ballot count. Ballots count presentations, so the two orders can contribute two affected ballots for one passage. Reviewer-chosen abstentions have no evaluator flag.
+
+To apply this policy to a completed set of calls that failed ballot validation, repeat the same command in the same output directory with this switch added. Keep the inputs, seed, model, effort, batch size and any previous retry options unchanged. The policy runs after receipt validation. It leaves prompts, job order, costs and saved replies intact and never requests a new preference to replace a rejected batch.

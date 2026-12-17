@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 from blind import packet, score
+from inference import _check
 from protocol import DATA_RULE, STRING, array_schema, compact, digest, groups, load, match, object_schema, options, private_dir, save, trials
 
 
@@ -80,12 +81,30 @@ def review(args, cases, left, right, runner=None):
     prompts = [(DATA_RULE + RUBRICS[args.rubric] + QUESTION + compact(batch), SCHEMA) for _, batch in jobs]
     replies = trials(args, prompts, runner) if jobs else []
     votes = [[], []]
-    for (i, cards), response in zip(jobs, replies, strict=True):
-        ordered = match(cards, response["votes"])
-        if any(not v["reason"].strip() for v in ordered):
-            raise ValueError("Missing review rationale")
+    abstain = getattr(args, "abstain_invalid_batch", False)
+    invalid = []
+    for job, ((i, cards), response) in enumerate(zip(jobs, replies, strict=True)):
+        if abstain:
+            # Only a complete, schema-valid response is eligible for this policy.
+            _check(SCHEMA, response)
+        flag = "card_coverage"
+        try:
+            ordered = match(cards, response["votes"])
+            if any(not v["reason"].strip() for v in ordered):
+                flag = "blank_rationale"
+                raise ValueError("Missing review rationale")
+        except ValueError:
+            if not abstain:
+                raise
+            invalid.append({"job": job, "reverse": bool(i), "flag": flag, "ballots": len(cards)})
+            ordered = [{"id": card["id"], "choice": "abstain", "invalid_batch": flag,
+                        "reason": "Entire review batch discarded by the evaluator."} for card in cards]
         votes[i].extend(ordered)
     result = score(sessions[0][1], votes[0], sessions[1][1], votes[1])
+    if abstain:
+        save(args.out / "invalid-batches.json", [{
+            "batches": len(invalid), "ballots": sum(item["ballots"] for item in invalid), "details": invalid,
+        }])
     save(args.out / "ballots.jsonl", votes)
     save(args.out / "decisions.json", [result.pop("outcomes")])
     result.update({
@@ -104,6 +123,8 @@ def main():
         parser.add_argument(switch, type=Path, required=True)
     parser.add_argument("--batch", type=int, default=5)
     parser.add_argument("--rubric", choices=RUBRICS, default="prose")
+    parser.add_argument("--abstain-invalid-batch", action="store_true",
+                        help="Discard an entire review batch on bad card coverage or a blank rationale")
     args = parser.parse_args()
     result = review(args, load(args.cases), load(args.left), load(args.right))
     print(compact({k: result[k] for k in ("n", "counts", "net", "ci95")}))
