@@ -9,7 +9,8 @@ from inference import COUNTS, InferenceError, _decode, _usage
 from protocol import compact, digest, keyed, load
 from reader import versions
 
-METHODS = ("original", "direct", "voice", "source", "economy", "synthesis", "restore", "scene", "anchored")
+CONTROLS = ("original", "standard", "contrast", "reference")
+METHODS = (*CONTROLS, "direct", "voice", "source", "economy", "synthesis", "restore", "scene", "anchored", "finish")
 FLAGS = ("layout", "unavailable", "proposal_status", "term_count", "quote_balance",
          "number_change", "duplicate_boundary")
 VERDICTS = ("screen_only", "unsupported", "inconsistent", "uncertain", "dismissed", "disputed",
@@ -234,7 +235,7 @@ def report(root, *, aggregates_only=False):
         elif kind == "alignment" and not any((path / name).exists() for name in ("plan.json", "calls", "usage.json")):
             # Independently supplied cases (e.g. transfer) have no alignment invocation.
             stages = []
-        elif kind == "continuity" or label == "original":
+        elif kind == "continuity" or label in CONTROLS and not (path / "calls").exists():
             stages = []
         elif (kind in ("prose", "fidelity") and summary and summary["counts"]["identical"] == summary["n"]
               and not (path / "calls").exists()):

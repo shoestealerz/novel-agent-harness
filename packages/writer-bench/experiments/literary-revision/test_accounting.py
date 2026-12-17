@@ -35,6 +35,16 @@ class AccountingTests(unittest.TestCase):
         self.case = {"id": "private", "english": ["An old oak."]}
         save(self.root / "cases.jsonl", [self.case])
 
+    def test_fixed_reference_labels(self):
+        for name in ("reference", "contrast", "standard", "finish"):
+            row = render(self.case, {"english": self.case["english"]}, name)
+            save(self.root / name / "proposals.jsonl", [row])
+        stage(self.root / "finish")
+        data = report(self.root)
+        self.assertEqual(data["incomplete_runs"], 0)
+        self.assertEqual(data["unrecognized_directories"], 0)
+        self.assertEqual(data["totals"]["calls"], 1)
+
     def test_retry_reuse_and_unknown_token_counts(self):
         attempt(self.root, status="failed", usage=None)
         attempt(self.root, "0000-retry-1")
