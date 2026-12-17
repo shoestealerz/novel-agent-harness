@@ -17,6 +17,7 @@
     "writer-bench": "./src/cli.ts"
   },
   "scripts": {
+    "literary": "python3.11 -B experiments/literary-revision/revise.py",
     "revise": "node --experimental-strip-types src/translation/revise.ts",
     "test": "node --experimental-strip-types --test",
     "typecheck": "tsgo --noEmit",

@@ -1,0 +1,186 @@
+"""Offline end-to-end checks using synthetic CLI transcripts with real receipts."""
+from contextlib import redirect_stderr, redirect_stdout
+import io
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from inference import InferenceError
+from protocol import load
+import revise
+
+
+class ChapterWorkflow(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.english = self.root / "english"
+        self.chinese = self.root / "chinese"
+        self.original = "\ufeff  Private dusk. \r\n\r\n\tLights.\n"
+        self.english.write_bytes(self.original.encode())
+        self.chinese.write_bytes("私密黄昏。\n灯火。".encode())
+        self.out = self.root / "proposal"
+        self.args = ["--input", str(self.english), "--source", str(self.chinese), "--out", str(self.out)]
+        self.confidence = "clear"
+        self.cue = "灯火"
+        self.edits = ["Private evening.", "Lights."]
+        self.calls = []
+        self.fail_stage = None
+        self.omit = False
+        self.enterContext(patch("inference._exec", self.transcript))
+
+    def transcript(self, args, prompt, schema, timeout):
+        data = json.loads(prompt.rsplit("\n", 1)[-1])
+        fields = json.loads(schema)["properties"]
+        stage = next(iter(fields))
+        self.calls.append(stage)
+        if stage == self.fail_stage:
+            raise InferenceError("Synthetic failure")
+        if stage == "matches":
+            answer = {"matches": [dict(
+                id=card["id"], first=1, last=2, first_cue="私密", last_cue=self.cue,
+                confidence=self.confidence, note="Private <script>boundary</script>",
+            ) for card in data["focuses"]]}
+        elif stage == "edits":
+            economy = "changes" in fields[stage]["items"]["properties"]
+            if economy:
+                edit = {"changes": [{"number": 1, "replacement": self.edits[0]}]}
+            else:
+                edit = {"english": self.edits}
+            answer = {"edits": [] if self.omit else [dict(id=card["id"], **edit) for card in data]}
+        elif stage == "reviews":
+            answer = {"reviews": [dict(id=card["id"], status="complete", issues=[], note="Private") for card in data]}
+        else:
+            raise AssertionError("Unexpected stage")
+        events = [
+            dict(type="thread.started"), dict(type="turn.started"),
+            dict(type="item.completed", item=dict(type="agent_message", text=json.dumps(answer))),
+            dict(type="turn.completed", usage=dict(input_tokens=10, cached_input_tokens=2,
+                                                   output_tokens=4, reasoning_output_tokens=1)),
+        ]
+        return "\n".join(map(json.dumps, events)).encode(), 0
+
+    def invoke(self, method="direct", *args, error=None):
+        stream = io.StringIO()
+        with patch.object(sys, "argv", ["revise.py", *self.args, "--method", method, *args]), \
+                redirect_stdout(stream), redirect_stderr(stream):
+            if error:
+                with self.assertRaises(SystemExit) as exit:
+                    revise.main()
+                self.assertEqual(exit.exception.code, 2)
+            else:
+                revise.main()
+        console = stream.getvalue()
+        self.assertIn("remotely", console)
+        self.assertNotIn("Private", console)
+        self.assertNotIn("私密", console)
+        if error:
+            self.assertIn(error, console)
+        return console
+
+    def test_methods_and_later_audit_reuse_receipts(self):
+        for method in ("direct", "voice", "source", "economy", "synthesis"):
+            with self.subTest(method=method):
+                folder = self.out / method
+                self.args[-1] = str(folder)
+                self.calls.clear()
+                self.invoke(method)
+                requested = ["matches"] + ["edits"] * (3 if method == "synthesis" else 1)
+                self.assertEqual(self.calls, requested)
+                proposed = folder / "proposed.txt"
+                self.assertEqual(proposed.read_bytes(), self.original.replace("dusk", "evening").encode())
+                self.assertEqual(self.english.read_bytes(), self.original.encode())
+                self.assertIn("Private <mark>evening</mark>.", (folder / "comparison.html").read_text())
+                self.assertEqual(load(folder / "continuity/summary.json")[0]["clear"], 1)
+                self.assertEqual(load(folder / "summary.json")[0]["method"], method)
+                self.assertFalse((folder / "audit").exists())
+                self.invoke(method, "--audit", "--workers", "1")
+                self.assertEqual(self.calls, requested + ["reviews"])
+                self.assertEqual(load(folder / "audit/summary.json")[0]["complete"], 1)
+                self.assertTrue(all(not p.stat().st_mode & 0o077 for p in folder.rglob("*")))
+
+    def test_uncertain_or_unsupported_alignment_stops_before_edit(self):
+        for confidence, cue in [("uncertain", "灯火"), ("clear", "wrong cue")]:
+            with self.subTest(confidence=confidence):
+                self.confidence, self.cue = confidence, cue
+                folder = self.out / confidence
+                self.args[-1] = str(folder)
+                self.calls.clear()
+                self.invoke(error="alignment/review.html")
+                self.assertEqual(self.calls, ["matches"])
+                page = (folder / "alignment/review.html").read_text()
+                self.assertIn("Private dusk.", page)
+                self.assertIn("私密黄昏", page)
+                self.assertNotIn("<script>", page)
+                self.assertTrue((folder / "alignment/response.json").exists())
+                self.assertFalse((folder / "proposed.txt").exists())
+
+    def test_partial_alignment_and_continuity_warning(self):
+        self.confidence = "partial"
+        self.edits[1] = "“Lights."
+        self.invoke()
+        summary = load(self.out / "summary.json")[0]
+        self.assertEqual(summary["partial_alignments"], 1)
+        self.assertEqual(summary["continuity"]["flags"]["quote_balance"], 1)
+        self.assertIn("“Lights.", (self.out / "proposed.txt").read_text())
+
+    def test_invalid_draft_stops_synthesis_and_preserves_review(self):
+        self.edits = ["One paragraph."]
+        self.invoke("synthesis", error="voice/review.html")
+        self.assertEqual(self.calls, ["matches", "edits"])
+        self.assertIn("Incomplete revision", (self.out / "voice/review.html").read_text())
+        self.assertEqual(load(self.out / "voice/proposals.jsonl")[0]["status"], "invalid")
+        self.assertFalse((self.out / "proposed.txt").exists())
+
+    def test_malformed_coverage_cannot_be_retried_as_a_transport_failure(self):
+        self.omit = True
+        self.invoke(error="Editor response IDs")
+        self.invoke("direct", "--retry-failed", "1", error="Editor response IDs")
+        self.assertEqual(self.calls, ["matches", "edits"])
+        self.assertTrue((self.out / "direct/calls/0000/receipt.json").exists())
+        self.assertFalse((self.out / "proposed.txt").exists())
+
+    def test_explicit_retry_and_copy_recovery(self):
+        self.fail_stage = "edits"
+        self.invoke(error="--retry-failed")
+        self.fail_stage = None
+        self.invoke(error="--retry-failed")
+        self.assertEqual(self.calls, ["matches", "edits"])
+        self.invoke("direct", "--retry-failed", "1")
+        self.assertEqual(self.calls, ["matches", "edits", "edits"])
+        self.assertTrue((self.out / "direct/calls/0000-retry-1/receipt.json").exists())
+        (self.out / "comparison.html").unlink()
+        self.invoke("direct", "--retry-failed", "1")
+        self.assertTrue((self.out / "comparison.html").exists())
+        self.assertEqual(len(self.calls), 3)
+
+    def test_resume_refuses_changed_inputs_copies_and_missing_receipts(self):
+        self.invoke()
+        self.invoke("source", error="settings changed")
+        self.english.write_bytes(self.original.replace("\t", " ").encode())
+        self.invoke(error="settings changed")
+        self.english.write_bytes(self.original.encode())
+        copy = self.out / "proposed.txt"
+        copy.write_bytes(b"User edit")
+        self.invoke(error="review copy differs")
+        self.assertEqual(copy.read_bytes(), b"User edit")
+        (self.out / "direct/calls/0000/receipt.json").unlink()
+        self.invoke(error="Model stage stopped")
+        self.assertEqual(self.calls, ["matches", "edits"])
+
+    def test_unsafe_directory_before_model_work(self):
+        self.out.mkdir(mode=0o700)
+        (self.out / "foreign").touch()
+        self.invoke(error="empty --out")
+        (self.out / "foreign").unlink()
+        self.out.chmod(0o755)
+        self.invoke(error="private output")
+        self.assertFalse(self.calls)
+
+
+if __name__ == "__main__":
+    unittest.main()
