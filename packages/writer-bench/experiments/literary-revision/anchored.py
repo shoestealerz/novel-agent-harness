@@ -67,14 +67,17 @@ def combine(case, draft, focus, answer):
     withheld, accepted = [], []
     for entry in answer["corrections"]:
         n, cue, new = entry["number"], entry["cue"], entry["replacement"]
-        if (type(n) is not int or n in seen or not 1 <= n <= len(text) or not cue.strip()
-                or not any(cue in line for line in focus["zh_focus"])):
+        if (type(n) is not int or n in seen or not 1 <= n <= len(text) or not new.strip()
+                or "\r" in new or new.count("\n") != text[n-1].count("\n")):
             return render(case, {"english": []}, "anchored")
         seen.add(n)
         if new == text[n - 1]:
             continue
         missing = [term for term in bindings.get(n, []) if not contains(new, term)]
         proof = {"paragraph": case["start"] + n - 1, "cue": cue}
+        if not cue.strip() or not any(cue in line for line in focus["zh_focus"]):
+            withheld.append({**proof, "reason": "unsupported_cue", "suggestion": new})
+            continue
         if missing:
             withheld.append({**proof, "missing": missing, "suggestion": new})
             continue

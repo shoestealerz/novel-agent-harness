@@ -62,3 +62,7 @@ Repeat the command with the same files, output directory, method, batch size, mo
 | Invalid edits | Check the affected method's `review.html` for valid passages and labeled original fallbacks. For missing or mismatched response IDs, consult the stage receipts and numbered alignment review. No complete reading copy is issued. A completed but unusable response requires a new run. |
 
 The command never guesses missing ranges, automatically publishes prose or adopts revisions. Run the synthetic tests from this study directory with `python3.11 -B -m unittest test_revise`.
+
+## Inspect the corrections
+
+The private `review.json` lists passage and paragraph counts, partial source matches, continuity warnings, terminology warnings and withheld replacements. Inspect `terminology/terminology.jsonl` for lost expressions and possible substitutions. `withheld.jsonl` is empty when nothing was withheld. For the anchored method, it records a proposed replacement and either the protected phrase it would lose or an unsupported Chinese citation. The proposed copy retains the first-pass wording for that paragraph. For an explanation of the limits, see [protecting expressions](ANCHORED.md) and [terminology review](TERMINOLOGY.md).

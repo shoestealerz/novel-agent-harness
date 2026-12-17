@@ -29,4 +29,12 @@ class Bindings(TestCase):
         self.assertEqual(row["withheld"][0]["missing"], ["Jade Hall"])
         self.assertEqual(row["evidence"][0]["paragraph"], 18)
         bad = {"number": 2, "cue": "unrelated", "replacement": "Day."}
-        self.assertEqual(combine(case, draft, view, {"corrections": [bad]})["status"], "invalid")
+        result = combine(case, draft, view, {"corrections": [
+            {"number": 1, "cue": "黄昏", "replacement": "At Jade Hall."}, bad,
+        ]})
+        self.assertEqual(result["english"], ["At Jade Hall.", "Dawn."])
+        self.assertEqual(result["withheld"][0]["reason"], "unsupported_cue")
+        self.assertNotIn("Day.", result["english"])
+        for invalid in [[bad, bad], [{**bad, "number": 0}], [{**bad, "replacement": " "}],
+                        [{**bad, "replacement": "A\nB"}]]:
+            self.assertEqual(combine(case, draft, view, {"corrections": invalid})["status"], "invalid")

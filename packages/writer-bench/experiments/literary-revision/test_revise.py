@@ -121,6 +121,22 @@ class ChapterWorkflow(unittest.TestCase):
         self.invoke("restore", "--audit")
         self.assertEqual(self.calls, ["matches", "edits", "edits", "reviews"])
 
+    def test_anchored_unverified_cue_retains_economy(self):
+        self.evidence = "不相关"
+        self.invoke("anchored")
+        self.assertEqual(self.calls, ["matches", "edits", "edits"])
+        self.assertEqual(load(self.out / "review.json")[0]["withheld"], 1)
+        self.assertEqual(load(self.out / "withheld.jsonl")[0]["reason"], "unsupported_cue")
+        self.assertEqual((self.out / "proposed.txt").read_bytes(), self.original.replace("dusk", "evening").encode())
+        self.assertEqual(load(self.out / "terminology/summary.json")[0]["passages"], 1)
+        self.invoke("anchored", "--audit")
+        self.assertEqual(self.calls, ["matches", "edits", "edits", "reviews"])
+
+    def test_anchored_valid_cue_applies(self):
+        self.invoke("anchored")
+        self.assertIn(b"Lamplight.", (self.out / "proposed.txt").read_bytes())
+        self.assertEqual(load(self.out / "review.json")[0]["withheld"], 0)
+
     def test_scene_retry_reuses_interpretation(self):
         self.fail_stage = "edits"
         self.invoke("scene", error="--retry-failed")

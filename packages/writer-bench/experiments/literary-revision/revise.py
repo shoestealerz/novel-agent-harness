@@ -17,6 +17,7 @@ import reader
 import restore
 import scene
 import synthesis
+import terminology
 from inference import run_model
 from protocol import compact, match, options, private_dir, save, trials
 
@@ -193,6 +194,12 @@ def process(args, runner=None):
     counts = continuity.summarize(records)
     save(root / "continuity/continuity.jsonl", records)
     save(root / "continuity/summary.json", [counts])
+    terms = terminology.inspect_terms(aligned, rows)
+    term_counts = terminology.summarize(terms)
+    save(root / "terminology/terminology.jsonl", terms)
+    save(root / "terminology/summary.json", [term_counts])
+    withheld = [item for row in rows for item in row.get("withheld", [])]
+    save(root / "withheld.jsonl", withheld)
     if counts["invalid"]:
         raise WorkflowError("Invalid structure. Inspect continuity/continuity.jsonl before proceeding.")
     if _inputs(args) != inputs:
@@ -206,6 +213,9 @@ def process(args, runner=None):
         "continuity": counts,
     }
     save(root / "summary.json", [result])
+    result["terminology"] = term_counts
+    result["withheld"] = len(withheld)
+    save(root / "review.json", [result])
     if args.audit:
         stage = _stage(args, "audit")
         audit, summary = fidelity.process(aligned, rows, stage, runner)
@@ -235,8 +245,9 @@ def main():
         print("Check partial source boundaries and flagged passages before accepting edits.", file=sys.stderr)
     if args.audit:
         print("Inspect audit/audit.jsonl for disputed or unresolved meaning changes.", file=sys.stderr)
-    print("Review comparison.html and continuity/continuity.jsonl before adopting any changes. "
-          "proposed.txt is a reading copy.", file=sys.stderr)
+    print("Review comparison.html before adopting changes. Check review.json, withheld.jsonl, "
+          "continuity/continuity.jsonl and terminology/terminology.jsonl. proposed.txt is a reading copy.",
+          file=sys.stderr)
 
 
 if __name__ == "__main__":
