@@ -35,3 +35,5 @@ For proof include all three prerequisite stages. For the final-pass compute tria
 For reconciliation include the direct edit, the three finishing stages and reconciliation. Texture consumes a finished copy. Detail consumes an anchored copy. Refinish consumes detail. In the comparison between two xhigh configurations, standard represents mixed effort, with only the last stage at xhigh. The challenger uses xhigh throughout. These labels are local to their comparisons. Cross-directory comparisons carry only the cost of additional reviews.
 
 Line and splice each add one stage to direct editing. Selective adds a decision stage to the two input versions. Include all distinct upstream stages once, counting a shared direct draft only once. Joint comparison reports in [JOINT.md](JOINT.md) revalidate both sets of ballots without spending more model tokens.
+
+Refine adds an exact span pass on top of the direct and line stages. For the first-stage effort comparisons standard is the existing two-pass high-effort line revision, while line is the result of using xhigh for the first pass only. Original generation costs stay in the trials that produced those versions.
