@@ -1,0 +1,627 @@
+{
+  "alignment": {
+    "paragraphs": 51,
+    "passages": 12,
+    "words": 1765
+  },
+  "audits": {
+    "direct": {
+      "checks": 25,
+      "complete": 10,
+      "confirmed_material_introduced": 0,
+      "confirmed_material_repaired": 10,
+      "cost": {
+        "cached_input_tokens": 35200,
+        "calls": 11,
+        "failed_attempts": 0,
+        "input_tokens": 144056,
+        "output_tokens": 12654,
+        "reasoning_output_tokens": 7393,
+        "receipts": 11,
+        "retries": 0,
+        "seconds": 309.216,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "introduced": {
+        "critical": 0,
+        "material": 0,
+        "minor": 0
+      },
+      "invalid": 0,
+      "passages": 12,
+      "passages_material_introduced": 0,
+      "passages_material_repaired": 5,
+      "pre_existing": {
+        "critical": 0,
+        "material": 0,
+        "minor": 0
+      },
+      "repaired": {
+        "critical": 0,
+        "material": 11,
+        "minor": 14
+      },
+      "screened_issues": 25,
+      "unresolved": 2,
+      "verdicts": {
+        "confirmed": 23,
+        "dismissed": 1,
+        "downgraded": 1
+      },
+      "withheld": 0
+    },
+    "finish": {
+      "checks": 21,
+      "complete": 12,
+      "confirmed_material_introduced": 0,
+      "confirmed_material_repaired": 8,
+      "cost": {
+        "cached_input_tokens": 42240,
+        "calls": 9,
+        "failed_attempts": 0,
+        "input_tokens": 120737,
+        "output_tokens": 9618,
+        "reasoning_output_tokens": 5105,
+        "receipts": 9,
+        "retries": 0,
+        "seconds": 238.577,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "introduced": {
+        "critical": 0,
+        "material": 0,
+        "minor": 0
+      },
+      "invalid": 0,
+      "passages": 12,
+      "passages_material_introduced": 0,
+      "passages_material_repaired": 4,
+      "pre_existing": {
+        "critical": 0,
+        "material": 0,
+        "minor": 0
+      },
+      "repaired": {
+        "critical": 0,
+        "material": 8,
+        "minor": 13
+      },
+      "screened_issues": 21,
+      "unresolved": 0,
+      "verdicts": {
+        "confirmed": 21
+      },
+      "withheld": 0
+    },
+    "line": {
+      "checks": 24,
+      "complete": 11,
+      "confirmed_material_introduced": 0,
+      "confirmed_material_repaired": 9,
+      "cost": {
+        "cached_input_tokens": 28160,
+        "calls": 12,
+        "failed_attempts": 2,
+        "input_tokens": 133429,
+        "output_tokens": 10624,
+        "reasoning_output_tokens": 5713,
+        "receipts": 12,
+        "retries": 2,
+        "seconds": 715.9680000000001,
+        "unknown_seconds": 0,
+        "unknown_usage": 2
+      },
+      "introduced": {
+        "critical": 0,
+        "material": 0,
+        "minor": 0
+      },
+      "invalid": 0,
+      "passages": 12,
+      "passages_material_introduced": 0,
+      "passages_material_repaired": 4,
+      "pre_existing": {
+        "critical": 0,
+        "material": 0,
+        "minor": 0
+      },
+      "repaired": {
+        "critical": 0,
+        "material": 10,
+        "minor": 14
+      },
+      "screened_issues": 24,
+      "unresolved": 1,
+      "verdicts": {
+        "confirmed": 23,
+        "downgraded": 1
+      },
+      "withheld": 0
+    }
+  },
+  "chapters": 6,
+  "checks": {
+    "continuity-direct": {
+      "clear": 9,
+      "flags": {
+        "term_count": 3
+      },
+      "invalid": 0,
+      "passages": 12,
+      "review": 3
+    },
+    "continuity-finish": {
+      "clear": 10,
+      "flags": {
+        "term_count": 2
+      },
+      "invalid": 0,
+      "passages": 12,
+      "review": 2
+    },
+    "continuity-line": {
+      "clear": 9,
+      "flags": {
+        "term_count": 3
+      },
+      "invalid": 0,
+      "passages": 12,
+      "review": 3
+    },
+    "terminology-direct": {
+      "clear": 10,
+      "flags": 3,
+      "passages": 12,
+      "possible_substitutions": 0,
+      "pronoun": 0,
+      "recurrent": 3,
+      "review": 2,
+      "speech": 0,
+      "unavailable": 0
+    },
+    "terminology-finish": {
+      "clear": 9,
+      "flags": 4,
+      "passages": 12,
+      "possible_substitutions": 1,
+      "pronoun": 0,
+      "recurrent": 3,
+      "review": 3,
+      "speech": 0,
+      "unavailable": 0
+    },
+    "terminology-line": {
+      "clear": 10,
+      "flags": 3,
+      "passages": 12,
+      "possible_substitutions": 0,
+      "pronoun": 0,
+      "recurrent": 3,
+      "review": 2,
+      "speech": 0,
+      "unavailable": 0
+    }
+  },
+  "edits": {
+    "direct": {
+      "changed": 50,
+      "cost": {
+        "cached_input_tokens": 0,
+        "calls": 4,
+        "failed_attempts": 0,
+        "input_tokens": 47498,
+        "output_tokens": 34474,
+        "reasoning_output_tokens": 31650,
+        "receipts": 4,
+        "retries": 0,
+        "seconds": 710.657,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 51,
+      "passages": 12,
+      "statuses": {
+        "edited": 12
+      },
+      "withheld_suggestions": 0,
+      "words": 2037
+    },
+    "finish": {
+      "changed": 49,
+      "cost": {
+        "cached_input_tokens": 0,
+        "calls": 4,
+        "failed_attempts": 0,
+        "input_tokens": 51673,
+        "output_tokens": 42762,
+        "reasoning_output_tokens": 40390,
+        "receipts": 4,
+        "retries": 0,
+        "seconds": 868.574,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 51,
+      "passages": 12,
+      "statuses": {
+        "edited": 12
+      },
+      "withheld_suggestions": 0,
+      "words": 1848
+    },
+    "line": {
+      "changed": 50,
+      "cost": {
+        "cached_input_tokens": 13824,
+        "calls": 5,
+        "failed_attempts": 1,
+        "input_tokens": 64111,
+        "output_tokens": 18643,
+        "reasoning_output_tokens": 15122,
+        "receipts": 5,
+        "retries": 1,
+        "seconds": 399.724,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 51,
+      "passages": 12,
+      "statuses": {
+        "edited": 12
+      },
+      "withheld_suggestions": 0,
+      "words": 2031
+    },
+    "original": {
+      "changed": 0,
+      "paragraphs": 51,
+      "passages": 12,
+      "statuses": {
+        "unchanged": 12
+      },
+      "withheld_suggestions": 0,
+      "words": 1765
+    }
+  },
+  "joint": {
+    "direct-finish": {
+      "both_wins": 2,
+      "prose_wins_fidelity_losses": 6,
+      "table": {
+        "loss": {
+          "loss": 0,
+          "other": 1,
+          "win": 0
+        },
+        "other": {
+          "loss": 2,
+          "other": 0,
+          "win": 0
+        },
+        "win": {
+          "loss": 6,
+          "other": 1,
+          "win": 2
+        }
+      }
+    },
+    "direct-line": {
+      "both_wins": 2,
+      "prose_wins_fidelity_losses": 1,
+      "table": {
+        "loss": {
+          "loss": 1,
+          "other": 1,
+          "win": 0
+        },
+        "other": {
+          "loss": 0,
+          "other": 2,
+          "win": 0
+        },
+        "win": {
+          "loss": 1,
+          "other": 5,
+          "win": 2
+        }
+      }
+    },
+    "original-finish": {
+      "both_wins": 12,
+      "prose_wins_fidelity_losses": 0,
+      "table": {
+        "loss": {
+          "loss": 0,
+          "other": 0,
+          "win": 0
+        },
+        "other": {
+          "loss": 0,
+          "other": 0,
+          "win": 0
+        },
+        "win": {
+          "loss": 0,
+          "other": 0,
+          "win": 12
+        }
+      }
+    }
+  },
+  "pairs": {
+    "fidelity-direct-finish": {
+      "agreement_n": 12,
+      "agreement_rate": 0.9166666666666666,
+      "agreements": 11,
+      "chapters": 6,
+      "ci95": [
+        -0.8333333333333334,
+        -0.16666666666666666
+      ],
+      "cost": {
+        "cached_input_tokens": 47133,
+        "calls": 6,
+        "failed_attempts": 0,
+        "input_tokens": 72086,
+        "output_tokens": 2802,
+        "reasoning_output_tokens": 1450,
+        "receipts": 6,
+        "retries": 0,
+        "seconds": 92.755,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "counts": {
+        "abstain": 0,
+        "disagreement": 1,
+        "identical": 0,
+        "left": 8,
+        "right": 2,
+        "tie": 1
+      },
+      "discarded": {
+        "ballots": 0,
+        "batches": 0
+      },
+      "failures": {
+        "both_abstain": 0,
+        "one_abstain": 0,
+        "opposed": 1,
+        "split_tie": 0
+      },
+      "n": 12,
+      "net": -0.5
+    },
+    "fidelity-direct-line": {
+      "agreement_n": 12,
+      "agreement_rate": 0.5,
+      "agreements": 6,
+      "chapters": 6,
+      "ci95": [
+        -0.3333333333333333,
+        0.3333333333333333
+      ],
+      "cost": {
+        "cached_input_tokens": 34560,
+        "calls": 6,
+        "failed_attempts": 0,
+        "input_tokens": 72495,
+        "output_tokens": 3268,
+        "reasoning_output_tokens": 1827,
+        "receipts": 6,
+        "retries": 0,
+        "seconds": 88.902,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "counts": {
+        "abstain": 0,
+        "disagreement": 6,
+        "identical": 0,
+        "left": 2,
+        "right": 2,
+        "tie": 2
+      },
+      "discarded": {
+        "ballots": 0,
+        "batches": 0
+      },
+      "failures": {
+        "both_abstain": 0,
+        "one_abstain": 0,
+        "opposed": 3,
+        "split_tie": 3
+      },
+      "n": 12,
+      "net": 0.0
+    },
+    "fidelity-original-finish": {
+      "agreement_n": 12,
+      "agreement_rate": 1.0,
+      "agreements": 12,
+      "chapters": 6,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "cached_input_tokens": 34560,
+        "calls": 6,
+        "failed_attempts": 0,
+        "input_tokens": 71438,
+        "output_tokens": 1760,
+        "reasoning_output_tokens": 275,
+        "receipts": 6,
+        "retries": 0,
+        "seconds": 55.213,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "counts": {
+        "abstain": 0,
+        "disagreement": 0,
+        "identical": 0,
+        "left": 0,
+        "right": 12,
+        "tie": 0
+      },
+      "discarded": {
+        "ballots": 0,
+        "batches": 0
+      },
+      "failures": {
+        "both_abstain": 0,
+        "one_abstain": 0,
+        "opposed": 0,
+        "split_tie": 0
+      },
+      "n": 12,
+      "net": 1.0
+    },
+    "prose-direct-finish": {
+      "agreement_n": 12,
+      "agreement_rate": 0.8333333333333334,
+      "agreements": 10,
+      "chapters": 6,
+      "ci95": [
+        0.16666666666666666,
+        1.0
+      ],
+      "cost": {
+        "cached_input_tokens": 27648,
+        "calls": 6,
+        "failed_attempts": 0,
+        "input_tokens": 67405,
+        "output_tokens": 2162,
+        "reasoning_output_tokens": 594,
+        "receipts": 6,
+        "retries": 0,
+        "seconds": 69.263,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "counts": {
+        "abstain": 0,
+        "disagreement": 2,
+        "identical": 0,
+        "left": 1,
+        "right": 9,
+        "tie": 0
+      },
+      "discarded": {
+        "ballots": 0,
+        "batches": 0
+      },
+      "failures": {
+        "both_abstain": 0,
+        "one_abstain": 0,
+        "opposed": 2,
+        "split_tie": 0
+      },
+      "n": 12,
+      "net": 0.6666666666666666
+    },
+    "prose-direct-line": {
+      "agreement_n": 12,
+      "agreement_rate": 0.8333333333333334,
+      "agreements": 10,
+      "chapters": 6,
+      "ci95": [
+        -0.16666666666666666,
+        0.9166666666666666
+      ],
+      "cost": {
+        "cached_input_tokens": 34560,
+        "calls": 6,
+        "failed_attempts": 0,
+        "input_tokens": 67818,
+        "output_tokens": 2070,
+        "reasoning_output_tokens": 491,
+        "receipts": 6,
+        "retries": 0,
+        "seconds": 61.688,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "counts": {
+        "abstain": 0,
+        "disagreement": 2,
+        "identical": 0,
+        "left": 2,
+        "right": 8,
+        "tie": 0
+      },
+      "discarded": {
+        "ballots": 0,
+        "batches": 0
+      },
+      "failures": {
+        "both_abstain": 0,
+        "one_abstain": 0,
+        "opposed": 2,
+        "split_tie": 0
+      },
+      "n": 12,
+      "net": 0.5
+    },
+    "prose-original-finish": {
+      "agreement_n": 12,
+      "agreement_rate": 1.0,
+      "agreements": 12,
+      "chapters": 6,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "cost": {
+        "cached_input_tokens": 41472,
+        "calls": 6,
+        "failed_attempts": 0,
+        "input_tokens": 66748,
+        "output_tokens": 2288,
+        "reasoning_output_tokens": 709,
+        "receipts": 6,
+        "retries": 0,
+        "seconds": 73.847,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "counts": {
+        "abstain": 0,
+        "disagreement": 0,
+        "identical": 0,
+        "left": 0,
+        "right": 12,
+        "tie": 0
+      },
+      "discarded": {
+        "ballots": 0,
+        "batches": 0
+      },
+      "failures": {
+        "both_abstain": 0,
+        "one_abstain": 0,
+        "opposed": 0,
+        "split_tie": 0
+      },
+      "n": 12,
+      "net": 1.0
+    }
+  },
+  "partial": 0,
+  "total": {
+    "cached_input_tokens": 339357,
+    "calls": 81,
+    "failed_attempts": 3,
+    "input_tokens": 979494,
+    "output_tokens": 143125,
+    "reasoning_output_tokens": 110719,
+    "receipts": 81,
+    "retries": 3,
+    "seconds": 3684.384,
+    "unknown_seconds": 0,
+    "unknown_usage": 2
+  }
+}

@@ -6,6 +6,8 @@ Use this command to make a private English reading copy and compare it against t
 
 ## Run
 
+The [frozen experiment](PREREGISTRATION.md) tested `--method fourth` against a direct edit and unchanged English. See [the results](RESULTS.md) for the cost and limitations. Use `--method line` to stop after two editing stages. Use `--method fourth --audit` for the six-stage proposal plus a separate accuracy review. Both variants require the Chinese chapter.
+
 From `packages/writer-bench`, use Bun, Python 3.11 and a compatible signed-in Codex CLI on macOS or Linux. If needed, point `LITERARY_CODEX_BIN` at the executable described in [Inference](INFERENCE.md). No separate API key is required.
 
 Prepare corresponding UTF-8 chapters with **one paragraph per nonblank physical line**. Remove hard wrapping inside paragraphs. The English and Chinese paragraph counts may differ. Each heading or verse line is treated as a paragraph. See [chapter input](CHAPTER.md) for layout details.
@@ -57,6 +59,8 @@ For `finish` and `reconcile` only, `--finish-effort` overrides the effort of the
 Add `--audit` for extra [source fidelity checks](FIDELITY.md). You can add it later by repeating the same command with that flag. It screens changes against the source and can request independent verification. The audit cannot approve changes or guarantee correctness. A failed audit leaves the proposed copy available for inspection.
 
 ## Review the output
+
+Check the command exit status before relying on a report. An intermediate proposals file can survive a failed validation. An interrupted audit can leave the reading copy and comparison available before any concerns report is complete. The chapter command applies its batch setting to both editing and audit stages. The study used an audit batch size of five in the standalone scorer. Those verification requests can differ from the chapter command's default batch of four.
 
 Start with the [offline concerns report](CONCERNS.md). Expand findings to compare numbered passages against Chinese. The command selects the report filename from the audit records on disk, including any saved on a prior visit.
 

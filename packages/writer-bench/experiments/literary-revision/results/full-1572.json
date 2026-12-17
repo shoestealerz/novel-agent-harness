@@ -1,0 +1,258 @@
+{
+  "alignment": {
+    "cost": {
+      "cached_input_tokens": 0,
+      "calls": 1,
+      "failed_attempts": 0,
+      "input_tokens": 21084,
+      "output_tokens": 1976,
+      "reasoning_output_tokens": 498,
+      "receipts": 1,
+      "retries": 0,
+      "seconds": 42.449,
+      "unknown_seconds": 0,
+      "unknown_usage": 0
+    },
+    "paragraphs": 91,
+    "passages": 20,
+    "words": 2864
+  },
+  "audits": {},
+  "chapters": 1,
+  "checks": {
+    "continuity-anchored": {
+      "clear": 18,
+      "flags": {
+        "quote_balance": 1,
+        "unavailable": 1
+      },
+      "invalid": 1,
+      "passages": 20,
+      "review": 1
+    },
+    "continuity-direct": {
+      "clear": 20,
+      "flags": {},
+      "invalid": 0,
+      "passages": 20,
+      "review": 0
+    },
+    "continuity-economy": {
+      "clear": 19,
+      "flags": {
+        "quote_balance": 1
+      },
+      "invalid": 0,
+      "passages": 20,
+      "review": 1
+    },
+    "continuity-finish": {
+      "clear": 19,
+      "flags": {
+        "quote_balance": 1
+      },
+      "invalid": 0,
+      "passages": 20,
+      "review": 1
+    },
+    "continuity-restore": {
+      "clear": 19,
+      "flags": {
+        "quote_balance": 1
+      },
+      "invalid": 0,
+      "passages": 20,
+      "review": 1
+    },
+    "terminology-anchored": {
+      "clear": 18,
+      "flags": 1,
+      "passages": 20,
+      "possible_substitutions": 0,
+      "pronoun": 0,
+      "recurrent": 1,
+      "review": 1,
+      "speech": 0,
+      "unavailable": 1
+    },
+    "terminology-direct": {
+      "clear": 19,
+      "flags": 1,
+      "passages": 20,
+      "possible_substitutions": 0,
+      "pronoun": 0,
+      "recurrent": 1,
+      "review": 1,
+      "speech": 0,
+      "unavailable": 0
+    },
+    "terminology-economy": {
+      "clear": 18,
+      "flags": 2,
+      "passages": 20,
+      "possible_substitutions": 0,
+      "pronoun": 0,
+      "recurrent": 2,
+      "review": 2,
+      "speech": 1,
+      "unavailable": 0
+    },
+    "terminology-finish": {
+      "clear": 19,
+      "flags": 1,
+      "passages": 20,
+      "possible_substitutions": 0,
+      "pronoun": 0,
+      "recurrent": 1,
+      "review": 1,
+      "speech": 0,
+      "unavailable": 0
+    },
+    "terminology-restore": {
+      "clear": 19,
+      "flags": 1,
+      "passages": 20,
+      "possible_substitutions": 0,
+      "pronoun": 0,
+      "recurrent": 1,
+      "review": 1,
+      "speech": 0,
+      "unavailable": 0
+    }
+  },
+  "edits": {
+    "anchored": {
+      "changed": 75,
+      "cost": {
+        "cached_input_tokens": 0,
+        "calls": 5,
+        "failed_attempts": 0,
+        "input_tokens": 67333,
+        "output_tokens": 16316,
+        "reasoning_output_tokens": 13298,
+        "receipts": 5,
+        "retries": 0,
+        "seconds": 347.889,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 91,
+      "passages": 20,
+      "statuses": {
+        "edited": 19,
+        "invalid": 1
+      },
+      "withheld_suggestions": 0,
+      "words": 3109
+    },
+    "direct": {
+      "changed": 82,
+      "cost": {
+        "cached_input_tokens": 6912,
+        "calls": 5,
+        "failed_attempts": 0,
+        "input_tokens": 61612,
+        "output_tokens": 16676,
+        "reasoning_output_tokens": 12145,
+        "receipts": 5,
+        "retries": 0,
+        "seconds": 355.32,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 91,
+      "passages": 20,
+      "statuses": {
+        "edited": 20
+      },
+      "withheld_suggestions": 0,
+      "words": 3260
+    },
+    "economy": {
+      "changed": 77,
+      "cost": {
+        "cached_input_tokens": 0,
+        "calls": 5,
+        "failed_attempts": 0,
+        "input_tokens": 62262,
+        "output_tokens": 19902,
+        "reasoning_output_tokens": 15163,
+        "receipts": 5,
+        "retries": 0,
+        "seconds": 438.808,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 91,
+      "passages": 20,
+      "statuses": {
+        "edited": 19,
+        "unchanged": 1
+      },
+      "withheld_suggestions": 0,
+      "words": 3086
+    },
+    "finish": {
+      "changed": 79,
+      "cost": {
+        "cached_input_tokens": 0,
+        "calls": 5,
+        "failed_attempts": 0,
+        "input_tokens": 68124,
+        "output_tokens": 20271,
+        "reasoning_output_tokens": 17016,
+        "receipts": 5,
+        "retries": 0,
+        "seconds": 423.153,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 91,
+      "passages": 20,
+      "statuses": {
+        "edited": 20
+      },
+      "withheld_suggestions": 0,
+      "words": 3086
+    },
+    "restore": {
+      "changed": 78,
+      "cost": {
+        "cached_input_tokens": 0,
+        "calls": 5,
+        "failed_attempts": 0,
+        "input_tokens": 62449,
+        "output_tokens": 16207,
+        "reasoning_output_tokens": 12789,
+        "receipts": 5,
+        "retries": 0,
+        "seconds": 342.338,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 91,
+      "passages": 20,
+      "statuses": {
+        "edited": 20
+      },
+      "withheld_suggestions": 0,
+      "words": 3112
+    }
+  },
+  "joint": {},
+  "pairs": {},
+  "partial": 0,
+  "total": {
+    "cached_input_tokens": 6912,
+    "calls": 26,
+    "failed_attempts": 0,
+    "input_tokens": 342864,
+    "output_tokens": 91348,
+    "reasoning_output_tokens": 70909,
+    "receipts": 26,
+    "retries": 0,
+    "seconds": 1949.957,
+    "unknown_seconds": 0,
+    "unknown_usage": 0
+  }
+}

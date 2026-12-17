@@ -1,0 +1,71 @@
+{
+  "alignment": {
+    "paragraphs": 51,
+    "passages": 12,
+    "words": 1765
+  },
+  "audits": {},
+  "chapters": 6,
+  "checks": {},
+  "edits": {},
+  "joint": {},
+  "pairs": {
+    "fidelity-direct-finish": {
+      "agreement_n": 12,
+      "agreement_rate": 0.9166666666666666,
+      "agreements": 11,
+      "chapters": 6,
+      "ci95": [
+        -1.0,
+        -0.4166666666666667
+      ],
+      "cost": {
+        "cached_input_tokens": 44800,
+        "calls": 6,
+        "failed_attempts": 0,
+        "input_tokens": 83878,
+        "output_tokens": 2994,
+        "reasoning_output_tokens": 1124,
+        "receipts": 6,
+        "retries": 0,
+        "seconds": 81.928,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "counts": {
+        "abstain": 0,
+        "disagreement": 1,
+        "identical": 0,
+        "left": 10,
+        "right": 1,
+        "tie": 0
+      },
+      "discarded": {
+        "ballots": 0,
+        "batches": 0
+      },
+      "failures": {
+        "both_abstain": 0,
+        "one_abstain": 0,
+        "opposed": 1,
+        "split_tie": 0
+      },
+      "n": 12,
+      "net": -0.75
+    }
+  },
+  "partial": 0,
+  "total": {
+    "cached_input_tokens": 44800,
+    "calls": 6,
+    "failed_attempts": 0,
+    "input_tokens": 83878,
+    "output_tokens": 2994,
+    "reasoning_output_tokens": 1124,
+    "receipts": 6,
+    "retries": 0,
+    "seconds": 81.928,
+    "unknown_seconds": 0,
+    "unknown_usage": 0
+  }
+}

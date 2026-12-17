@@ -8,6 +8,8 @@ The package is independent of OpenCode's runtime. A target is any command that a
 
 ## Editing translated fiction
 
+For a **literary revision with a Chinese source**, use [the bilingual chapter workflow](experiments/literary-revision/USAGE.md). The command `bun run literary` sends paired text to signed-in Codex and writes a separate proposal for review. See the [held-back comparisons](experiments/literary-revision/RESULTS.md) and [benchmark limits](experiments/literary-revision/BENCHMARKS.md) before choosing a method. The novel comparisons use model judges.
+
 Use [the local chapter command](experiments/translation-improvement/USAGE.md) to propose corrections to an English draft, optionally with Chinese evidence. It creates a separate copy and an offline comparison. Review the changes before adopting them.
 
 The [translation study](experiments/translation-improvement/README.md) compares direct editing and conservative proofreading with the same model. The [held-out results](experiments/translation-improvement/RESULTS.md) show a large gain on exact restoration of planted errors, along with missed faults and harmful changes to unaltered text. This experimental command is separate from the released Writer jobs.

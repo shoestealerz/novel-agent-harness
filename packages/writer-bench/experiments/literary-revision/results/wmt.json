@@ -1,0 +1,107 @@
+{
+  "alignment": {
+    "paragraphs": 120,
+    "passages": 120,
+    "words": 2432
+  },
+  "audits": {},
+  "chapters": 120,
+  "checks": {},
+  "edits": {
+    "direct": {
+      "changed": 120,
+      "cost": {
+        "cached_input_tokens": 55296,
+        "calls": 31,
+        "failed_attempts": 1,
+        "input_tokens": 305091,
+        "output_tokens": 16525,
+        "reasoning_output_tokens": 10662,
+        "receipts": 31,
+        "retries": 1,
+        "seconds": 435.936,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 120,
+      "passages": 120,
+      "statuses": {
+        "edited": 120
+      },
+      "withheld_suggestions": 0,
+      "words": 2576
+    },
+    "line": {
+      "changed": 120,
+      "cost": {
+        "cached_input_tokens": 65664,
+        "calls": 30,
+        "failed_attempts": 0,
+        "input_tokens": 309138,
+        "output_tokens": 17569,
+        "reasoning_output_tokens": 12263,
+        "receipts": 30,
+        "retries": 0,
+        "seconds": 450.264,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 120,
+      "passages": 120,
+      "statuses": {
+        "edited": 120
+      },
+      "withheld_suggestions": 1,
+      "words": 2546
+    },
+    "original": {
+      "changed": 0,
+      "paragraphs": 120,
+      "passages": 120,
+      "statuses": {
+        "unchanged": 120
+      },
+      "withheld_suggestions": 0,
+      "words": 2432
+    },
+    "refine": {
+      "changed": 120,
+      "cost": {
+        "cached_input_tokens": 34560,
+        "calls": 30,
+        "failed_attempts": 0,
+        "input_tokens": 306483,
+        "output_tokens": 15187,
+        "reasoning_output_tokens": 11316,
+        "receipts": 30,
+        "retries": 0,
+        "seconds": 400.093,
+        "unknown_seconds": 0,
+        "unknown_usage": 0
+      },
+      "paragraphs": 120,
+      "passages": 120,
+      "statuses": {
+        "edited": 120
+      },
+      "withheld_suggestions": 0,
+      "words": 2522
+    }
+  },
+  "joint": {},
+  "pairs": {},
+  "partial": 0,
+  "total": {
+    "cached_input_tokens": 155520,
+    "calls": 91,
+    "failed_attempts": 1,
+    "input_tokens": 920712,
+    "output_tokens": 49281,
+    "reasoning_output_tokens": 34241,
+    "receipts": 91,
+    "retries": 1,
+    "seconds": 1286.293,
+    "unknown_seconds": 0,
+    "unknown_usage": 0
+  }
+}

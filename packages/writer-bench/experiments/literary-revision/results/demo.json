@@ -1,0 +1,42 @@
+{
+  "additional_cli_verification": {
+    "input_tokens": 115509,
+    "cached_input_tokens": 35200,
+    "output_tokens": 5903,
+    "reasoning_output_tokens": 2476,
+    "seconds": 154.299,
+    "calls": 9
+  },
+  "audit": {
+    "passages": 18,
+    "complete": 17,
+    "invalid": 0,
+    "withheld": 0,
+    "unresolved": 1,
+    "screened_issues": 35,
+    "checks": 35,
+    "verdicts": {
+      "confirmed": 34,
+      "dismissed": 1
+    },
+    "introduced": {
+      "minor": 0,
+      "material": 0,
+      "critical": 0
+    },
+    "confirmed_material_introduced": 0,
+    "passages_material_introduced": 0,
+    "repaired": {
+      "minor": 17,
+      "material": 18,
+      "critical": 0
+    },
+    "confirmed_material_repaired": 18,
+    "passages_material_repaired": 11,
+    "pre_existing": {
+      "minor": 0,
+      "material": 0,
+      "critical": 0
+    }
+  }
+}
