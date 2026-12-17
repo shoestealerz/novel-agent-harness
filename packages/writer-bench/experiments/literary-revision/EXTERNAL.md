@@ -42,3 +42,18 @@ Report `kept` and `changed` separately. Each contains 60 distinct documents, inc
 - `scheduled` retains all cases. `scored` covers completed, aligned responses. An invalid-layout proposal that returned the original text stays in the comparison as a `fallback` and retains its original status in the private record. A withheld passage counts as incomplete. Held individual suggestions leave the actual delivered paragraph available for scoring. The diagnostic never invents a result for an absent proposal.
 
 A single professional reference can penalize good alternatives. These short general-domain segments have limited context, and the public material may have been seen during training. Use the results to describe this particular sample.
+
+## Observed transfer
+
+All 120 cases completed for every method. No fallbacks. The [numeric results](results/external.json) include both groups. For the last five columns below the denominator is the 60 segments changed by professionals.
+
+| Method | Preserved among 60 kept | Exact on changed | Closer | Farther | Equal distance | Total distance on changed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original draft | 60 | 0 | 0 | 0 | 60 | 293 |
+| Direct | 0 | 0 | 0 | 58 | 2 | 1,205 |
+| Line | 0 | 0 | 0 | 57 | 3 | 1,218 |
+| Refine | 0 | 0 | 0 | 57 | 3 | 1,208 |
+
+The literary workflows rewrote every segment that a professional had left alone. Their distances on those 60 segments were 666, 654 and 661 tokens respectively. On the other 60, no output moved closer to the professional wording. The drafts were already strong on this sample. The earlier [conservative proofreader](../translation-improvement/RESULTS.md#external-checks) preserved 49 of the 60 kept drafts.
+
+This is evidence of excessive intervention for general post-editing. Keep the literary workflow opt-in for fiction and review every change. Distance from one reference cannot establish whether an individual alternative lost meaning. These data also cannot tell us how often an editor should intervene in a chapter. See the [benchmark scope](BENCHMARKS.md).
