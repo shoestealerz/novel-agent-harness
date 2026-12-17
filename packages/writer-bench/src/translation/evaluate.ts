@@ -7,6 +7,37 @@ function words(text: string) {
   return text.toLowerCase().replaceAll("’", "'").match(/[\p{L}\p{N}]+(?:'[\p{L}]+)*/gu) ?? []
 }
 
+function occurrences(sequence: string[], anchor: string[]) {
+  if (!anchor.length) return 0
+  return sequence.reduce((count, _, start) =>
+    count + Number(anchor.every((word, offset) => word === sequence[start + offset])), 0)
+}
+
+export function repairState(clean: string, corrupt: string, candidate: string | undefined) {
+  const original = words(clean)
+  const draft = words(corrupt)
+  if (original.join(" ") === draft.join(" ")) throw new Error("Probe must change a word")
+  if (!candidate) return "unaligned"
+  const output = words(candidate)
+  let start = 0
+  while (start < original.length && original[start] === draft[start]) start++
+  let suffix = 0
+  while (suffix < Math.min(original.length, draft.length) - start
+    && original.at(-suffix - 1) === draft.at(-suffix - 1)) suffix++
+  const left = Math.max(0, start - 1)
+  const right = Math.max(0, suffix - 1)
+  const correct = original.slice(left, original.length - right)
+  const fault = draft.slice(left, draft.length - right)
+  const fingerprint = (tokens: string[]) => [occurrences(tokens, correct), occurrences(tokens, fault)].join("/")
+  const gold = fingerprint(original)
+  const before = fingerprint(draft)
+  if (gold === before) return "unresolved"
+  const after = fingerprint(output)
+  if (after === gold) return "recovered"
+  if (after === before) return "retained"
+  return "unresolved"
+}
+
 function editDistance(a: string[], b: string[]) {
   const row = Array.from({ length: b.length + 1 }, (_, i) => i)
   for (let i = 0; i < a.length; i++) {
@@ -53,7 +84,9 @@ export function diagnostics(task: Task, text: string) {
   const target = probe ? input.refs.indexOf(requireString(probe.ref, "probe.ref")) : -1
   if (probe && target < 0) throw new Error("Probe outside focus")
   const untouched = aligned && input.draft.every((line, i) => i === target || line === lines[i])
-  const restored = probe ? aligned && lines[target] === requireString(probe.gold, "probe.gold") : null
+  const gold = probe ? requireString(probe.gold, "probe.gold") : undefined
+  const restored = gold ? aligned && lines[target] === gold : null
+  const local = gold ? repairState(gold, input.draft[target], aligned ? lines[target] : undefined) : null
   return {
     aligned, outlier, title, number, negation, hedge, quote,
     flagged: !aligned || outlier || !!(title || number || negation || hedge || quote),
@@ -62,7 +95,7 @@ export function diagnostics(task: Task, text: string) {
     changed: aligned ? changed : null,
     distance: editDistance(before, after) / Math.max(1, before.length),
     category: probe ? requireString(probe.category, "probe.category") : null,
-    restored,
+    restored, local, recovered: local ? local === "recovered" : null,
     exact: probe ? restored && untouched : null,
     collateral: probe ? !untouched : null,
   }
@@ -121,10 +154,12 @@ export function summarizeResults(records: Results) {
     changedParagraphs: rows.reduce((n, row) => n + (row.changed ?? 0), 0),
     meanWordDistance: rows.reduce((n, r) => n + r.distance, 0) / rows.length,
     probes: probes.length,
+    local: Object.fromEntries(["recovered", "retained", "unresolved", "unaligned"].map((key) =>
+      [key, probes.filter((row) => row.local === key).length])),
     restored: count("restored"), exact: count("exact"), collateral: count("collateral"),
     categories: [...new Set(probes.map((r) => r.category))].map((category) => {
       const subset = probes.filter((r) => r.category === category)
-      return { category, n: subset.length, restored: subset.filter((r) => r.restored).length, exact: subset.filter((r) => r.exact).length }
+      return { category, n: subset.length, recovered: subset.filter((r) => r.recovered).length, restored: subset.filter((r) => r.restored).length, exact: subset.filter((r) => r.exact).length }
     }),
     usage: {
       input: records.reduce((n, r) => n + r.input, 0),

@@ -60,7 +60,7 @@ export function pairedAnalysis(pairs: ReturnType<typeof matchResults>) {
     a: diagnostics(a.task, a.text),
     b: diagnostics(b.task, b.text),
   }))
-  function measure(key: "restored" | "exact" | "same" | "flagged" | "collateral") {
+  function measure(key: "recovered" | "restored" | "exact" | "same" | "flagged" | "collateral") {
     const available = cells.filter((row) => row.a[key] !== null && row.b[key] !== null)
     if (!available.length) return null
     const rows = available.map((row) => ({ chapter: row.chapter, delta: Number(row.b[key]) - Number(row.a[key]) }))
@@ -75,7 +75,7 @@ export function pairedAnalysis(pairs: ReturnType<typeof matchResults>) {
     baseline: summarizeResults(pairs.map((pair) => pair.a)),
     candidate: summarizeResults(pairs.map((pair) => pair.b)),
     candidateMinusBaseline: {
-      exact: measure("exact"), restored: measure("restored"), collateral: measure("collateral"),
+      recovered: measure("recovered"), exact: measure("exact"), restored: measure("restored"), collateral: measure("collateral"),
       unchanged: measure("same"), flagged: measure("flagged"),
     },
   }

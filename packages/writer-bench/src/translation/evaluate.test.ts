@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { directMessages, passage } from "./baseline.ts"
-import { diagnostics, matchResults } from "./evaluate.ts"
+import { diagnostics, matchResults, repairState } from "./evaluate.ts"
 import { chapterInterval } from "./evaluate-paired.ts"
 import { seedTask } from "./evaluate-seeds.ts"
 import { packet, verdicts } from "./review.ts"
@@ -89,4 +89,17 @@ await test("identical texts are ties and position bias cannot award wins", () =>
   assert.throws(() => verdicts(key, [a, a]), /Duplicate/)
   assert.throws(() => verdicts(key, [a]), /missing/)
   assert.throws(() => verdicts(key, [a, { ...b, preference: "c" }]), /Unexpected/)
+})
+
+await test("local repairs survive unrelated edits and do not credit a retained duplicate", () => {
+  const clean = "I met the porter by the gate."
+  const doubled = "I met the the porter by the gate."
+  assert.equal(repairState(clean, doubled, doubled), "retained")
+  assert.equal(repairState(clean, doubled, "I met the porter at sunrise."), "recovered")
+  assert.equal(repairState(clean, doubled, "I waited by the gate."), "unresolved")
+  assert.equal(repairState(clean, doubled, undefined), "unaligned")
+  assert.equal(repairState("A fox fled.", "An fox fled.", "A fox ran!"), "recovered")
+  assert.equal(repairState("They were silent.", "They was silent.", "They was silent!"), "retained")
+  assert.equal(repairState("The rain. The rain.", "The the rain. The rain.", "The rain. The rain."), "recovered")
+  assert.throws(() => repairState("Silence.", "silence", "Silence."), /word/)
 })

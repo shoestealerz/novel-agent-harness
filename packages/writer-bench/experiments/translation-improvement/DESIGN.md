@@ -55,8 +55,10 @@ All paths are relative to packages/writer-bench. Study files live in experiments
 | D7b | Render local manuscript comparisons for close reading | study/reader/{reader.py,test_reader.py,README.md} | D7 |
 | D7c | Implement sparse proposals and guarded full edits, preserve controls | src/translation/{editor*,baseline-run*,model*,baseline.ts}, study/{BASELINES,EXPERIMENTS}.md | D7 |
 | D7c2 | Diagnose poor reviewer calibration without touching model outputs | src/translation/review-judge*.ts, study/{DESIGN,EVALUATION}.md | D7c |
-| D7d | Iterate against development results and document rejected variants | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7a–D7c2 |
-| D7e | Validate selected method, make it usable on other chapters and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md | D7d |
+| D7d | Add localized repair measurement and register the next experiments | src/translation/evaluate*.ts, study/{EXPERIMENTS,DESIGN,EVALUATION}.md | D7a–D7c2 |
+| D7d2 | Test minimal editing, isolated replacements and explicit protected content | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7d |
+| D7d3 | Refine the approach based on development evidence and register validation | src/translation/*, study/{EXPERIMENTS,DESIGN}.md, study/fixtures | D7d2 |
+| D7e | Validate selected method, make it usable on other chapters and verify integration | src/translation/*, study/{EXPERIMENTS,DESIGN,USAGE}.md | D7d3 |
 | D8 | Freeze the chosen comparison and run holdout evaluation | study/PREREGISTRATION.md, study/freeze.json, study/DESIGN.md | D7e |
 | D9 | Integrate, verify, document use, limitations, outcomes and next decisions | README.md, study/{RESULTS,README,DESIGN}.md, study/results | D8 |
 
@@ -69,6 +71,8 @@ D5 research identified two downloadable annotated resources with distinct uses. 
 D7 splits the study into smaller changes after direct edits changed established names and merged dialogue. Source probes and a chapter reader are independent of the editor. Keep book-specific evidence and the reader output outside Git. See [development protocol](EXPERIMENTS.md) for the evidence behind the intervention and how to run each comparison. Any further iterations must be recorded before validation.
 
 The first completed DITING calibration had only 1 of 48 pairs consistently correct, 57 ties in 96 presentations and a 6 to 30 first-to-second position split among choices. D7c2 therefore adds exactly two fixed, exploratory reviewer variants. One focuses on concrete translation defects and requests a concise comparative verdict. The other requests one short comparative observation before the verdict. Compare them on the same inputs, keep all outcomes and never use this diagnostic for confirmatory claims. Even good calibration would concern a small sentence sample. Machine preference remains secondary and cannot by itself promote an editor.
+
+D7d records a development finding. In the first 60 English probes the direct editor restored 12 paragraphs and zero whole windows exactly. Close reading found real repairs with unrelated changes. Add an auxiliary count of restored local word sequences while retaining both exact metrics. Split measurement and subsequent editing changes for review. Unfamiliar paraphrases stay unresolved. D7d2 and D7d3 must keep editor code independent of the perturbation generator and its hidden labels.
 
 ## Open questions
 
