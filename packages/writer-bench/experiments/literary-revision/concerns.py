@@ -23,6 +23,18 @@ VERDICTS = {
 }
 
 
+HELD_REASONS = {
+    "uncertain": "The editor was unsure which reading the Chinese supports. Compare both in context.",
+    "layout": "Check for empty text, outer spaces, line breaks or control characters.",
+    "length": "A phrase exceeded 12 words or 96 characters.",
+    "too_many": "More than three changes were proposed for this paragraph.",
+    "coverage": "The changes covered the whole paragraph or more than half its words.",
+    "ambiguous_or_absent": "The submitted phrase was missing or occurred more than once in the working paragraph.",
+    "partial_word": "The change would split a word.",
+    "overlap": "The change overlapped another suggestion. Check both against the same working text.",
+}
+
+
 def _method(name):
     if not re.fullmatch(r"[a-z][a-z0-9_-]*", name):
         raise ValueError("Invalid stage name")
@@ -149,16 +161,40 @@ def _flag(flag):
 
 
 def _held(item):
+    reason = item.get("reason")
+    fragment = "before" in item
+    # Older runs replay immutable HTML. Preserve their wording and markup.
+    expanded = fragment or item.get("stage") in ("line", "selective") or reason == "uncertain"
     reasons = []
-    if item.get("reason") == "unsupported_cue" or item.get("unsupported"):
-        reasons.append("Chinese cue unsupported")
-    if item.get("quotation_change"):
-        reasons.append("Quotation boundaries changed")
-    if item.get("missing"):
-        reasons.append("Protected wording lost · " + ", ".join(item["missing"]))
-    body = (f'<p>{escape(" · ".join(reasons))}</p><p class="cue"><b>Submitted cue</b> {escape(item["cue"])}</p>'
-            f'<blockquote><b>Not applied in this pass</b><p>{escape(item["suggestion"])}</p></blockquote>')
-    return body
+    if reason in HELD_REASONS:
+        reasons.append(HELD_REASONS[reason])
+    if reason == "unsupported_cue" or item.get("unsupported"):
+        reasons.append("The Chinese cue was empty or did not match the focus exactly."
+                       if expanded else "Chinese cue unsupported")
+    if reason == "quotation_change" or item.get("quotation_change"):
+        reasons.append("Check quotation marks and where the speaker’s words begin and end."
+                       if expanded else "Quotation boundaries changed")
+    if reason == "protected" or item.get("missing"):
+        label = "Check for lost mentions of protected wording" if expanded else "Protected wording lost"
+        terms = ", ".join(item.get("missing", []))
+        reasons.append(label + (" · " + terms if terms else ""))
+    if not reasons:
+        reasons.append("Reason unavailable. Compare the suggestion with the working text.")
+
+    body = f'<p>{escape(" · ".join(reasons))}</p>'
+    if not expanded or item["cue"].strip():
+        body += f'<p class="cue"><b>Submitted cue</b> {escape(item["cue"])}</p>'
+    else:
+        body += '<p class="cue">No Chinese cue supplied.</p>'
+
+    suggestion = escape(item["suggestion"])
+    if fragment:
+        before = escape(item["before"]) if item["before"].strip() else "<i>Empty fragment</i>"
+        after = suggestion if item["suggestion"].strip() else "<i>Empty fragment</i>"
+        return (body + f'<blockquote><b>Submitted fragment</b><p>{before}</p>'
+                f'<b>Proposed fragment · Not applied in this pass</b><p>{after}</p></blockquote>')
+    label = "Proposed paragraph · Not applied in this pass" if expanded else "Not applied in this pass"
+    return body + f'<blockquote><b>{label}</b><p>{suggestion}</p></blockquote>'
 
 
 def _collect(root, method, cases, proposals, notices):
@@ -205,7 +241,7 @@ def _collect(root, method, cases, proposals, notices):
 
     for item in _withheld(root, method, cases, proposals, notices):
         n = item["paragraph"]
-        priority = (not item.get("quotation_change"), n)
+        priority = (not (item.get("quotation_change") or item.get("reason") == "quotation_change"), n)
         groups["withheld"].append((priority, by_number[n], f'{item["stage"].capitalize()} pass',
                                    f"¶{n} · Withheld", _held(item)))
     return groups

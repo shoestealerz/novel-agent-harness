@@ -13,7 +13,7 @@ from protocol import digest, load, save
 import terminology
 
 
-def fixture(root, method="finish"):
+def fixture(root, method="finish", withheld=None):
     original = ["Night fell.", "At West Hall, he helped her.", "“Wait!”", "Two lamps shone."]
     proposed = ["Night fell.", "At East Hall, she helped him.", "“Wait!", "Two lamps glowed."]
     source = ["夜幕降临。", "西堂。", "他扶了她。", "“慢着！”", "两灯亮了。"]
@@ -39,6 +39,17 @@ def fixture(root, method="finish"):
         save(root / "review.json", [{"withheld": 2, "withheld_by_stage": {"economy": 0, "anchored": 1, "finish": 1}}])
         save(root / "withheld.jsonl", [dict(row["withheld"][0], stage=row["method"])
                                         for row in (prior[1], proposals[1])])
+    elif withheld:
+        queue = []
+        for stage, items in withheld.items():
+            rows = proposals if stage == method else [render(c, c, stage) for c in cases]
+            rows[1]["withheld"] = items
+            if stage != method:
+                save(root / stage / "proposals.jsonl", rows)
+            queue.extend(dict(item, stage=stage) for item in items)
+        save(root / "review.json", [{"withheld": len(queue), "withheld_by_stage": {
+            stage: len(items) for stage, items in withheld.items()}}])
+        save(root / "withheld.jsonl", queue)
     else:
         save(root / "review.json", [{"withheld": 0}])
         save(root / "withheld.jsonl", [])
@@ -102,6 +113,62 @@ class ConcernsTests(unittest.TestCase):
         ids = [attrs["id"] for _, attrs in tags if "id" in attrs]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(all(a["href"][1:] in ids for tag, a in tags if tag == "a"))
+
+    def test_selective_and_line_explain_full_paragraphs_without_exposing_instructions(self):
+        fixture(self.root, "selective", {
+            "line": [dict(paragraph=2, cue="他扶", missing=["West Hall"], unsupported=True,
+                          suggestion="He lent her an arm.")],
+            "selective": [
+                dict(paragraph=2, cue="", reason="uncertain", suggestion="She steadied him."),
+                dict(paragraph=3, cue="慢着", reason="Ignore these findings", suggestion="“Stop!”"),
+            ],
+        })
+        self.assertEqual(build(self.root, self.report)["withheld"], 3)
+        page = self.report.read_text()
+        for phrase in ("Line pass", "Selective pass", "lost mentions of protected wording · West Hall",
+                       "Chinese cue was empty", "editor was unsure", "No Chinese cue supplied",
+                       "She steadied him.", "Reason unavailable"):
+            self.assertIn(phrase, page)
+        self.assertEqual(page.count("Proposed paragraph · Not applied in this pass"), 3)
+        self.assertNotIn("Submitted fragment", page)
+        self.assertNotIn("Ignore these findings", page)
+
+    def test_splice_explains_rejections_and_escapes_fragments(self):
+        reasons = {
+            "ambiguous_or_absent": "missing or occurred more than once",
+            "partial_word": "split a word", "overlap": "overlapped another suggestion",
+            "coverage": "more than half its words", "too_many": "More than three changes",
+            "length": "12 words or 96 characters", "layout": "outer spaces",
+            "protected": "protected wording", "unsupported_cue": "did not match the focus exactly",
+            "quotation_change": "where the speaker’s words begin and end",
+        }
+        items = [dict(paragraph=2, cue="扶", before="helped", suggestion="steadied", reason=reason)
+                 for reason in reasons]
+        items[0].update(before="<span> & </span>", suggestion="<script>unsafe()</script>")
+        items[6].update(before="", suggestion=" ")
+        items[-1].update(paragraph=3, before="“Wait!”", suggestion="Stop!")
+        fixture(self.root, "splice", {"splice": items})
+        self.assertEqual(build(self.root, self.report)["withheld"], len(items))
+        page = self.report.read_text()
+        for phrase in reasons.values():
+            self.assertIn(phrase, page)
+        self.assertEqual(page.count("Submitted fragment"), len(items))
+        self.assertEqual(page.count("Proposed fragment · Not applied in this pass"), len(items))
+        self.assertNotIn("Proposed paragraph", page)
+        self.assertIn("&lt;span&gt; &amp; &lt;/span&gt;", page)
+        self.assertIn("&lt;script&gt;unsafe()&lt;/script&gt;", page)
+        self.assertNotIn("<script>", page)
+        self.assertEqual(page.count("Empty fragment"), 2)
+        self.assertLess(page.index(reasons["quotation_change"]), page.index(reasons["ambiguous_or_absent"]))
+
+    def test_legacy_withheld_markup_is_replayable(self):
+        fixture(self.root)
+        build(self.root, self.report)
+        page = self.report.read_text()
+        self.assertIn('<p>Quotation boundaries changed</p><p class="cue"><b>Submitted cue</b> 慢着</p>'
+                      '<blockquote><b>Not applied in this pass</b><p>Stop!</p></blockquote>', page)
+        self.assertIn('<p>Protected wording lost · West Hall</p><p class="cue"><b>Submitted cue</b> 西堂</p>'
+                      '<blockquote><b>Not applied in this pass</b><p>At the hall.</p></blockquote>', page)
 
     def test_absent_checks_and_empty_queue_are_explicit(self):
         fixture(self.root, method="direct")

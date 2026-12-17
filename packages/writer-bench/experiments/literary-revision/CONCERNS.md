@@ -1,6 +1,6 @@
 # Review a chapter’s flagged changes
 
-[P7y design](DESIGN.md) · Python 3.11+ · Offline HTML
+[P7y and P7ak design](DESIGN.md) · Python 3.11+ · Offline HTML
 
 Run from this directory after the [chapter command](USAGE.md). Use the completed run directory as `--root` and choose a **new** HTML filename outside Git in an owner-only directory.
 
@@ -22,6 +22,14 @@ The navigation bar counts **entries**, so one passage can appear in more than on
 - **Possible repairs** lists claims about problems in the original English separately from potential damage to the revision. Check the second reading and the Chinese before accepting a repair.
 
 Missing checks appear in the overview. The source audit is optional. To request it, repeat the original chapter command with `--audit`, which sends text to signed-in Codex, then generate a new report. Zero entries only describes the available records. No automatic check establishes literary quality or certifies a translation.
+
+## Read withheld alternatives
+
+- **Line** and **Selective** show a complete proposed paragraph. An uncertain selection keeps the working text. Compare the alternative in context before deciding whether the distinction matters. An empty cue on an uncertain choice is expected.
+- **Splice** and **Refine** show two fragments. The submitted fragment is the wording the editor tried to locate in that pass. The proposed fragment is the replacement. A submitted phrase can be absent or occur more than once. The expanded comparison shows the final passage, which may differ from that working draft.
+- Check for split words, quotation boundaries and lost mentions of protected terms. A group of overlapping substitutions can be withheld together. Length, count and coverage limits keep local edits small. A missing exact source cue means the requested evidence was absent or could not be located within the Chinese focus.
+
+Explanations use fixed descriptions of recognized reasons. Unrecognized reasons appear as unavailable. Older reports retain their original formatting for replay.
 
 ## Integration and checks
 
