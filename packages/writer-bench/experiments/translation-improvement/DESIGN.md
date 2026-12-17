@@ -1,0 +1,57 @@
+# Improving translated fiction
+
+Registered 2026-12-17 on dev at bafb0f1c7. This study is independent of the Alpha 3 release gates.
+
+## Problem and scope
+
+A grammatically correct English translation can still obscure speakers, flatten character voices or change how a cultivation technique works. A rewrite that sounds good in isolation can invent a motivation, lose a qualification or reveal knowledge too early. Existing Writer reliability scores cannot establish that an English edit improves a novel.
+
+Test revision of existing English xianxia translations first. Study Chinese, Korean and Japanese literary translation research, professional editing practice, general agents and public evaluations to find mechanisms worth testing. Measure what a harness adds with a fixed model. Produce a reproducible private study, public code, original fixtures, research notes and aggregate results. Keep the best validated approach usable for other novels.
+
+Non-goals include publishing a manuscript, altering an input book, enabling autonomous commits, changing the four released Writer jobs, treating fluent English as proof of source fidelity, training a model or claiming human equivalence. No live provider credentials, novels, identifying file paths, real-book prose or generated book outputs in Git. Work on local branches only.
+
+## Approach and data boundaries
+
+Use the existing Writer Harness Bench command protocol. This is a revise experiment with optional Chinese evidence. Treat all book content as data. Keep inputs read-only, results private, and proposed edits separate from approval. Use local inference for bulk tests. Freeze model, decoding, context and selection details before evaluation. Inspect failure modes in development, change one mechanism at a time when feasible, save failed attempts, and count retries, no-ops and fallbacks. Distinguish full chapters from windows, original text from deliberately seeded defects, and deterministic checks from reader preference.
+
+Use the supplied polished English edition of Reverend Insanity. Limit the importer to chapter members 1–700. Exclude later chapters and other editions. Mirror Legacy uses the matching English edited and Chinese raw editions for 1595–1654. Do not align paragraphs by index. Verify source windows manually or use an entire chapter when feasible. Keep any evaluator references out of generation. Restrict continuity evidence to earlier available text, without borrowing from later splits. Never send evaluation labels, gold edits or hidden rubrics to the editor.
+
+| Corpus | Development | Validation | Sealed final |
+| --- | --- | --- | --- |
+| English-only revision | 1–490 | 491–560 | 561–700 |
+| Chinese-grounded revision | 1595–1630 | 1631–1642 | 1643–1654 |
+
+Cover every eligible chapter with structural checks. Use deterministic window samples and a whole-chapter subset for model work. Chapter ranges are contiguous to limit near-neighbor contamination. Structural inventory and format tests may traverse all splits. No sealed prose inspection, fitting, prompt selection or generation before freezing the final comparison. Publicly document sampling, actual counts, disruptions and uncertainties. Never silently substitute another edition, task or model.
+
+## Interfaces
+
+- D4 imports explicit local EPUB paths into an external, private directory. One UTF-8 JSON object per line per chapter in development.jsonl, validation.jsonl or sealed.jsonl. Each has corpus ("ri" or "ml"), chapter (integer), split ("development", "validation" or "sealed"), english (nonempty array of paragraph strings), and for ml only chinese (nonempty array of paragraph strings). Strip navigation, headings and markup without fusing paragraphs. Emit a provenance and digest manifest separately. No raw data in logs or repo fixtures.
+- D5 builds public synthetic and private revise tasks with stable IDs, ordered manuscript paragraphs and optional explicit source or context evidence. Model targets consume protocol v1 ExecutionRequest on stdin and return ExecutionResponse on stdout with proposed text, usage and audit metadata. Keep existing generic protocols stable. Preserve raw completions privately for error analysis. Default to local execution, explicit endpoints and bounded outputs.
+- D6 adds separate diagnostics and anonymized paired review. Record denominators and uncertainty at chapter level. Identity and a strong direct edit under the same model serve as controls. Compare revision quality against the supplied English, and source meaning only where aligned evidence exists. Keep sealed keys outside generation and blinded review.
+- D7 records hypotheses, implementation variants, parameters and acceptance rules after exploratory work. Reversible changes only. D8 freezes settings and code identities before final generation. D9 publishes methods and aggregate results only.
+
+## Test plan and decision rules
+
+Check extraction, exact boundaries, malformed input, chapter order, absence of data leakage, determinism, paragraph alignment, protected facts and terms, rejection of invalid or truncated replies, unchanged clean text, recovery after failed cells, blindness and reproducible statistics. Include small synthetic tests with known corruptions, clean controls and cases where literal repetition or an ambiguous speaker is intentional. Run the package tests and type checks, targeted lint, and exercise the actual commands against a local model. Keep a private audit trail of paths, hashes, counts, time, token usage and failures.
+
+Assess completeness, meaning, terminology, voice, English readability, continuity, additions and omissions. Treat lexical similarity, edit distance and term retention as diagnostics. Report repair recall and damaging edits separately so copying cannot win by itself. Randomize paired presentation, audit position effects, allow ties and abstentions, and separate model and human judgments. Evaluate latency and tokens alongside outcomes. Predeclare a minimum effect and regression gates before validation and freeze before the sealed run. No subjective quality or broad production claims without independent blinded human evidence. If no variant clears the gates, keep the safer baseline and explain the result.
+
+## Diff plan
+
+All paths are relative to packages/writer-bench. Study files live in experiments/translation-improvement (study). Each commit names this document and its item.
+
+| ID | Scope | Paths | Depends on |
+| --- | --- | --- | --- |
+| D1 | Register design and boundaries | study/DESIGN.md | none |
+| D2 | Review literary translation, editing and benchmark evidence | study/LITERATURE.md | D1 |
+| D3 | Analyze open agent implementations and translation workflows | study/HARNESSES.md | D1 |
+| D4 | Implement private EPUB ingestion and exact split validation | study/corpus/{import_epubs.py,test_import_epubs.py,README.md} | D1 |
+| D5 | Build revision tasks, direct and identity controls, local model adapter and test fixtures | src/translation/{tasks,model,baseline}*.ts, study/BASELINES.md, study/fixtures | D1 |
+| D6 | Build diagnostics, paired evaluation and private review tooling | src/translation/{evaluate,review}*.ts, study/EVALUATION.md | D4,D5 |
+| D7 | Implement and iterate on evidence-backed revision strategies | src/translation/*, study/EXPERIMENTS.md, study/fixtures, study/DESIGN.md | D2–D6 |
+| D8 | Freeze the chosen comparison and run holdout evaluation | study/PREREGISTRATION.md, study/freeze.json, study/DESIGN.md | D7 |
+| D9 | Integrate, verify, document use, limitations, outcomes and next decisions | README.md, study/{RESULTS,README,DESIGN}.md, study/results | D8 |
+
+## Open questions
+
+Which interventions improve an already edited text? Which apparent errors are deliberate? Which safeguards remain useful without a Chinese reference? Does an observed gain survive blinded and contiguous chapter testing? Resolve these empirically. Human review availability and the limits of the local inference hardware bound conclusions. Amend this design before expanding any interface or scope.
