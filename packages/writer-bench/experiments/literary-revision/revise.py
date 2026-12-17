@@ -15,10 +15,13 @@ import economy
 import edit
 import fidelity
 import finish
+import line
 import reader
 import reconcile
 import restore
 import scene
+import selective
+import splice
 import synthesis
 import terminology
 from inference import run_model
@@ -33,6 +36,9 @@ EDITORS = {
     "scene": scene.process,
     "finish": finish.process,
     "reconcile": reconcile.process,
+    "line": line.process,
+    "splice": splice.process,
+    "selective": selective.process,
 }
 METHODS = (*EDITORS, "anchored")
 DRAFTS = {
@@ -41,8 +47,13 @@ DRAFTS = {
     "anchored": ("economy",),
     "finish": ("anchored",),
     "reconcile": ("finish", "direct"),
+    "line": ("direct",),
+    "splice": ("direct",),
+    "selective": ("line",),
 }
 WITH_FINISH = ("finish", "reconcile")
+WITH_DIRECT = ("line", "splice", "selective")
+STAGED_WITHHELD = (*WITH_FINISH, *WITH_DIRECT)
 EFFORTS = ("medium", "high", "xhigh", "max")
 
 
@@ -57,6 +68,8 @@ def parser():
     cli.add_argument("--method", required=True, choices=METHODS)
     cli.add_argument("--finish-effort", choices=EFFORTS,
                      help="Override only the finishing pass for finish or reconcile")
+    cli.add_argument("--direct-effort", choices=EFFORTS,
+                     help="Override only the initial direct draft for line, splice or selective")
     cli.add_argument("--batch", type=int, default=4)
     cli.add_argument("--audit", action="store_true", help="Run additional remote source checks")
     return cli
@@ -149,7 +162,13 @@ def propose(aligned, args, runner=None, *, withheld_by_stage=None):
         draft = argparse.Namespace(**{**vars(args), "method": name})
         propose(aligned, draft, runner, withheld_by_stage=withheld_by_stage)
         paths[name] = args.out / name / "proposals.jsonl"
+    if method == "selective":
+        # The line pass already generated and validated this exact direct draft.
+        paths["candidate"] = paths.pop("line")
+        paths["direct"] = args.out / "direct" / "proposals.jsonl"
     stage = _stage(args, method, **paths)
+    if method == "direct" and getattr(args, "direct_effort", None) is not None:
+        stage.effort = args.direct_effort
     if method == "finish" and getattr(args, "finish_effort", None) is not None:
         stage.effort = args.finish_effort
     try:
@@ -194,6 +213,9 @@ def process(args, runner=None):
     finish_effort = getattr(args, "finish_effort", None)
     if finish_effort is not None and (args.method not in WITH_FINISH or finish_effort not in EFFORTS):
         raise WorkflowError("--finish-effort requires finish or reconcile and a supported effort level.")
+    direct_effort = getattr(args, "direct_effort", None)
+    if direct_effort is not None and (args.method not in WITH_DIRECT or direct_effort not in EFFORTS):
+        raise WorkflowError("--direct-effort requires line, splice or selective and a supported effort level.")
     if args.input.samefile(args.source):
         raise WorkflowError("Provide separate English and Chinese files.")
     root = private_dir(args.out)
@@ -208,6 +230,8 @@ def process(args, runner=None):
     config = dict(version=1, **inputs, model=args.model, effort=args.effort, method=args.method, batch=args.batch)
     if finish_effort is not None:
         config["finish_effort"] = finish_effort
+    if direct_effort is not None:
+        config["direct_effort"] = direct_effort
     try:
         save(manifest, [config])
     except ValueError:
@@ -226,7 +250,7 @@ def process(args, runner=None):
     save(root / "terminology/summary.json", [term_counts])
     # Keep earlier methods' immutable review files byte-identical on replay.
     withheld = withheld_by_stage[args.method]
-    if args.method in WITH_FINISH:
+    if args.method in STAGED_WITHHELD:
         withheld = [dict(item, stage=name) for name, items in withheld_by_stage.items() for item in items]
     save(root / "withheld.jsonl", withheld)
     if counts["invalid"]:
@@ -244,7 +268,7 @@ def process(args, runner=None):
     save(root / "summary.json", [result])
     result["terminology"] = term_counts
     result["withheld"] = len(withheld)
-    if args.method in WITH_FINISH:
+    if args.method in STAGED_WITHHELD:
         result["withheld_by_stage"] = {name: len(items) for name, items in withheld_by_stage.items()}
     save(root / "review.json", [result])
     if args.audit:

@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import finish
+import line
 from inference import InferenceError
 from protocol import load
 import revise
@@ -36,6 +37,9 @@ class ChapterWorkflow(unittest.TestCase):
         self.polish = [{"number": 2, "replacement": "Lamps shone.", "cue": "灯火"}]
         self.repairs = [{"number": 2, "replacement": "The lamps burned.", "cue": "灯火"}]
         self.readings = []
+        self.line_edits = [{"number": 2, "cue": "灯火", "replacement": "Lamplight."}]
+        self.spans = [{"number": 1, "before": "evening", "after": "nightfall", "cue": "黄昏"}]
+        self.choice = "take"
         self.enterContext(patch("inference._exec", self.transcript))
 
     def transcript(self, args, prompt, schema, timeout):
@@ -44,6 +48,12 @@ class ChapterWorkflow(unittest.TestCase):
         stage = "finish" if prompt.startswith(finish.PROMPT) else next(iter(fields))
         if stage == "edits" and "other_reading" in data[0]:
             stage = "reconcile"
+        if prompt.startswith(line.PROMPT):
+            stage = "line"
+        elif stage == "edits" and "spans" in fields["edits"]["items"]["properties"]:
+            stage = "splice"
+        elif stage == "edits" and "decisions" in fields["edits"]["items"]["properties"]:
+            stage = "selective"
         self.calls.append(stage)
         if stage == self.fail_stage:
             raise InferenceError("Synthetic failure")
@@ -56,6 +66,15 @@ class ChapterWorkflow(unittest.TestCase):
             answer = {"readings": [
                 dict(id=card["id"], notes=[dict(cue=self.evidence, reading="灯光。")]) for card in data
             ]}
+        elif stage == "line":
+            answer = {"edits": [dict(id=card["id"], corrections=self.line_edits) for card in data]}
+        elif stage == "splice":
+            answer = {"edits": [dict(id=card["id"], spans=self.spans) for card in data]}
+        elif stage == "selective":
+            self.readings.extend(data)
+            answer = {"edits": [dict(id=card["id"], decisions=[
+                dict(number=n, choice=self.choice, cue="灯火" if self.choice == "take" else "")
+                for n, _ in card["alternatives"]]) for card in data]}
         elif stage == "reconcile":
             self.readings.extend(data)
             answer = {"edits": [dict(id=card["id"], corrections=self.repairs) for card in data]}
@@ -260,6 +279,86 @@ class ChapterWorkflow(unittest.TestCase):
         self.assertTrue((self.out / "concerns-audited.html").is_file())
         self.assertEqual(first.read_bytes(), original)
         self.assertEqual(self.calls, ["matches", "edits", "reviews", "reviews"])
+
+    def test_direct_draft_effort_replay_and_audit(self):
+        for method, stages, expected in [
+            ("line", ["line"], ["Private evening.", "Lamplight."]),
+            ("splice", ["splice"], ["Private nightfall.", "Lights."]),
+            ("selective", ["line", "selective"], ["Private evening.", "Lamplight."]),
+        ]:
+            with self.subTest(method=method):
+                folder = self.out / method
+                self.args[-1] = str(folder)
+                self.calls.clear()
+                console = self.invoke(method, "--direct-effort", "xhigh")
+                self.assertEqual(console.count('"stage":"direct"'), 1)
+                self.assertEqual(self.calls, ["matches", "edits", *stages])
+                self.assertEqual(load(folder / "run.json")[0]["direct_effort"], "xhigh")
+                self.assertEqual(load(folder / method / "proposals.jsonl")[0]["english"], expected)
+                self.invoke(method, "--direct-effort", "xhigh", "--audit")
+                self.invoke(method, "--direct-effort", "xhigh", "--audit")
+                self.assertEqual(self.calls, ["matches", "edits", *stages, "reviews"])
+                for name in ("alignment", "direct", *stages, "audit/screen"):
+                    level = "xhigh" if name == "direct" else "high"
+                    self.assertEqual(load(folder / name / "plan.json")[0]["effort"], level)
+                    self.assertEqual(load(folder / name / "calls/0000/receipt.json")[0]["effort"], level)
+        self.assertEqual(self.readings[0]["english"], [[1, "Private evening."], [2, "Lights."]])
+        self.assertEqual(self.readings[0]["alternatives"], [[2, "Lamplight."]])
+
+    def test_direct_effort_rejects_unrelated_and_changed_settings(self):
+        for method in ("direct", "reconcile", "finish", "scene"):
+            self.invoke(method, "--direct-effort", "xhigh", error="--direct-effort requires")
+        self.invoke("line", "--finish-effort", "max", error="--finish-effort requires")
+        self.assertFalse(self.calls)
+        self.invoke("line", "--direct-effort", "high")
+        self.invoke("line", error="settings changed")
+        self.invoke("line", "--direct-effort", "xhigh", error="settings changed")
+        self.assertEqual(self.calls, ["matches", "edits", "line"])
+
+    def test_selective_collects_both_stages_and_skips_identical_passages(self):
+        self.line_edits.append(dict(number=1, cue="无据", replacement="Evening fell."))
+        self.choice = "uncertain"
+        self.invoke("selective")
+        self.assertNotIn("direct_effort", load(self.out / "run.json")[0])
+        queue = load(self.out / "withheld.jsonl")
+        self.assertEqual([(r["stage"], r["paragraph"]) for r in queue], [("line", 1), ("selective", 2)])
+        self.assertTrue(queue[0]["unsupported"])
+        self.assertEqual(queue[1]["reason"], "uncertain")
+        self.assertEqual(load(self.out / "review.json")[0]["withheld_by_stage"],
+                         {"direct": 0, "line": 1, "selective": 1})
+        self.assertEqual(load(self.out / "selective/proposals.jsonl")[0]["english"], self.edits)
+        self.args[-1] = str(self.root / "same")
+        self.calls.clear()
+        self.line_edits = []
+        self.invoke("selective")
+        self.invoke("selective")
+        self.assertEqual(self.calls, ["matches", "edits", "line"])
+        self.assertEqual(load(self.root / "same/selective/usage.json")[0]["calls"], 0)
+
+    def test_splice_evidence_failure_preserves_fragment_and_direct_text(self):
+        self.spans[0]["cue"] = "无据"
+        self.invoke("splice")
+        withheld, = load(self.out / "withheld.jsonl")
+        self.assertEqual((withheld["stage"], withheld["before"], withheld["suggestion"]),
+                         ("splice", "evening", "nightfall"))
+        self.assertEqual(load(self.out / "splice/proposals.jsonl")[0]["english"], self.edits)
+
+    def test_explicit_retry_after_direct_does_not_rerun_prerequisites(self):
+        for method in ("line", "splice", "selective"):
+            with self.subTest(method=method):
+                folder = self.out / method
+                self.args[-1] = str(folder)
+                self.calls.clear()
+                self.fail_stage = method
+                self.invoke(method, error="--retry-failed")
+                self.assertFalse((folder / "proposed.txt").exists())
+                self.fail_stage = None
+                self.invoke(method, "--retry-failed", "1")
+                self.assertEqual(self.calls.count("edits"), 1)
+                self.assertEqual(self.calls.count(method), 2)
+                if method == "selective":
+                    self.assertEqual(self.calls.count("line"), 1)
+                self.assertTrue((folder / "proposed.txt").is_file())
 
     def test_scene_retry_reuses_interpretation(self):
         self.fail_stage = "edits"
