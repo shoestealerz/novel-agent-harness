@@ -156,3 +156,11 @@ For the main English-only study require all of the following, carried through un
 - Sum of candidate input plus output tokens, including retries, at most 1.5 times direct across the two English suites. Wall time is descriptive on the shared machine.
 
 The bilingual sample, professional transfer diagnostic, blind reviews, chapter runs and actual changed lines are separate descriptive outcomes. Do not imply a broad translation-quality gain based on the mechanical test. If a gate fails, keep the candidate experimental, report the failure and still run the locked comparison without tuning on either validation or final examples.
+
+## D7e validation outcome
+
+The rule set registered in commit `165a57dec` passed on the 70 English validation chapters. Proofreading fully restored 52 of the 70 perturbed windows versus zero with direct editing. The paired difference was 74.3 percentage points with a 95% chapter bootstrap interval of 64.3 to 84.3. Local phrase recovery was 53 versus 51. The small local difference had an interval from −11.4 to 17.1 percentage points. The point guard passed, but this does not establish higher local repair ability. Collateral changes or alignment failures affected 1 versus 70 windows. Candidate outputs remained aligned. Five of 140 inputs required a retry and none ended invalid. The candidate used 124,178 input plus output tokens versus 99,266, or 1.251 times as many.
+
+On the natural English set two paragraphs changed. One edit added a word accent and the other shifted a verb from past to present. That tense change warrants review even though no automatic alert fired. The direct baseline had six unaligned windows and raised at least one alert in 62 of the 70. There is no evidence here that the proofreader made an already edited chapter more enjoyable.
+
+The separate bilingual validation sample had 8 of 12 whole-window restorations versus 1 of 12 with direct editing. Local phrase recovery was 8 versus 7. The candidate left all 12 natural windows unchanged. It used 139,855 tokens versus 105,734. These are descriptive results from the same mechanical perturbation study. No settings changed in response to validation. See the [chapter command](USAGE.md) for a local reproduction path.

@@ -17,6 +17,7 @@
     "writer-bench": "./src/cli.ts"
   },
   "scripts": {
+    "revise": "node --experimental-strip-types src/translation/revise.ts",
     "test": "node --experimental-strip-types --test",
     "typecheck": "tsgo --noEmit",
     "smoke": "node --experimental-strip-types src/cli.ts run --suite fixtures/smoke.jsonl --targets fixtures/targets.json --out .results/smoke --trials 3",
