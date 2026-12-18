@@ -1,0 +1,244 @@
+{
+  "format": 1,
+  "basis": "0bf2b3a8dee425058e53f433393e81402c65c0b9",
+  "summary": {
+    "edition_rows": 85,
+    "matched": 62,
+    "runs": 6,
+    "locate": {
+      "absent": 9,
+      "context": 6,
+      "candidate": 50,
+      "missing": 6,
+      "partial": 8,
+      "short_run": 6
+    },
+    "candidates": 45,
+    "sample": {
+      "missing": 9,
+      "missing_previous": 4,
+      "selected": 32
+    },
+    "prior": {
+      "uncertain": 32
+    },
+    "passages": 64,
+    "partial": 25,
+    "mapping": [
+      [
+        119,
+        112
+      ],
+      [
+        120,
+        113
+      ],
+      [
+        121,
+        114
+      ],
+      [
+        122,
+        115
+      ],
+      [
+        123,
+        116
+      ],
+      [
+        124,
+        117
+      ],
+      [
+        125,
+        118
+      ],
+      [
+        126,
+        119
+      ],
+      [
+        127,
+        120
+      ],
+      [
+        128,
+        121
+      ],
+      [
+        129,
+        122
+      ],
+      [
+        132,
+        125
+      ],
+      [
+        133,
+        126
+      ],
+      [
+        134,
+        127
+      ],
+      [
+        135,
+        128
+      ],
+      [
+        136,
+        129
+      ],
+      [
+        137,
+        130
+      ],
+      [
+        138,
+        131
+      ],
+      [
+        139,
+        132
+      ],
+      [
+        142,
+        135
+      ],
+      [
+        143,
+        136
+      ],
+      [
+        144,
+        137
+      ],
+      [
+        145,
+        138
+      ],
+      [
+        148,
+        141
+      ],
+      [
+        149,
+        142
+      ],
+      [
+        150,
+        143
+      ],
+      [
+        151,
+        144
+      ],
+      [
+        152,
+        145
+      ],
+      [
+        153,
+        146
+      ],
+      [
+        154,
+        147
+      ],
+      [
+        155,
+        148
+      ],
+      [
+        156,
+        149
+      ]
+    ],
+    "offsets": {
+      "7": 32
+    }
+  },
+  "implementation_sha256": {
+    "pair_runs.py": "5f09edfbcdeaf6085a1e58d53dc4cf3f3b7a583dcacb9daa5518f87bf63f6383",
+    "freeze.json": "7b4957126b37c39987daa98cbb80afa2314ba601c4bbb83aa1c50b35cc400d87"
+  },
+  "evidence_sha256": {
+    "data/confirmation/inventory.jsonl": "b990480c937ab9b22aadd0d5b63b427587dfa3991990c4dcccf84d74dac2c881",
+    "work/confirmation/selection.jsonl": "c4778ab5febef6309ee01a20a043d57fedd654a819013b482ca2071c4c1d8272",
+    "data/correspond/checked/english.jsonl": "2ec42344aed07332a1c689191a177ca2dd0eb3113f969159a3280ba6b4219ee5",
+    "data/correspond/checked/chinese.jsonl": "c04bbfcc0e66ea47298b81edd0ff40d17ac54a8976b97aad0d1e7d5b7ab6b8e8",
+    "work/correspond/matches.jsonl": "75c40fddfbe678b51361ad0d98081b97b947b686d52951e5f8214b509133c3ab",
+    "data/recovered/mapping.jsonl": "6b214996a55d1706eba21a8568922e60a5b8f4f205d32eb5a7b82d8c91d4df3e",
+    "data/recovered/chapters.jsonl": "6d4e7aadf266913abc4da4ee2892e9e9efaf056ca87521c5bbbc0e4be4f8320f",
+    "work/recovered/selection.jsonl": "77d5f604ee3c68bb02c5e2ef77c2d467b9f11f5c691fcf300c7416d0b6a40fa2",
+    "work/recovered/cases.jsonl": "0ddbd10f246758a6ff02be8dcf2ff14fa9503a92243189bdc5fe432519949ba2"
+  },
+  "usage": {
+    "failed_sample": {
+      "input_tokens": 917735,
+      "cached_input_tokens": 119680,
+      "output_tokens": 13374,
+      "reasoning_output_tokens": 3790,
+      "seconds": 529.344,
+      "stages": 3,
+      "incomplete_stages": 0,
+      "requests": 72,
+      "pending": 0,
+      "calls": 72,
+      "receipts": 72,
+      "retries": 0,
+      "complete": 72,
+      "failed_attempts": 0,
+      "running": 0,
+      "unknown_seconds": 0,
+      "unknown_usage": 0,
+      "proposal_only": 0,
+      "proposal_only_rows": 0,
+      "automatic_reviews": 0
+    },
+    "locator": {
+      "input_tokens": 739329,
+      "cached_input_tokens": 7040,
+      "output_tokens": 13631,
+      "reasoning_output_tokens": 6797,
+      "seconds": 363.327,
+      "stages": 1,
+      "incomplete_stages": 0,
+      "requests": 27,
+      "pending": 0,
+      "calls": 27,
+      "receipts": 27,
+      "retries": 0,
+      "complete": 27,
+      "failed_attempts": 0,
+      "running": 0,
+      "unknown_seconds": 0,
+      "unknown_usage": 0,
+      "proposal_only": 0,
+      "proposal_only_rows": 0,
+      "automatic_reviews": 0
+    },
+    "alignment": {
+      "input_tokens": 406719,
+      "cached_input_tokens": 70400,
+      "output_tokens": 8430,
+      "reasoning_output_tokens": 2755,
+      "seconds": 312.661,
+      "stages": 1,
+      "incomplete_stages": 0,
+      "requests": 32,
+      "pending": 0,
+      "calls": 32,
+      "receipts": 32,
+      "retries": 0,
+      "complete": 32,
+      "failed_attempts": 0,
+      "running": 0,
+      "unknown_seconds": 0,
+      "unknown_usage": 0,
+      "proposal_only": 0,
+      "proposal_only_rows": 0,
+      "automatic_reviews": 0
+    }
+  }
+}

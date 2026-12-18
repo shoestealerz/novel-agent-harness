@@ -25,3 +25,13 @@ The recovered chapters can favor cleanly corresponding English and Chinese editi
 ### Structural preflight
 
 Before the first location call, the independent extractor yielded 80 English and 84 Chinese chapter bodies. The locator rejected the English file because paragraph one of chapter 146 still began with a numbered heading. The sampler excludes invalid headings. Retain the original files, emit a separate search inventory with that row represented as a heading failure, and change no other row. Apply the same check to both languages on any continuation range. Specifically, for an otherwise successful row with any paragraph matching the locator's HEADING expression, use only the original chapter number and status heading. Do not strip a line or change a window to keep a chapter. Verify the entire inventory before the first inference request.
+
+## Recovered draw
+
+[D8a3 commitments](pairing.json) · [Offline verification](PAIR-RUNS.md)
+
+The search considered 85 English numbers including the initial context. There were 62 unique exact matches, eight partial matches, nine without a match and six structural exclusions. The translation numbering differed from the Chinese by 7, 8, 11 or 12 chapters, depending on location. Six exact matches lacked a sufficient run. [Pair reconstruction](pair_runs.py) retained 56 pairs in six uninterrupted runs. Six were preceding context only, leaving 50 potential candidates.
+
+In the first 45 numbers visited, nine were absent from these runs and four were context only. **All 32 remaining candidates aligned in both windows.** Of the 64 passages, 39 were clear and 25 had partial boundaries. The selected English numbers were 119–129, 132–139, 142–145 and 148–156. Each was individually verified against the Chinese chapter seven numbers earlier. The deterministic selections for all 64 English passages matched the positions and text used in the unsuccessful first attempt. Only the Chinese correspondence changed. No use of the optional continuation.
+
+The locator used 27 calls and the recovered alignments used 32. With the initial 72 attempts, the total was 131 calls before editing. The sampler and search replayed from their receipts. The new pairing file pins both sets of records, the correspondence implementation and the final cases separately from the original [editor and review commitments](freeze.json).
