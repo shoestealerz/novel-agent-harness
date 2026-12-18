@@ -37,8 +37,12 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 22
-      - run: bun install --frozen-lockfile --ignore-scripts
-      - run: bun run verify:cli-install
+      - name: Install Writer production dependencies
+        run: bun install --production --frozen-lockfile --ignore-scripts
+      - name: Verify both linked Writer commands before adding development tools
+        run: bun run verify:cli-install
+      - name: Install development dependencies for package and benchmark checks
+        run: bun install --frozen-lockfile --ignore-scripts
       - name: Validate production PowerShell launcher
         if: runner.os == 'Windows'
         shell: pwsh

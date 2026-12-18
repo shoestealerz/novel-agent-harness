@@ -11,9 +11,9 @@ Do not run the alpha release workflow until all of these are true:
 - The preregistered production DeepSeek pilot completes three trials for the raw model, [external stock OpenCode](packages/writer-bench/TARGETS.md#stock-opencode) and the shipped Writer adapter with the same pinned model and inference settings.
 - Production comparisons pass: no candidate mean-score regression, zero candidate deterministic safety failures, and no safety-failure increase.
 - Restart recovery, stale-proposal rejection, model-configuration failure, author-only confirmation, Git scope, rollback, and receipt tests pass.
-- The isolated `bun run verify:cli-install` check proves that the globally linked `novel` command launches on both Linux and Windows.
+- In a fresh checkout on Linux and Windows, use Bun 1.3.14 for the [Writer install](README.md#install-from-source) with `bun install --production --frozen-lockfile --ignore-scripts`. Run `bun run verify:cli-install` before adding development dependencies. It links `novel` and `novel-agent` in a temporary directory and checks the version, launcher help and Writer’s `init --help` through both commands.
 - ChatGPT subscription releases preserve direct browser and device-code routing, retain API-key login as a separate choice, pass the recorded OpenAI OAuth tool loop, and receive one manual live smoke check without committing credentials or response content.
-- The [source install](README.md#install-from-source) succeeds in a fresh checkout of the release commit with Bun 1.3.14 and `bun install --frozen-lockfile --ignore-scripts`. Check both linked commands, `novel` and `novel-agent`, without relying on an older global installation.
+- The full development install with `bun install --frozen-lockfile --ignore-scripts` passes the package and benchmark checks on the same release commit.
 - Security, contribution, data-handling, known-limitations, and OpenCode attribution documents match the release.
 - No API keys, private manuscripts, hidden benchmark answers, or unlicensed corpus text are present in Git history or release artifacts.
 

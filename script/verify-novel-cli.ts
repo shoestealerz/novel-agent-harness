@@ -11,18 +11,24 @@ const env = { ...process.env, BUN_INSTALL: install }
 try {
   run(process.execPath, ["link"], root, env)
 
-  const executable = path.join(install, "bin", process.platform === "win32" ? "novel.exe" : "novel")
-  const version = run(executable, ["--version"], root, env)
-  if (version.trim() !== packageJson.version) {
-    throw new Error(
-      `Expected novel --version to print ${packageJson.version}, received ${JSON.stringify(version.trim())}`,
-    )
+  for (const name of ["novel", "novel-agent"]) {
+    const executable = path.join(install, "bin", process.platform === "win32" ? `${name}.exe` : name)
+    const version = run(executable, ["--version"], install, env).stdout.trim()
+    if (version !== packageJson.version) {
+      throw new Error(`Expected ${name} --version to print ${packageJson.version}, received ${JSON.stringify(version)}`)
+    }
+
+    const help = run(executable, ["--help"], install, env).stdout
+    if (!help.includes("interactive Writer agent")) throw new Error(`${name} did not render its launcher help`)
+
+    // Top-level help is built into the launcher. This must load the Writer runtime.
+    const init = run(executable, ["init", "--help"], install, env)
+    const usage = init.stdout + init.stderr
+    if (!/^novel init\r?$/m.test(usage) || !usage.includes("--chapter")) {
+      throw new Error(`${name} init --help did not render Writer initialization options`)
+    }
+    console.log(`Verified linked ${name} ${packageJson.version}`)
   }
-
-  const help = run(executable, ["--help"], root, env)
-  if (!help.includes("interactive Writer agent")) throw new Error("Installed novel command did not render its help")
-
-  console.log(`Verified global novel command ${packageJson.version} at ${executable}`)
 } finally {
   rmSync(install, { recursive: true, force: true })
 }
@@ -34,5 +40,5 @@ function run(command: string, args: string[], cwd: string, environment: NodeJS.P
       `${command} ${args.join(" ")} failed (${result.status})\n${result.stdout ?? ""}\n${result.stderr ?? ""}`,
     )
   }
-  return result.stdout ?? ""
+  return result
 }

@@ -42,25 +42,27 @@ The integrated reliability evaluation completed 108/108 cells. The graduated har
 
 ## Install from source
 
-Use Git and Bun 1.3.14. The `dev` branch contains the smaller Writer checkout and the commands described below.
+Use Git and Bun 1.3.14. For the Writer CLI, install just the production dependencies from `dev`.
 
 ```bash
 git clone --branch dev --depth 1 https://github.com/shoestealerz/novel-agent-harness.git
 cd novel-agent-harness
-bun install --frozen-lockfile --ignore-scripts
+bun install --production --frozen-lockfile --ignore-scripts
 bun run install:cli
 novel --help
+novel init --help
 ```
 
 `bun run install:cli` links `novel` and its alias `novel-agent` to this checkout. Keep the directory and rerun the link command if you move it. From the repository root, `bun dev` runs the same Writer launcher without a global link.
 
-For the earlier tagged alpha, replace `--branch dev` with `--branch v0.1.0-alpha.2` in the clone command. That tag has the larger source tree and predates the ChatGPT login shortcuts below. Follow [the tagged instructions](https://github.com/shoestealerz/novel-agent-harness/blob/v0.1.0-alpha.2/README.md) for its supported commands.
+For `v0.1.0-alpha.2`, follow [the tagged instructions](https://github.com/shoestealerz/novel-agent-harness/blob/v0.1.0-alpha.2/README.md). That larger checkout uses the full install and predates the ChatGPT login shortcuts below.
 
 Provider credentials are read by the retained OpenCode model layer. ChatGPT Plus and Pro subscribers can use the supported browser or device-code login without creating an OpenAI API key. Keep all credentials in the provider configuration or current process environment; never add them to a novel repository. Manuscript passages and Writer session context are sent to the provider selected by the author.
 
-For development, see [Contributing](CONTRIBUTING.md). The benchmark commands also require Node.js 22 or newer.
+For [development](CONTRIBUTING.md), tests and benchmarks, run the full install in the same checkout. Benchmark commands also require Node.js 22 or newer.
 
 ```bash
+bun install --frozen-lockfile --ignore-scripts
 bun run --cwd packages/writer typecheck
 bun run --cwd packages/writer test
 
