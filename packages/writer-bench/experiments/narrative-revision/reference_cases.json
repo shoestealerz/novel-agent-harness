@@ -1,0 +1,524 @@
+[
+  {
+    "scene": 1,
+    "first": {
+      "previous": false,
+      "en": 1,
+      "zh": 1
+    },
+    "second": {
+      "previous": false,
+      "en": 8,
+      "zh": 8
+    },
+    "target": 1,
+    "previous": null,
+    "chinese": [
+      "开炉前，谷芽把师父的铜漏搁在炉边。",
+      "满炉白灰，只埋着一粒丹。",
+      "这丹是给山下卖豆腐的孙婆婆炼的。自打叫夜游神踩了一脚，婆婆的影子就没能再站起来。",
+      "师父说，灰里一有婴儿的啼声，便可取丹。",
+      "谷芽等到鸡叫，等来一声很轻的咳嗽。",
+      "“婆婆都八十了。”她想。",
+      "她徒手往灰里一抄，丹是捞到了，虎口也烫起了泡。",
+      "她单手端起炉边那只漏，把里面剩下的几滴水倒在了伤处。",
+      "窗纸上，除了她自己的影子，还多了个佝着背、拄着拐的小老太太。"
+    ],
+    "clean": [
+      "Before she lit the furnace, Guya set her master’s copper water clock beside it.",
+      "One pill lay buried in a bed of white ash that filled the furnace.",
+      "It was for Granny Sun, who sold tofu at the foot of the mountain. Ever since a god on his nightly rounds had stepped on her shadow, the poor thing had been unable to get to its feet.",
+      "Her master had told her to take the pill out the moment she heard a baby cry in the ash.",
+      "Guya waited till the rooster crowed. What she heard then was a very small cough.",
+      "Granny’s eighty, after all, she thought.",
+      "She plunged a bare hand into the ash. She got the pill, and a blister in the web of her thumb.",
+      "With her free hand she picked up the clock beside the furnace and tipped the last few drops of water out of it onto the burn.",
+      "On the paper window, beside her own shadow, a little old woman stood hunched over a stick."
+    ],
+    "variant": "Guya put her master’s copper timer by the furnace before lighting the fire.",
+    "error": "Before she lit the furnace, Guya set her master’s copper hourglass beside it."
+  },
+  {
+    "scene": 2,
+    "first": {
+      "previous": true,
+      "en": 1,
+      "zh": 1
+    },
+    "second": {
+      "previous": false,
+      "en": 6,
+      "zh": 6
+    },
+    "target": 6,
+    "previous": {
+      "chinese": [
+        "荆禾初到鹭洲，娘指着在渡口接船的阮掌院说：“那是我亲姐姐，快叫大姨。”",
+        "女人笑道：“进了院，就得跟他们一样，叫我阮掌院了。”"
+      ],
+      "english": [
+        "When Jing He first came to Heron Isle, his mother pointed out Dean Ruan waiting on the landing. “That’s my own elder sister. Say hello to your aunt.”",
+        "The woman laughed. “Once you’re inside the academy, you’ll call me Dean Ruan like the rest of them.”"
+      ]
+    },
+    "chinese": [
+      "鹭洲书院今年考御剑，头一桩就考刹得住刹不住。",
+      "竹竿上挑着一碗水，剑尖须挨着碗沿，水还得是满的。",
+      "荆禾排在末尾，眼看着前头十九个人泼了十七碗。",
+      "轮到他，风倒停了。",
+      "他连人带剑冲过了竹竿，一头撞进监考官怀里。",
+      "荆禾做梦也没想到，自己头一回在众人面前抱阮掌院这位亲戚，竟是这么个抱法。",
+      "“还不撒手？”",
+      "他忙松了手。掌院袖里咣当一声，掉出一只青瓷碗来。",
+      "满满一碗水，一滴也没少。"
+    ],
+    "clean": [
+      "This year the first thing Heron Isle Academy wanted to know about a student on a flying sword was whether he could stop.",
+      "A bowl of water perched on a bamboo pole. The tip of the blade had to touch the rim and leave the bowl brimful.",
+      "Last in line, Jing He watched the nineteen ahead of him spill seventeen bowls.",
+      "The wind dropped just in time for his turn.",
+      "He shot past the pole, sword and all, straight into the examiner’s arms.",
+      "Jing He had never imagined hugging Dean Ruan, his mother’s sister, in front of everyone. Certainly not like this.",
+      "“Going to let go any time soon?”",
+      "He did, in a hurry. A celadon bowl fell out of the dean’s sleeve with a clatter.",
+      "Full to the brim. Not a drop gone."
+    ],
+    "variant": "The first time he’d ever hugged his aunt in public, and he’d all but flattened Dean Ruan.",
+    "error": "Jing He had never imagined hugging Dean Ruan, his father’s sister, in front of everyone. Certainly not like this."
+  },
+  {
+    "scene": 3,
+    "first": {
+      "previous": false,
+      "en": 2,
+      "zh": 2
+    },
+    "second": {
+      "previous": false,
+      "en": 8,
+      "zh": 9
+    },
+    "target": 2,
+    "previous": null,
+    "chinese": [
+      "白石坪上，两个小剑修赌一碟桂花糕。",
+      "单这一式“穿花”，胡芦就练了三年。",
+      "对面的小师弟才上山三个月，腰里那柄木剑还没叫汗浸出颜色来。",
+      "“碰着我一片衣角，整碟归你。”",
+      "小师弟把糕数了一遍。",
+      "“八块，”他说，“师兄不许赖。”",
+      "头一剑走空，第二剑也走空。到第三剑，胡芦已绕到了他背后。",
+      "胡芦脚下的白沙里，浅浅凹着六个小窝。",
+      "“穿花”是套躲剑的步法，六步走完，刚好踩出一朵梅花。",
+      "小师弟一屁股坐下来，压住了胡芦的后襟。"
+    ],
+    "clean": [
+      "On White Stone Flat two young sword cultivators had a plate of osmanthus cakes riding on a wager.",
+      "Hu Lu had spent three years on a single form, Threading the Blossoms.",
+      "His junior had been on the mountain barely three months. Even the grip of his wooden sword had yet to darken with sweat.",
+      "“Touch so much as the hem of my robe and the whole plate’s yours.”",
+      "The boy counted the cakes. “Eight,” he said. “I’m holding you to that, Senior Brother.”",
+      "The first cut missed. So did the second. By the third, Hu Lu was behind him.",
+      "Six shallow hollows dimpled the white sand at Hu Lu’s feet.",
+      "Threading the Blossoms was a way of sidestepping a blade. Its six steps traced a perfect plum blossom.",
+      "The boy plumped down on the trailing edge of Hu Lu’s robe."
+    ],
+    "variant": "Threading the Blossoms alone had taken Hu Lu three years of practice.",
+    "error": "Hu Lu had spent three years on a single sword cut, Threading the Blossoms."
+  },
+  {
+    "scene": 4,
+    "first": {
+      "previous": true,
+      "en": 2,
+      "zh": 2
+    },
+    "second": {
+      "previous": false,
+      "en": 6,
+      "zh": 6
+    },
+    "target": 6,
+    "previous": {
+      "chinese": [
+        "山门外那尊石狐是个挑剔的门神，供鸡蛋不吃，专爱吃鸡蛋壳。",
+        "去年发山洪，一根漂木撞断了石狐的左前爪。断爪一路冲进了海。"
+      ],
+      "english": [
+        "The stone fox outside the mountain gate was a fussy guardian. Offer it eggs and it would eat only the shells.",
+        "Last year a log swept down in a flash flood had knocked off the stone fox’s left forepaw. The paw had washed all the way out to sea."
+      ]
+    },
+    "chinese": [
+      "守山弟子招了三回魂，招来一窝才睁眼的小狐狸。",
+      "小狐狸们赖在山门口，一见弟子穿道袍出来就追着咬下摆。",
+      "捏泥人的卢巧路过，蹲下来挨个儿瞧了瞧。",
+      "她挑了最胖的一只，把它的小爪子往湿泥里一按。",
+      "添点泥，刮点泥，再拿根松针一道道刻出毛来。",
+      "她踮起脚，把新捏的爪子接在了门口那尊石狐的断处。",
+      "石狐伸了个懒腰。",
+      "几只小狐狸齐刷刷翻了个跟头，滚下台阶，变作一地碎蛋壳。"
+    ],
+    "clean": [
+      "The disciples on gate duty performed the soul summons three times. They got a litter of foxes just old enough to open their eyes.",
+      "The cubs took up residence at the gate and chased after the hems of any disciples who came out in their robes.",
+      "Lu Qiao, who made clay figurines, stopped on her way past and crouched to look them over.",
+      "She picked the fattest and pressed a small paw into the wet clay.",
+      "A dab more here, a scraping off there. With a pine needle she scored in the fur, hair by hair.",
+      "Up on tiptoe, she fitted the clay paw where the stone fox at the gate had lost its left forepaw.",
+      "The stone fox gave a long stretch.",
+      "The cubs somersaulted in unison, rolled down the steps and turned into a scatter of broken eggshells."
+    ],
+    "variant": "She stood on tiptoe at the gate and fitted the new paw to the break in the stone fox’s leg.",
+    "error": "Up on tiptoe, she fitted the clay paw where the stone fox at the gate had lost its right forepaw."
+  },
+  {
+    "scene": 5,
+    "first": {
+      "previous": false,
+      "en": 2,
+      "zh": 2
+    },
+    "second": {
+      "previous": false,
+      "en": 8,
+      "zh": 8
+    },
+    "target": 2,
+    "previous": null,
+    "chinese": [
+      "魏师叔昨晚歇在钟楼。陶泯怕惊了他，天快亮才来撞钟。",
+      "“不许敲！”楼上传来一声断喝。",
+      "陶泯忙抱住钟杵。那根两人合抱的乌木带着他一荡，离钟面只差了半寸。",
+      "“可早课的时辰到了啊。”",
+      "瓦上有几只麻雀踱来踱去，再没人答他。",
+      "等到日头出了山，魏师叔才穿着一双布袜，提着鞋下楼来。",
+      "他头顶的发髻里蹲着一只刚出壳的火鸦。",
+      "又过了一会儿，方才出声喝止陶泯的小道童麦穗也下来了。",
+      "他捧着个空巢，满头大汗，冲陶泯比了个噤声的手势。"
+    ],
+    "clean": [
+      "Martial Uncle Wei had spent the night in the bell tower. Tao Min had put off ringing the bell till nearly dawn for fear of waking him.",
+      "“Don’t ring it!” someone barked from above.",
+      "Tao Min threw himself onto the striker. It took two men to get their arms around that ebony log. It swung him to within half an inch of the bell.",
+      "“But it’s time for morning practice.”",
+      "Sparrows paced the roof tiles. No one answered.",
+      "Only when the sun cleared the ridge did Martial Uncle Wei come downstairs in his stocking feet, shoes in hand.",
+      "A newly hatched fire crow nestled in his topknot.",
+      "Some time later Maisui, the little novice who had shouted at Tao Min to stop, came down too.",
+      "Sweat beaded his brow. Cradling an empty nest, he motioned for silence."
+    ],
+    "variant": "A sharp cry rang down the stairs. “Leave that bell alone!”",
+    "error": "“Don’t ring it!” Martial Uncle Wei barked from above."
+  },
+  {
+    "scene": 6,
+    "first": {
+      "previous": true,
+      "en": 2,
+      "zh": 2
+    },
+    "second": {
+      "previous": false,
+      "en": 5,
+      "zh": 5
+    },
+    "target": 5,
+    "previous": {
+      "chinese": [
+        "给南峰作画，先得问过那晚看守晒药台的瘸腿老汉。",
+        "“大雨下了足有半个时辰，南峰才起的火。我披着蓑衣在台上看得真真的。你要画我，记得把蓑衣也画上。”",
+        "屈槐答应了。"
+      ],
+      "english": [
+        "Before painting South Peak, Qu Huai had to consult the old man with the limp who’d been watching the herb terrace that night.",
+        "“It had been pouring for a good hour before South Peak caught fire. I saw it all from the terrace, standing there in my straw cape. Mind you put the cape in if you paint me.”",
+        "Qu Huai promised."
+      ]
+    },
+    "chinese": [
+      "山中卖画，贵在一个真字。",
+      "画里的鸟得会叫，鱼得会游，遇上个脾气坏的买主，还要拿针戳一戳，看画里的人知不知道疼。",
+      "屈槐不肯卖人像，倒很乐意给人画几场热闹。",
+      "这回城隍爷订了幅长卷，要看仙山十年间的灾异。",
+      "屈槐提起笔，卷首画的便是那场雨夜里的南峰大火。",
+      "画到晒药台，笔尖略顿了一顿。",
+      "他把一领空蓑衣搭在了栏杆上。",
+      "画才送走，老汉就来道谢，说方才腰里忽然痒了一下，伸手一摸，摸到根断针。"
+    ],
+    "clean": [
+      "In the mountains the price of a painting hung on how true to life it was.",
+      "The birds had to sing and the fish had to swim. A buyer in a foul temper might even stick a pin in a painted figure to see if it felt pain.",
+      "Qu Huai refused to sell portraits. He was happy enough to paint a bit of excitement.",
+      "This time the City God had ordered a handscroll of ten years’ worth of calamities on the mountain of the immortals.",
+      "Qu Huai took up his brush. First came the night South Peak caught fire in the rain.",
+      "At the herb terrace his brush paused.",
+      "He draped an empty straw cape over the railing.",
+      "The painting had barely left the house when the old man came to thank him. He’d felt a sudden itch at his waist and found a broken pin there."
+    ],
+    "variant": "For his opening scene Qu Huai painted South Peak ablaze on that rainy night.",
+    "error": "Qu Huai took up his brush. First came the night South Peak caught fire just before the rain."
+  },
+  {
+    "scene": 7,
+    "first": {
+      "previous": false,
+      "en": 1,
+      "zh": 1
+    },
+    "second": {
+      "previous": false,
+      "en": 8,
+      "zh": 8
+    },
+    "target": 1,
+    "previous": null,
+    "chinese": [
+      "要过井里的剑关，得先讨陆家老三点头。",
+      "裴松在井沿上坐了半日，斟酌着该怎么开口。",
+      "昨儿有人拿着城主的手书来求见，递下去一张纸，提上来一篓子纸蝴蝶。",
+      "今儿他带的是两个刚蒸好的芋头。",
+      "“我娘说，你小时候爱吃这个。”",
+      "井底下叮的一响，像是一柄剑碰了另一柄剑。",
+      "一架竹梯从水里升了起来。",
+      "陆家老三是陆家唯一的女儿，也是全城唯一能叫井底那群飞剑让路的人。",
+      "她顺着梯子爬上来，接过芋头，问：“婶子还记得我？”"
+    ],
+    "clean": [
+      "To get past the sword ward in the well, you needed a nod from the third of the Lu siblings.",
+      "Pei Song sat on the rim half the day trying to think how to begin.",
+      "Yesterday a man had come seeking an audience with a letter in the city lord’s own hand. He’d lowered a sheet of paper and hauled up a basket of paper butterflies.",
+      "Pei Song had brought two freshly steamed taro roots.",
+      "“Mother says you liked these when you were little.”",
+      "Something chimed at the bottom of the well, like one blade touching another.",
+      "A bamboo ladder rose out of the water.",
+      "The third Lu child was the family’s only daughter and the only person in the city who could get that swarm of flying swords down there to make way.",
+      "She climbed the ladder, took the taro roots and asked, “Your mother remembers me?”"
+    ],
+    "variant": "The sword ward down the well opened only at the bidding of the Lus’ third child.",
+    "error": "To get past the sword ward in the well, you needed a nod from the third son of the Lu family."
+  },
+  {
+    "scene": 8,
+    "first": {
+      "previous": true,
+      "en": 1,
+      "zh": 1
+    },
+    "second": {
+      "previous": false,
+      "en": 7,
+      "zh": 7
+    },
+    "target": 7,
+    "previous": {
+      "chinese": [
+        "鹊山的弟子名册上，批个“归”字，就是准许还乡的意思。要得这个字，先得散尽一身修为。",
+        "年年都要写上好些回，掌籍的老人索性刻了方枣木小印。"
+      ],
+      "english": [
+        "On Magpie Mountain the word “Home” in the register meant a disciple was free to go home. To earn that mark you first had to give up every last trace of your cultivation.",
+        "The old registrar got tired of writing it out. He carved himself a little jujube-wood stamp."
+      ]
+    },
+    "chinese": [
+      "鹊山封山百年，山下的茶铺也换了四回东家。",
+      "第五任东家是个姑娘，叫秦荔。",
+      "这日挖地窖，镐头碰破一口大瓮，里面藏着半部鹊山的弟子名册。",
+      "纸一见风就酥，秦荔只得跪在坑底，一页页拿竹片挑着看。",
+      "翻到秦家太婆的名字时，日头已经偏西。",
+      "太婆三十岁上山，家里就再没得过她的音信。",
+      "名字底下，朱红的一个“归”字，端端正正。",
+      "秦荔在坑底坐到天黑。伙计隔着半扇门问她，今晚还开不开张。"
+    ],
+    "clean": [
+      "Magpie Mountain had been closed to outsiders for a hundred years. In that time the teashop at its foot had changed hands four times.",
+      "The fifth owner was a young woman named Qin Li.",
+      "One day, digging a cellar, she put a pick through a great crock. Half the old register of disciples from Magpie Mountain lay inside.",
+      "The paper crumbled at a breath of air. Qin Li knelt at the bottom of the pit, lifting the pages one by one with a slip of bamboo.",
+      "The sun was well into the west when she came to her great-grandmother’s name.",
+      "She’d gone up the mountain at thirty. The family had never heard from her again.",
+      "Under her name, in a neat block of vermilion, was the stamp granting her release.",
+      "Qin Li sat in the pit until dark. Through the half-open door her assistant asked if they were going to open tonight."
+    ],
+    "variant": "There it was beneath the name, square and red. “Home.”",
+    "error": "Under her name, in a neat block of vermilion, was the stamp certifying her death."
+  },
+  {
+    "scene": 9,
+    "first": {
+      "previous": false,
+      "en": 2,
+      "zh": 2
+    },
+    "second": {
+      "previous": false,
+      "en": 8,
+      "zh": 8
+    },
+    "target": 2,
+    "previous": null,
+    "chinese": [
+      "姚拴发誓今生再不炼丹了。",
+      "当月，他就把祖传的那座丹楼盘给了一对走方郎中。",
+      "搬家那天，楼里有口炉子死活不肯走。",
+      "四个纸扎的力士抬它，它就把四条腿扎进地砖。力士们干脆连砖一块儿撬，它又把砖缝里的泥拉出老长的丝。",
+      "新来的郎中瞧了半天，开了张方子。",
+      "甘草三片，米汤半碗，外加姚拴的一个手印。",
+      "手印得按在纸上，再把纸烧成灰，和着药灌下去。",
+      "姚拴翻出丹楼的租契，在“租期三年，期满还楼”八个字上按了个鲜红的手印。",
+      "一碗药灌完，那炉子自己拔了腿，噔噔噔跑上了搬家的车。"
+    ],
+    "clean": [
+      "Yao Shuan swore he was through with alchemy for good.",
+      "That same month he handed over the family’s elixir tower to a pair of itinerant doctors.",
+      "On moving day one of the furnaces flatly refused to go.",
+      "Four paper strongmen tried to lift it. It sank its four legs into the floor tiles. When they pried up the tiles as well, it drew the mud between them out into long, long threads.",
+      "One of the new doctors watched for a good while, then wrote a prescription.",
+      "Three slices of licorice root, half a bowl of rice broth and one of Yao Shuan’s handprints.",
+      "The handprint had to go on paper. Burn the paper to ash, mix it into the medicine and pour it down the patient’s throat.",
+      "Yao Shuan dug out the lease on the tower and planted a bright red handprint across the clause that said the building would revert to him in three years.",
+      "One bowl later the furnace pulled its feet free and clattered up onto the moving cart all by itself."
+    ],
+    "variant": "Before the month was out, two traveling doctors had taken over the family’s elixir tower.",
+    "error": "That same month he sold the family’s elixir tower outright to a pair of itinerant doctors."
+  },
+  {
+    "scene": 10,
+    "first": {
+      "previous": true,
+      "en": 2,
+      "zh": 3
+    },
+    "second": {
+      "previous": false,
+      "en": 5,
+      "zh": 5
+    },
+    "target": 5,
+    "previous": {
+      "chinese": [
+        "陶伯在窑前守了两天，才等到最后一炉出窑。",
+        "一炉烧了三百件，只有一件没裂。",
+        "他把那只白瓷雀哨递给阿照，说：“拿去，往后叫不着我，就吹这个。”"
+      ],
+      "english": [
+        "Old Tao waited by the kiln two days for the last firing. Of the three hundred pieces that came out, only one was free of cracks.",
+        "He handed Azhao a bird whistle of white porcelain. “Here. If you ever call me and I don’t come, blow this.”"
+      ]
+    },
+    "chinese": [
+      "阿照回到窑村，村口的碑还在，碑后的路却没了。",
+      "她拿扫帚扫去一层沙，底下还是沙。",
+      "风从碑眼里穿过去，细细的一声，像有人在远处喊她的乳名。",
+      "她冲着风喊了好几声陶伯，喊得嗓子生疼。",
+      "末了，她才想起陶伯临别时给她的那只雀哨，摸出来衔在嘴里。",
+      "她只吹了一口气。",
+      "沙底下咕嘟嘟冒出一串气泡，接着是一排屋脊，再往下是窗户和门。",
+      "窑村从沙海里浮了上来。"
+    ],
+    "clean": [
+      "When Azhao came back to Kiln Village the stone marker still stood at the entrance, but the road beyond it was gone.",
+      "She swept away a layer of sand. More sand.",
+      "Wind slipped through the hole in the stone with a thin little sound, like somebody a long way off calling her by her childhood name.",
+      "She called for Old Tao into the wind until her throat hurt.",
+      "Only then did she remember the porcelain bird whistle Old Tao had given her at parting. She fished it out and put it to her lips.",
+      "One breath was all it took.",
+      "A string of bubbles came gurgling up through the sand, then a row of roof ridges, then windows and doors.",
+      "Kiln Village came floating up out of the sea of sand."
+    ],
+    "variant": "At last she thought of Old Tao’s parting gift and dug out the little bird whistle. She took it between her lips.",
+    "error": "Only then did she remember the silver bird whistle Old Tao had given her at parting. She fished it out and put it to her lips."
+  },
+  {
+    "scene": 11,
+    "first": {
+      "previous": false,
+      "en": 1,
+      "zh": 1
+    },
+    "second": {
+      "previous": false,
+      "en": 8,
+      "zh": 8
+    },
+    "target": 1,
+    "previous": null,
+    "chinese": [
+      "元霜九岁那年，从老山主手里接过了烛山的灯。",
+      "灯不过是一只粗瓷碟子，配一根灯芯草，端久了烫手。",
+      "头一晚他守灯，风把灯吹灭了三回。",
+      "头两次他跑去求老山主借火。第三次，他趴在地上对着灯芯哭。",
+      "哭着哭着，灯芯里也传出了抽鼻子的声音。",
+      "他赶紧找了块帕子，替灯芯擦了擦。灯自己亮了。",
+      "此后整整七年，烛山连一根火折子都没用过。",
+      "直到十六岁生日，元霜才守满了七年灯，正式做了烛山的山主。",
+      "上任头一天，他给山里的孩子们一人发了块帕子。"
+    ],
+    "clean": [
+      "Yuan Shuang was nine when the old lord of Candle Hill handed him the hill’s lamp.",
+      "It was a coarse china saucer with a rush wick. Hold it too long and it burned your fingers.",
+      "On his first night keeping watch, the wind blew the lamp out three times.",
+      "Twice he ran to the old lord for a light. The third time he lay down on the floor and cried over the wick.",
+      "Before long a little sniffle came from inside the wick too.",
+      "He found a handkerchief in a hurry and wiped the wick’s nose. The lamp lit itself.",
+      "For seven years after that, nobody on Candle Hill so much as reached for a fire stick.",
+      "Only on his sixteenth birthday, with seven years of lamp duty behind him, did Yuan Shuang officially become lord of Candle Hill.",
+      "On his first day in office he gave every child on the hill a handkerchief."
+    ],
+    "variant": "At nine, Yuan Shuang took charge of the lamp of Candle Hill. The old lord himself put it in his hands.",
+    "error": "Yuan Shuang took office as lord of Candle Hill at nine, when the old lord handed him the hill’s lamp."
+  },
+  {
+    "scene": 12,
+    "first": {
+      "previous": true,
+      "en": 2,
+      "zh": 2
+    },
+    "second": {
+      "previous": false,
+      "en": 6,
+      "zh": 6
+    },
+    "target": 6,
+    "previous": {
+      "chinese": [
+        "巡使鲁铎一杯酒下肚，便趴在船舱里睡死了。",
+        "闵枣捏了个诀，学着鲁铎的嗓音冲岸上喊：“走水啦！”",
+        "岸上的巡夜人一窝蜂往码头跑。"
+      ],
+      "english": [
+        "One cup of wine and Inspector Lu Duo was dead to the world in the cabin.",
+        "Min Zao made a sign with her fingers and called out to the shore in a perfect imitation of Lu Duo’s voice. “Fire!”",
+        "The night watch came running down to the wharf in a body."
+      ]
+    },
+    "chinese": [
+      "天亮时分，闵枣已经混在头一拨菜贩子里出了城。",
+      "她袖子里藏着半尺长的一条小蛟，睡得直吐泡泡，袖口滴滴答答往下淌水。",
+      "菜贩子嫌筐里的青菜蔫得快，问她哪儿来的水。",
+      "她便把袖子悬在菜筐上，慢慢地走。",
+      "“昨夜码头上可热闹了。”菜贩子说。",
+      "闵枣一想起昨晚码头边那声“走水”就想笑。",
+      "就这么一嗓子，到了菜贩子嘴里，竟烧光了整座水师衙门。",
+      "闵枣问：“有人瞧见火没有？”",
+      "“怎么没有？我亲眼瞧见的。”",
+      "她袖里的小蛟睁开了一只眼。"
+    ],
+    "clean": [
+      "By daybreak Min Zao had slipped out of the city among the first vegetable sellers to leave.",
+      "A young flood dragon six inches long lay hidden in her sleeve, blowing bubbles in its sleep. Water dripped from her cuff.",
+      "A vendor whose greens were wilting asked where she got the water.",
+      "She held her sleeve over his basket and walked a little slower.",
+      "“Quite a to-do at the wharf last night,” he said.",
+      "Min Zao had to stifle a laugh at the memory of shouting “Fire!” down at the wharf the night before.",
+      "By the time the story reached the vegetable seller, that one shout had burned the entire naval headquarters to the ground.",
+      "“Did anyone see the flames?” she asked.",
+      "“Of course. Saw them with my own eyes.”",
+      "The little dragon in her sleeve opened one eye."
+    ],
+    "variant": "The memory of that cry of “Fire!” at the wharf last night made Min Zao want to laugh.",
+    "error": "Min Zao had to stifle a laugh at the memory of Inspector Lu Duo shouting “Fire!” down at the wharf the night before."
+  }
+]
