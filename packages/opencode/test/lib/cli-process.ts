@@ -1,22 +1,8 @@
-// Subprocess test harness for the opencode CLI. Spawns the real binary against
-// a TestLLMServer running in-process at a random port, with full env isolation.
-//
-// Configuration flows through opencode's built-in test affordances:
-//   - OPENCODE_CONFIG_CONTENT      : provider config inline, no files to find
-//   - OPENCODE_TEST_HOME           : pins os.homedir() → tmpdir
-//   - OPENCODE_DISABLE_PROJECT_CONFIG : skip walking up for opencode.json
-//   - OPENCODE_PURE                : skip external plugin discovery + install
-//   - OPENCODE_DISABLE_AUTOUPDATE / AUTOCOMPACT / MODELS_FETCH : no background work
-// Plus HOME / XDG_* pointing at the tmpdir for belt-and-suspenders isolation.
-//
+// Exercise the actual Writer CLI with an isolated home and a local HTTP provider.
 import type { TestOptions } from "bun:test"
-import { FSUtil } from "@opencode-ai/core/fs-util"
-import { AppNodeBuilder } from "@opencode-ai/core/effect/app-node-builder"
-import { LayerNode } from "@opencode-ai/core/effect/layer-node"
-import { AppProcess } from "@opencode-ai/core/process"
-import { Duration, Effect, Layer, Schedule, Scope } from "effect"
-import { FetchHttpClient, HttpClient } from "effect/unstable/http"
-import { ChildProcess } from "effect/unstable/process"
+import { Effect, Scope } from "effect"
+import { mkdtemp, rm } from "node:fs/promises"
+import { tmpdir } from "node:os"
 import path from "node:path"
 import { TestLLMServer } from "./llm-server"
 import { testProviderConfig } from "./test-provider"
@@ -77,75 +63,50 @@ export type CliFixture = {
 // the caller doesn't need to wire it up — the fixture's lifetime is tied to
 // the surrounding Scope.
 export function withCliFixture<A, E>(
-  fn: (input: CliFixture) => Effect.Effect<A, E, Scope.Scope | HttpClient.HttpClient>,
-): Effect.Effect<A, E | unknown, Scope.Scope> {
+  fn: (input: CliFixture) => Effect.Effect<A, E, Scope.Scope>,
+): Effect.Effect<A, unknown, Scope.Scope> {
   return Effect.gen(function* () {
     const llm = yield* TestLLMServer
-    const fs = yield* FSUtil.Service
-    const appProc = yield* AppProcess.Service
-
-    const home = yield* fs.makeTempDirectory({ prefix: "oc-cli-" })
-    yield* Effect.addFinalizer(() =>
-      fs
-        .remove(home, { recursive: true })
-        .pipe(Effect.retry(Schedule.spaced("50 millis").pipe(Schedule.both(Schedule.recurs(20)))), Effect.ignore),
+    const home = yield* Effect.acquireRelease(
+      Effect.promise(() => mkdtemp(path.join(tmpdir(), "oc-cli-"))),
+      (dir) => Effect.promise(() => rm(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 50 })),
     )
+    const config = { ...testProviderConfig(llm.url), enabled_providers: ["test"] }
+    const env = isolatedEnv(home, JSON.stringify(config))
 
-    const configJson = JSON.stringify(testProviderConfig(llm.url))
-    const env = isolatedEnv(home, configJson)
-
-    const spawn = Effect.fn("opencode.spawn")(function* (args: string[], opts?: SpawnOpts) {
-      const start = Date.now()
-      const timeoutMs = opts?.timeoutMs ?? 45_000
-      const command = ChildProcess.make("bun", ["run", "--conditions=browser", cliEntry, ...args], {
-        cwd: home,
-        env: { ...env, ...opts?.env },
-        extendEnv: true,
-        stdin: opts?.stdin === undefined ? "ignore" : "pipe",
+    const spawn: OpencodeCli["spawn"] = (args, opts) =>
+      Effect.promise(async (signal) => {
+        const start = Date.now()
+        const child = Bun.spawn([process.execPath, "run", "--conditions=browser", cliEntry, ...args], {
+          cwd: home,
+          env: { ...process.env, ...env, ...opts?.env },
+          stdin: opts?.stdin === undefined ? "ignore" : new Blob([opts.stdin]),
+          stdout: "pipe",
+          stderr: "pipe",
+          timeout: opts?.timeoutMs ?? 45_000,
+          killSignal: "SIGKILL",
+          signal,
+        })
+        // Drain both streams while the child runs. The mock provider shares this event loop.
+        const [exitCode, stdout, stderr] = await Promise.all([
+          child.exited,
+          new Response(child.stdout).text(),
+          new Response(child.stderr).text(),
+        ])
+        if (child.signalCode)
+          throw new Error(`${args.slice(0, 2).join(" ")} stopped by ${child.signalCode}: ${stderr.slice(-500)}`)
+        return {
+          exitCode,
+          stdout: normalizeLines(stdout),
+          stderr: normalizeLines(stderr),
+          durationMs: Date.now() - start,
+        }
       })
-      // Pass timeout to appProc.run rather than wrapping with
-      // Effect.timeoutOrElse externally: AppProcess.run is itself scoped, so
-      // its built-in timeout triggers the acquireRelease kill finalizer
-      // inside cross-spawn-spawner *before* surfacing the AppProcessError —
-      // guaranteeing the child is dead by the time the test continues.
-      // External timeoutOrElse interrupts the run fiber but races the
-      // scope close, which can leak the child past the test boundary.
-      //
-      // Catch AppProcessError (timeout OR spawn failure) and synthesize a
-      // non-zero result so the test sees it via the usual `expectExit`
-      // path rather than as an unhandled Effect failure.
-      const result = yield* appProc.run(command, { timeout: Duration.millis(timeoutMs), stdin: opts?.stdin }).pipe(
-        Effect.catchTag("AppProcessError", (err) =>
-          Effect.succeed({
-            command: err.command,
-            exitCode: err.exitCode ?? -1,
-            stdout: Buffer.alloc(0),
-            stderr: Buffer.from((err.stderr ?? String(err.cause ?? err.message)) + "\n"),
-            stdoutTruncated: false,
-            stderrTruncated: false,
-          } satisfies AppProcess.RunResult),
-        ),
-      )
-      return {
-        exitCode: result.exitCode,
-        stdout: normalizeLines(result.stdout.toString()),
-        stderr: normalizeLines(result.stderr.toString()),
-        durationMs: Date.now() - start,
-      }
-    })
 
     const opencode: OpencodeCli = { spawn, expectExit }
 
     return yield* fn({ llm, home, opencode })
-  }).pipe(
-    Effect.provide(
-      Layer.mergeAll(
-        TestLLMServer.layer,
-        FetchHttpClient.layer,
-        AppNodeBuilder.build(LayerNode.group([FSUtil.node, AppProcess.node])),
-      ),
-    ),
-  )
+  }).pipe(Effect.provide(TestLLMServer.layer))
 }
 
 function normalizeLines(value: string) {
@@ -171,7 +132,7 @@ function expectExit(result: RunResult, expected: number, label = "opencode") {
 export const cliIt = {
   live: <A, E>(
     name: string,
-    body: (input: CliFixture) => Effect.Effect<A, E, Scope.Scope | HttpClient.HttpClient>,
+    body: (input: CliFixture) => Effect.Effect<A, E, Scope.Scope>,
     opts?: number | TestOptions,
   ) => it.live(name, () => withCliFixture(body), opts),
 }
