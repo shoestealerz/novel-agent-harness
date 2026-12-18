@@ -6,8 +6,7 @@
   "license": "MIT",
   "scripts": {
     "test": "bun test",
-    "typecheck": "tsgo --noEmit",
-    "build": "bun ./script/build.ts"
+    "typecheck": "tsgo --noEmit"
   },
   "exports": {
     ".": "./src/index.ts",
@@ -19,18 +18,14 @@
     "./v2/server": "./src/v2/server.ts",
     "./v2/types": "./src/v2/gen/types.gen.ts"
   },
-  "files": [
-    "dist"
-  ],
   "devDependencies": {
-    "@hey-api/openapi-ts": "0.90.10",
     "@tsconfig/node22": "catalog:",
     "@types/cross-spawn": "catalog:",
     "@types/node": "catalog:",
-    "@typescript/native-preview": "catalog:",
-    "typescript": "catalog:"
+    "@typescript/native-preview": "catalog:"
   },
   "dependencies": {
     "cross-spawn": "catalog:"
-  }
+  },
+  "private": true
 }

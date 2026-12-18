@@ -12,7 +12,7 @@ Keep the linked `novel` and `novel-agent` commands, interactive chat, headless j
 
 Follow the command router from `bin/novel.mjs` through the internal `writer`, `providers` (including `auth`), `models` and completion routes. Remove other upstream commands, GUI and terminal frontends, unrelated workspaces, publishing tools, static assets and their tests. Trace imports, runtime-loaded files, test fixtures, database migrations and plugin dependencies before trimming supporting packages. Retain shared services when removal would require replacing a Writer dependency. Regenerate the Bun lock from the reduced manifests and verify on an isolated install.
 
-Keep the existing internal entry path used by production benchmarks. Root development commands should launch Writer. Upstream app development scripts, coding commands and standalone distribution entry points are retired. No changes to novel formats, saved sessions, model prompts, scoring, Git history or credential paths.
+Keep the existing internal entry path used by production benchmarks. Root development commands should launch Writer. Subcommand help should use the linked novel command and omit the internal writer prefix. Drop the experimental code execution sandbox. Keep the in-process plugin API for authentication, including ChatGPT token refresh. Keep migrations in core, which already includes the standalone session metadata SQL change. Upstream app development scripts, coding commands and standalone distribution entry points are retired. No changes to novel formats, saved sessions, model prompts, scoring, Git history or credential paths.
 
 ## Verification
 
@@ -31,5 +31,10 @@ None for the author. Keep any runtime dependency whose removal would compromise 
 | D3 | Align the root README, development and release guidance, and packages/opencode README and agent guidance with the retained source distribution | D1 |
 | D4 | Narrow the executable and its dependency graph, packages, tests and install tooling in `packages/` (except D3 and D5 files), `bin/`, `script/`, `patches/`, root manifests, lockfile and build, lint and hook configuration | D1 |
 | D5 | Replace two large test-only PNGs with synthetic data generated on demand in packages/opencode/test (image/image.test.ts, tool/read.test.ts, session/llm.test.ts, fixture helper, both PNGs). This preserves size-boundary checks while dropping 6.6 MB of assets. | D1 |
+| D6 | Reconcile stale schema test inventory with the three existing session revert events in `packages/schema/test/event-manifest.test.ts`. Verify counts, event identities and order without changing the wire format. | D4 |
+| D7 | Slim the offline test catalog in `packages/opencode/test/tool/fixtures/models-api.json` and verify model selection, provider, session and truncation tests against the retained samples. Keep the live model catalog untouched. | D4, D5 |
+| D8 | Verify a production-only frozen install and both linked aliases with real subcommand dispatch. Document a smaller install option in README.md and RELEASE.md, and exercise it in `script/verify-novel-cli.ts` and Writer CI. Keep the full development install for benchmark checks. | D3, D4 |
 
 D2–D5 use separate file sets. Verify them together before publishing the reduced checkout.
+
+The full suite reproduced outdated schema expectations on the original tree. The test catalog was the largest remaining file after D5 and embedding dependencies dominated development installs. These findings motivated D6–D8.

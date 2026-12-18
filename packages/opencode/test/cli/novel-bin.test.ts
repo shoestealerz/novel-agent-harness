@@ -25,11 +25,11 @@ describe("novel command shim", () => {
   test("routes Writer and provider subcommands through the retained runtime", () => {
     const init = run("init", "--help")
     expect(init.exitCode).toBe(0)
-    expect(init.stdout.toString() + init.stderr.toString()).toContain("opencode writer init")
+    expect(init.stdout.toString() + init.stderr.toString()).toContain("novel init")
 
     const providers = run("providers", "--help")
     expect(providers.exitCode).toBe(0)
-    expect(providers.stdout.toString() + providers.stderr.toString()).toContain("opencode providers")
+    expect(providers.stdout.toString() + providers.stderr.toString()).toContain("novel providers")
   })
 
   test("routes ChatGPT subscription login through OpenAI OAuth", () => {
