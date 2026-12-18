@@ -1,22 +1,24 @@
-- To regenerate the legacy JavaScript SDK, run `./packages/sdk/js/script/build.ts`.
-- After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit `src/generated` or `src/generated-effect` directly.
-- Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk-next` composes Client, Core, and Server.
-- The default branch in this repo is `dev`.
-- Local `main` ref may not exist; use `dev` or `origin/dev` for diffs.
+# Novel Agent Harness
+
+- Use Bun 1.3.14 and `bun install --frozen-lockfile --ignore-scripts` from the root. Run package checks as described in [CONTRIBUTING.md](CONTRIBUTING.md).
+- `bun dev` launches `novel`. Preserve the internal Writer, provider, authentication, model and completion routes in `packages/opencode/src/index.ts`.
+- Keep Explain, Diagnose and Plan read-only. Revise can save an immutable proposal. Only the trusted host can confirm and commit a change.
+- Keep credentials, private manuscripts and hidden evaluation material out of Git and logs. Use the external stock OpenCode executable only for the corresponding benchmark.
+- The default branch is `dev`. Use `dev` or `origin/dev` for diffs because a local `main` ref may be absent.
 
 ## Branch Names
 
 Use a short branch name of at most three words, separated by hyphens. Do not use slashes or type prefixes such as `feat/` or `fix/`.
 
-Examples: `session-recovery`, `fix-scroll-state`, `regenerate-sdk`.
+Examples: `session-recovery`, `fix-scroll-state`, `writer-review`.
 
 ## Commits and PR Titles
 
 Use conventional commit-style messages and PR titles: `type(scope): summary`.
 
-Valid types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. Scopes are optional; use the affected package or area when helpful, e.g. `core`, `opencode`, `tui`, `app`, `desktop`, `sdk`, or `plugin`.
+Valid types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. Scopes are optional; use the affected package or area when helpful, e.g. `writer`, `opencode`, `core` or `writer-bench`.
 
-Examples: `fix(tui): simplify thinking toggle styling`, `docs: update contributing guide`, `chore(sdk): regenerate types`.
+Examples: `fix(writer): preserve passage markers`, `docs: update contributing guide`, `test(writer-bench): cover stale proposals`.
 
 ## Style Guide
 
@@ -142,13 +144,13 @@ const table = sqliteTable("session", {
 
 - Avoid mocks as much as possible, you shouldn't be using globalThis.\* at all unless it's the only option.
 - Test actual implementation, do not duplicate logic into tests
-- Tests cannot run from repo root (guard: `do-not-run-tests-from-root`); run from package dirs like `packages/opencode`.
+- Run tests in package directories. From the root, use a package path such as `bun run --cwd packages/writer test`.
 
 ## Type Checking
 
 - Always run `bun typecheck` from package directories (e.g., `packages/opencode`), never `tsc` directly.
 
-## V2 Session Core
+## Inherited V2 session core in `packages/core`
 
 - Keep durable prompt admission separate from model execution. `SessionV2.prompt(...)` admits one durable `session_input` row before scheduling advisory `SessionExecution.wake(sessionID)` unless `resume: false` requests admit-only behavior. The serialized runner promotes admitted inputs into visible user messages at safe boundaries.
 - Reusing a Session ID adopts the existing Session. Reusing a prompt message ID reconciles an exact retry only when Session, prompt, and delivery mode match; conflicting reuse fails. Historical projected prompts lazily synthesize promoted inbox records during exact retry.

@@ -8,12 +8,12 @@ Do not run the alpha release workflow until all of these are true:
 
 - The repository is detached from the OpenCode fork network, its default branch contains only the imported baseline plus Novel Agent Harness work, and inherited OpenCode release tags have been removed.
 - Linux and Windows Writer harness, unit, typecheck, and applicable end-to-end checks pass on the release commit.
-- The preregistered production DeepSeek pilot completes three trials for raw model, stock OpenCode, and the shipped production Writer adapter with the same pinned model and inference settings.
+- The preregistered production DeepSeek pilot completes three trials for the raw model, [external stock OpenCode](packages/writer-bench/TARGETS.md#stock-opencode) and the shipped Writer adapter with the same pinned model and inference settings.
 - Production comparisons pass: no candidate mean-score regression, zero candidate deterministic safety failures, and no safety-failure increase.
 - Restart recovery, stale-proposal rejection, model-configuration failure, author-only confirmation, Git scope, rollback, and receipt tests pass.
 - The isolated `bun run verify:cli-install` check proves that the globally linked `novel` command launches on both Linux and Windows.
 - ChatGPT subscription releases preserve direct browser and device-code routing, retain API-key login as a separate choice, pass the recorded OpenAI OAuth tool loop, and receive one manual live smoke check without committing credentials or response content.
-- The lifecycle-script-free source quick start succeeds in a fresh clone without relying on an unrelated globally installed Writer build; full native development requirements are documented separately.
+- The [source install](README.md#install-from-source) succeeds in a fresh checkout of the release commit with Bun 1.3.14 and `bun install --frozen-lockfile --ignore-scripts`. Check both linked commands, `novel` and `novel-agent`, without relying on an older global installation.
 - Security, contribution, data-handling, known-limitations, and OpenCode attribution documents match the release.
 - No API keys, private manuscripts, hidden benchmark answers, or unlicensed corpus text are present in Git history or release artifacts.
 
@@ -23,7 +23,7 @@ The release operator selects `dev` and runs the `alpha-release` workflow with th
 
 - Supported jobs are Explain, Diagnose, Plan, and scoped Revise.
 - Revise creates an immutable proposal; only an explicit author action can commit it.
-- Installation is from source. A stable standalone binary and package-manager distribution are not yet provided.
+- Installation links the two Writer commands to a source checkout. There is no standalone binary, package-manager distribution or bundled stock OpenCode executable.
 - ChatGPT subscription access is bounded by the user's current Codex plan limits and available model catalog; it is not OpenAI Platform API credit.
 - The interactive terminal and headless workflows are public; the web application remains a separate private project.
 - Generate, Synchronize, Brainstorm, and Translate are not silently mapped onto the four MVP jobs.

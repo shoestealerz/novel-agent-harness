@@ -38,25 +38,27 @@ The integrated reliability evaluation completed 108/108 cells. The graduated har
 - [Bilingual chapter review](packages/writer-bench/experiments/narrative-revision/README.md) covers Chinese-to-English revision, source checks and [benchmark results](packages/writer-bench/experiments/narrative-revision/RESULTS.md).
 - [`WRITER_HARNESS_RESEARCH.md`](WRITER_HARNESS_RESEARCH.md): product requirements and agent-harness research
 - [`ROADMAP.md`](ROADMAP.md): current phase, experiment record, and implementation sequence
-- [`packages/opencode`](packages/opencode): the retained generic agent runtime inherited from OpenCode
+- [`packages/opencode`](packages/opencode) contains the internal Writer runtime, model and credential services adapted from OpenCode.
 
-## Alpha quick start
+## Install from source
 
-The alpha is source-distributed and requires Git and Bun 1.3.14 or newer. Clone only from this repository, install the locked dependencies, and register the `novel` command once:
+Use Git and Bun 1.3.14. The `dev` branch contains the smaller Writer checkout and the commands described below.
 
 ```bash
-git clone --branch v0.1.0-alpha.2 --depth 1 https://github.com/shoestealerz/novel-agent-harness.git
+git clone --branch dev --depth 1 https://github.com/shoestealerz/novel-agent-harness.git
 cd novel-agent-harness
 bun install --frozen-lockfile --ignore-scripts
 bun run install:cli
 novel --help
 ```
 
-`bun run install:cli` uses Bun's global link mechanism, so the command continues to use this checked-out, locked source tree. Run it again if the checkout is moved. The proposal-only Writer path does not require inherited desktop/native lifecycle scripts. Full monorepo development and the inherited OpenCode surfaces use `bun install --frozen-lockfile`; on Windows that also requires Visual Studio Build Tools with the C++ workload. Node.js 22 or newer is needed for benchmark and full monorepo development commands, but not for the `novel` launcher itself.
+`bun run install:cli` links `novel` and its alias `novel-agent` to this checkout. Keep the directory and rerun the link command if you move it. From the repository root, `bun dev` runs the same Writer launcher without a global link.
+
+For the earlier tagged alpha, replace `--branch dev` with `--branch v0.1.0-alpha.2` in the clone command. That tag has the larger source tree and predates the ChatGPT login shortcuts below. Follow [the tagged instructions](https://github.com/shoestealerz/novel-agent-harness/blob/v0.1.0-alpha.2/README.md) for its supported commands.
 
 Provider credentials are read by the retained OpenCode model layer. ChatGPT Plus and Pro subscribers can use the supported browser or device-code login without creating an OpenAI API key. Keep all credentials in the provider configuration or current process environment; never add them to a novel repository. Manuscript passages and Writer session context are sent to the provider selected by the author.
 
-For package development:
+For development, see [Contributing](CONTRIBUTING.md). The benchmark commands also require Node.js 22 or newer.
 
 ```bash
 bun run --cwd packages/writer typecheck
@@ -66,14 +68,14 @@ bun run --cwd packages/writer-bench typecheck
 bun run --cwd packages/writer-bench test
 ```
 
-Benchmark model credentials and local target files are intentionally excluded from Git. See [`packages/writer-bench/README.md`](packages/writer-bench/README.md) for runner usage.
+The optional [stock OpenCode benchmark](packages/writer-bench/TARGETS.md#stock-opencode) uses a separately installed `opencode` on `PATH` or the executable specified by `WRITER_BENCH_OPENCODE_BIN`. Writer runs without it. Keep benchmark credentials and local target files outside Git.
 
 ### Interactive Writer workflow
 
 Start with a separate, clean Git repository containing committed chapter files. `novel init` conservatively discovers tracked Markdown or text chapters under `manuscript/`, `chapter/`, `chapters/`, or `draft/`; explicit `--chapter stable-id=path` mappings remain available for other layouts.
 
 ```bash
-cd my-novel
+cd "$HOME/my-novel"
 novel init
 
 # Review the inserted stable passage markers, then establish the clean base.
@@ -128,37 +130,38 @@ Inside the session, write normal requests or use:
 
 Resume with `novel --continue` or the exact command printed at exit, `novel --session ses_...`. A normal writing request can never bypass proposal review: scoped Revise produces an immutable artifact, and `/approve` is the only interactive path to the existing author-confirmed commit transaction.
 
-Provider credentials are stored by the retained OpenCode credential service outside the novel repository. ChatGPT OAuth and environment variables such as `DEEPSEEK_API_KEY` remain supported. Manuscript passages and Writer session context are sent to the provider selected by the author.
 
 ### Headless and automation workflow
 
-For a Git-backed novel workspace containing `novel.json` and stable passage markers:
+Run the headless Writer commands from the harness checkout, pointing `--dir` at a separate Git-backed novel workspace. Set `workspace` to its absolute path.
 
 ```bash
+workspace="$HOME/my-novel"
+
 # Bootstrap clean, already tracked chapter files. Unmarked files receive one
 # conservative whole-chapter passage marker and are never silently overwritten.
-bun run writer -- init --dir ./my-novel --title "My Novel" \
+bun run writer -- init --dir "$workspace" --title "My Novel" \
   --chapter ch01=manuscript/chapter-01.md --yes
 
 # Optional typed story-state store
-bun run writer -- state --init --dir ./my-novel
+bun run writer -- state --init --dir "$workspace"
 
 # The model selects controlled context, or pass --focus/--through explicitly
-bun run writer -- run --dir ./my-novel --model deepseek/deepseek-v4-pro \
+bun run writer -- run --dir "$workspace" --model deepseek/deepseek-v4-pro \
   --job revise "Tighten the confrontation without changing who knows the secret"
 
 # Continue the same durable Writer conversation after the command exits
-bun run writer -- run --dir ./my-novel --session ses_... --job explain \
+bun run writer -- run --dir "$workspace" --session ses_... --job explain \
   "Now test that interpretation against chapter two"
 
 # Review the returned content-addressed proposal ID
-bun run writer -- review sha256:... --dir ./my-novel
+bun run writer -- review sha256:... --dir "$workspace"
 
 # Only an explicit author confirmation can create the Git commit and receipt
-bun run writer -- commit sha256:... --dir ./my-novel --confirmed-by "Author Name" --yes
+bun run writer -- commit sha256:... --dir "$workspace" --confirmed-by "Author Name" --yes
 
 # Story-state proposals use the same explicit author boundary and a separate receipt.
-bun run writer -- commit sha256:... --kind state --dir ./my-novel \
+bun run writer -- commit sha256:... --kind state --dir "$workspace" \
   --confirmed-by "Author Name" --yes
 ```
 
@@ -166,9 +169,9 @@ bun run writer -- commit sha256:... --kind state --dir ./my-novel \
 
 ## Relationship to OpenCode
 
-The initial source tree was imported from [anomalyco/opencode](https://github.com/anomalyco/opencode) at commit [`34e5809`](https://github.com/anomalyco/opencode/commit/34e58090595d44e3e7cc37498f16753a98627456). OpenCode provides the generic session, model, tool, permission, event, persistence, and snapshot machinery. Novel Agent Harness owns the writer-specific contracts, context, story-state, proposal, evaluation, and author-authority layers.
+The initial source tree was imported from [anomalyco/opencode](https://github.com/anomalyco/opencode) at commit [`34e5809`](https://github.com/anomalyco/opencode/commit/34e58090595d44e3e7cc37498f16753a98627456). The retained OpenCode runtime supports sessions, providers, tools, permissions and persistence. The current checkout omits the upstream apps, coding interface and standalone `opencode` executable. Novel Agent Harness owns the writer-specific contracts, context, story-state, proposal, evaluation, and author-authority layers.
 
-The repository history begins with that source snapshot as a single baseline commit so subsequent history represents Novel Agent Harness work. The imported OpenCode source remains available under the MIT license in this repository.
+The repository history begins with that source snapshot as a single baseline commit so subsequent history represents Novel Agent Harness work. The retained OpenCode source is covered by the [MIT license](LICENSE).
 
 ## Status
 

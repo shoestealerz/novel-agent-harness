@@ -11,10 +11,11 @@ Novel Agent Harness is an experimental, public agent harness for long-form ficti
 
 ## Development setup
 
-The repository requires Bun 1.3.14, Node.js 22 or newer, and Git. Windows contributors running the full monorepo install also need Visual Studio Build Tools with the C++ workload for inherited native parser dependencies.
+Use the `dev` branch with Git, Bun 1.3.14 and Node.js 22 or newer for the benchmarks. Run these checks from the repository root.
 
 ```sh
-bun install --frozen-lockfile
+bun install --frozen-lockfile --ignore-scripts
+bun run verify:cli-install
 
 bun run --cwd packages/writer typecheck
 bun run --cwd packages/writer test
@@ -25,6 +26,8 @@ bun run --cwd packages/opencode test
 bun run --cwd packages/writer-bench typecheck
 bun run --cwd packages/writer-bench test
 ```
+
+Use `bun dev` for the Writer launcher and `bun run writer` for the internal Writer command. See [source installation](README.md#install-from-source) for the linked CLI.
 
 Run the narrowest relevant tests while developing, then the package-level checks before opening a pull request. Changes to Writer contracts, context, proposals, story state, headless sessions, or benchmark adapters must pass the cross-platform Writer harness workflow.
 
@@ -42,6 +45,8 @@ A quality improvement does not excuse a deterministic authority, scope, stale-in
 
 ## Benchmark changes
 
+The [stock OpenCode adapter](packages/writer-bench/TARGETS.md#stock-opencode) needs a separate `opencode` installation on `PATH` or an explicit `WRITER_BENCH_OPENCODE_BIN`. The production Writer adapter uses this checkout.
+
 Use the same model revision and inference settings across compared targets. Preregister release gates before paid runs, retain complete result artifacts, and distinguish development results from sealed or held-out evidence. Model judges may supplement deterministic checks; they do not replace them or blinded human review for broad literary-quality claims.
 
 ## Pull requests
@@ -55,7 +60,7 @@ PR titles use conventional commit form:
 - `refactor(core): ...`
 - `chore(ci): ...`
 
-Complete every section of the pull request template, describe the author-facing or reliability effect, and list the exact checks you ran. Maintainers may merge small related commits with squash merge.
+Complete any supplied pull request template, describe the author-facing or reliability effect and list the exact checks you ran. Maintainers may merge small related commits with squash merge.
 
 ## Security reports
 

@@ -1,16 +1,12 @@
-# opencode database guide
+# Internal Writer runtime
+
+Use [the repository guidance](../../AGENTS.md) and [package checks](../../CONTRIBUTING.md#development-setup). From the root, `bun dev` launches the Writer CLI. Use `bun dev --help` for a non-interactive launcher check.
+
+Preserve the `src/index.ts` entry used by the launcher and production benchmark, including the `writer`, `providers`, `auth`, `models` and `completion` routes. Keep the external stock OpenCode benchmark separate.
 
 ## Database
 
-- **Schema**: Drizzle schema lives in `packages/core/src/**/*.sql.ts`.
-- **Migrations**: database migrations live in `packages/core` and are applied by core.
-
-## Development server
-
-- Running `bun dev` from `packages/opencode` starts the live interactive TUI. Do not run it as a blocking foreground command when you need to inspect the result.
-- Start it in `tmux` instead: `tmux new-session -d -s opencode-dev 'bun dev'`.
-- Capture the current TUI output with: `tmux capture-pane -pt opencode-dev`.
-- Stop the session explicitly when done: `tmux kill-session -t opencode-dev`.
+Drizzle schema lives in `packages/core/src/**/*.sql.ts`. Keep database migrations in `packages/core`, which applies them.
 
 # Module shape
 
@@ -73,8 +69,6 @@ evaluate every sibling, which defeats tree-shaking and slows module load.
 
 Use these rules when writing or migrating Effect code.
 
-See `specs/effect/migration.md` for the compact pattern reference and examples.
-
 ## Core
 
 - Use `Effect.gen(function* () { ... })` for composition.
@@ -122,10 +116,10 @@ See `specs/effect/migration.md` for the compact pattern reference and examples.
 
 ## Effect.cached for deduplication
 
-Use `Effect.cached` when multiple concurrent callers should share a single in-flight computation rather than storing `Fiber | undefined` or `Promise | undefined` manually. See `specs/effect/migration.md` for the full pattern.
+Use `Effect.cached` when multiple concurrent callers should share a single in-flight computation rather than storing `Fiber | undefined` or `Promise | undefined` manually.
 
 ## Callback boundaries
 
-Use `EffectBridge` for native or external callbacks (`@parcel/watcher`, `node-pty`, native `fs.watch`, plugin callbacks, etc.) that need to re-enter Effect services with instance/workspace context.
+Use `EffectBridge` when native or external callbacks need to re-enter Effect services with instance or workspace context.
 
 Plain async code should pass explicit context or stay inside an Effect fiber; do not add ambient instance context shims.
