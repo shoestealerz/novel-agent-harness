@@ -1,0 +1,264 @@
+[
+  {
+    "scene": 1,
+    "first": {"previous": true, "en": 2, "zh": 2},
+    "second": {"previous": false, "en": 5, "zh": 5},
+    "target": 5,
+    "previous": {
+      "chinese": [
+        "听心豆一荚只结两颗。一颗缝进贴身的衣裳，捏着另一颗，隔座山也号得出那人的脉。",
+        "进山那日，阿蘅给弟弟和师父各缝了一颗。跟弟弟那颗成对的，娘拿红线穿了，系在自己腕上。师父那颗的对子，阿蘅收在裙腰里。",
+        "师父嫌她针脚歪。她拆了重缝，咬断线头的时候，趁机拿脑袋撞了他一下。"
+      ],
+      "english": [
+        "Heartbeans grew two to a pod. Sew one into a man’s undershirt and with the other between your fingers you could take his pulse through a mountain.",
+        "The day they set out for the mountains, Aheng sewed a bean apiece into her brother’s shirt and her master’s. Mother strung the mate to her brother’s bean on red thread and tied it round her own wrist. Aheng tucked the mate to her master’s into the waistband of her skirt.",
+        "Her master complained the stitches were crooked. She picked them out and did them over, taking the opportunity to butt him with her head as she bit off the thread."
+      ]
+    },
+    "chinese": [
+      "雪崩下来，埋了剑宗半截山门。匾上那个剑字，只露出立刀旁。",
+      "阿蘅赶到时，娘正蹲在雪地里，拿把炒栗子的小铁铲挖雪。",
+      "她喊了两声娘，没喊应，便也蹲下去挖。",
+      "直到腰间硌得生疼，她才想起伸手到裙腰里，摸出那颗豆子。",
+      "豆子在掌心里轻轻蹦了一下，又一下。底下那颗心，跳得好稳。",
+      "阿蘅掰开娘攥着铲柄的手，把豆子按进她手里。",
+      "娘总算抬起了头。她的睫毛全白了。"
+    ],
+    "english": [
+      "The avalanche had buried half the gate of the Sword Sect. Of the character for sword on the lintel, only the blade on the right still showed.",
+      "When Aheng got there, Mother was squatting in the snow, digging with the little iron scoop she used to roast chestnuts.",
+      "Twice Aheng called to her. When no answer came she squatted down to dig too.",
+      "Only when something dug painfully into her waist did she think to reach into her waistband and fish out the bean.",
+      "The bean gave a little hop in her palm, then another. How steadily her master’s heart beat down there.",
+      "Aheng peeled Mother’s fingers off the handle of the scoop and pressed the bean into her hand.",
+      "At last Mother looked up. Her lashes were white all the way to the tips."
+    ],
+    "error": "The bean gave a little hop in her palm, then another. How steadily her brother’s heart beat down there.",
+    "control": "The bean gave a little hop in her palm, then another. Down there under the snow a heart was beating, steady as could be."
+  },
+  {
+    "scene": 2,
+    "first": {"previous": false, "en": 2, "zh": 2},
+    "second": {"previous": false, "en": 6, "zh": 6},
+    "target": 2,
+    "previous": null,
+    "chinese": [
+      "城隍庙后歇着一乘青呢小轿，四个纸扎的轿夫齐齐偏着头，听墙根底下的蛐蛐儿打架。",
+      "秦霜下了马，轿帘动了动。“还晓得回来呀。”",
+      "还是这顶轿子。帘角叫香头烫的眼儿，拿一粒米珠堵着，十七年了，竟也没掉。",
+      "当年她背着木剑上山，临到渡口，忍不住又倒回来，趴着那只小眼儿往里瞧。",
+      "如今真有了御剑的本事，倒连帘子也不敢掀了。",
+      "秦霜对着轿子深深一揖，答了里头那人一句：“是，给您送寒衣来了。”",
+      "轿帘底下伸出两根手指，指甲染了新凤仙。"
+    ],
+    "english": [
+      "A small sedan draped in blue felt stood behind the City God’s temple. Its four paper bearers all had their heads cocked the same way, listening to the crickets fight at the foot of the wall.",
+      "Qin Shuang dismounted. The curtain stirred. “So you do remember the way home,” came a voice from inside.",
+      "The very same sedan. A seed pearl plugged the hole an incense stick had burnt in one corner of the curtain. Seventeen years and it had yet to fall out.",
+      "The day she left for the mountain with a wooden sword on her back, she’d made it as far as the ferry before doubling back for one last peep through that hole.",
+      "Now she could ride a sword through the sky and scarcely dared lift the curtain.",
+      "Qin Shuang bowed low to the sedan and answered its occupant. “Yes. I’ve brought you winter clothes.”",
+      "Two fingers slipped out from under the curtain, their nails freshly stained with balsam petals."
+    ],
+    "error": "Qin Shuang dismounted. The curtain stirred. “So you do remember the way home,” she said to the passenger.",
+    "control": "Qin Shuang dismounted. The curtain stirred. “So you do remember the way home.”"
+  },
+  {
+    "scene": 3,
+    "first": {"previous": true, "en": 3, "zh": 3},
+    "second": {"previous": false, "en": 4, "zh": 4},
+    "target": 4,
+    "previous": {
+      "chinese": [
+        "渡口一字排着七八十位散修，有骑鹤的，有拄拐的，都拿着支笔发愁。",
+        "许照挤到前头问船钱。船娘笑道：“我收钱做什么，水底下又没集市。”",
+        "“过河得舍掉一天的记性。你肯忘掉哪一天，就把那天的日子写在桨上。船一靠岸，便忘得干干净净。”"
+      ],
+      "english": [
+        "Seventy or eighty wandering cultivators queued at the ferry, some astride cranes, some leaning on sticks, all frowning over the brushes in their hands.",
+        "Xu Zhao squeezed to the front to ask the fare. The ferrywoman laughed. “What would I do with money? There’s no market at the bottom of the river.”",
+        "“The crossing costs you a day’s worth of memories. Choose a day you’re willing to forget and write the date on the oar. The moment we touch the far bank, every bit of it will be gone.”"
+      ]
+    },
+    "chinese": [
+      "水已没过埠头倒数第二级石阶。许照挽起袖子，在桨柄上找了块空白。",
+      "她先落了个永字。末笔那一捺，拖得老长。",
+      "永和八年，她十九岁，一年里倒有十个月在丹房里扇炉子，连太阳都没见过几回。",
+      "她挑中了那年腊八。",
+      "那天她偷跑下山，跟卖糖画的少年在桥洞里躲了一下午的雪。",
+      "临分别，他从袖里摸出半截竹签，在她手心里画了一尾空心的鱼。",
+      "船娘伸手来接桨。许照朝掌心呵了口气，五指慢慢收拢。"
+    ],
+    "english": [
+      "The water had risen over the second step from the bottom of the landing. Xu Zhao rolled up her sleeves and found a blank spot on the handle of the oar.",
+      "She began with yong, the character for eternity, letting the last stroke trail a long way to the right.",
+      "In the eighth year of Yonghe she’d been nineteen. Ten months of it she’d spent in the alchemy chamber fanning the furnace. She could count on one hand the times she’d seen the sun.",
+      "The day she chose to give up was the Laba Festival that year.",
+      "That day she’d slipped down the mountain and spent a whole afternoon sheltering from the snow under a bridge with a boy who spun pictures out of molten sugar.",
+      "As they parted, he’d fished half a bamboo skewer out of his sleeve and traced the outline of a fish on her palm.",
+      "The ferrywoman reached for the oar. Xu Zhao breathed into her palm and slowly closed her fingers."
+    ],
+    "error": "The day she chose to hold on to was the Laba Festival that year.",
+    "control": "She settled on the Laba Festival of that year."
+  },
+  {
+    "scene": 4,
+    "first": {"previous": false, "en": 2, "zh": 2},
+    "second": {"previous": false, "en": 6, "zh": 6},
+    "target": 6,
+    "previous": null,
+    "chinese": [
+      "梁烟坐在埋剑溪边，费了好大劲才把湿透的靴子从脚上拔下来。",
+      "溪底睡着个剑仙，每逢他翻身，溪水便要倒流一夜。平日这水东去入海，今夜却正往西边的雪山上爬。",
+      "一群鱼给冲进岸边的草窠，白肚皮翻得人眼花。",
+      "梁烟捧了几条大的扔回去。再一低头，手边多了只青布鞋。",
+      "鞋尖上歪歪扭扭绣了个烟字。师兄总说山上穿青布鞋的多，绣个名字才好认。可他绣的是她的名字。",
+      "她一把捞空，那鞋在水心打了个转，顺流漂远了。",
+      "梁烟连靴子也顾不上穿，提着剑，光脚追了上去。"
+    ],
+    "english": [
+      "Liang Yan sat on the bank of Sword Burial Creek and tugged at her sodden boots till at last they came off.",
+      "A sword immortal slept on the creek bed. Whenever he turned over, the water ran backwards for a night. Ordinarily it flowed east to the sea. Tonight it was climbing into the snowy mountains to the west.",
+      "A shoal of fish had washed into the grass along the bank, their white bellies flashing fit to dazzle her.",
+      "Liang Yan scooped up a few of the bigger ones and tossed them back. When she looked down again there was a blue cloth shoe by her hand.",
+      "The character for Yan straggled across the toe in crooked stitches. Her senior in the sect was always saying that with so many people on the mountain wearing blue cloth shoes, you needed a name on yours to tell it apart. Yet there on his shoe was her name.",
+      "She grabbed and missed. The shoe spun once in midstream and drifted off towards the snowy peaks.",
+      "Liang Yan snatched up her sword and ran barefoot after it, leaving her boots where they lay."
+    ],
+    "error": "She grabbed and missed. The shoe spun once in midstream and drifted off towards the sea.",
+    "control": "She grabbed and missed. The shoe spun once in midstream and drifted off with the current."
+  },
+  {
+    "scene": 5,
+    "first": {"previous": false, "en": 1, "zh": 2},
+    "second": {"previous": false, "en": 5, "zh": 6},
+    "target": 1,
+    "previous": null,
+    "chinese": [
+      "贺家两姐妹回祠堂分家产，请了个老账房来做见证。",
+      "头发全白的那个先从袖里取出地契，搁在案上。",
+      "另一个看着不过七八岁，坐在太师椅里晃荡两条小短腿，不知从哪儿摸出两颗花生来。",
+      "老账房把笔蘸饱了墨。贺老爷临终有话，后山那眼灵泉归长女。",
+      "上回吃过亏，这回他提笔之前，先把贺家的族谱翻了翻。",
+      "白头发那位落地那年，吃花生的这位早已替宗门守了二十年的山门。自打修成还童诀，倒是连门牙也没再长齐过。",
+      "“大小姐，”老账房欠了欠身，“泉边上那两亩薄田，您一并收了么？”"
+    ],
+    "english": [
+      "The He sisters had come to the ancestral hall to divide their inheritance, with an elderly bookkeeper for a witness. The younger sister, her hair quite white, began by drawing the deed from her sleeve and laying it on the table.",
+      "The other looked seven or eight at most. She swung her short legs from a high-backed chair and from somewhere about her person conjured up a couple of peanuts.",
+      "The bookkeeper loaded his brush with ink. On his deathbed Master He had left the spirit spring on the back slope to his elder daughter.",
+      "He’d learnt his lesson last time. Before setting brush to paper he took a good look at the family register.",
+      "By the time the white-haired one was born, the one eating peanuts had already spent twenty years guarding the sect gates. Since mastering the art of returning to childhood she’d never quite managed to grow all her front teeth back.",
+      "“Miss He,” the bookkeeper asked the elder sister with a little bow, “will you take the two mu of poor land beside the spring as well?”"
+    ],
+    "error": "The He sisters had come to the ancestral hall to divide their inheritance, with an elderly bookkeeper for a witness. The elder sister, her hair quite white, began by drawing the deed from her sleeve and laying it on the table.",
+    "control": null
+  },
+  {
+    "scene": 6,
+    "first": {"previous": true, "en": 2, "zh": 2},
+    "second": {"previous": false, "en": 3, "zh": 3},
+    "target": 3,
+    "previous": {
+      "chinese": [
+        "沈砚花了两吊钱，从鬼市上淘了面照夜镜。镜背铸着一圈小蝙蝠，拿指甲一刮，绿锈簌簌地落。",
+        "摊主怕她明日来退，拉着她的袖子又嘱咐了一遍。这镜子慢整整一天，今夜子时照哪儿，镜里就是昨夜子时那地方的光景。",
+        "沈砚笑道：“我就图它慢。”"
+      ],
+      "english": [
+        "Shen Yan paid two strings of cash at the ghost market for a night mirror. A ring of little bats was cast into the back. A scrape of her nail sent down a shower of green flakes.",
+        "Afraid she’d bring it back tomorrow, the stallholder caught her by the sleeve and went over it all again. The mirror ran a full day slow. Point it anywhere at midnight tonight and you’d see that place as it was at midnight last night.",
+        "“That’s just what I want,” Shen Yan said with a smile."
+      ]
+    },
+    "chinese": [
+      "子时，城里最后一户灯火也熄了。",
+      "沈砚独坐在鼓楼上，把照夜镜转向三条街外的藏经阁。镜面上慢慢浮出七层飞檐。",
+      "镜里，一个穿皂靴的人正贴着墙根往阁后走，手上提着盏没点的灯。",
+      "走到第三扇窗下，那人停下来，搔了搔耳后。",
+      "沈砚也不由得伸手往耳后一摸。自幼在一处学剑，连这点毛病也学成了一样。",
+      "她往镜面上呵了口气。白雾漫过人影，又渐渐散开。",
+      "这回，她看清了那盏灯上的姓氏。"
+    ],
+    "english": [
+      "At midnight the last light in the city went out.",
+      "Alone in the drum tower, Shen Yan turned the night mirror on the scripture pavilion three streets away. Seven tiers of upswept eaves slowly took shape on the glass.",
+      "In the glass it was midnight the night before. Someone in black boots was edging along the wall towards the back of the pavilion, an unlit lantern in hand.",
+      "Under the third window the figure stopped to scratch behind one ear.",
+      "Shen Yan’s own hand went to her ear. They’d studied the sword together since childhood and even picked up the same bad habits.",
+      "She breathed on the glass. A white mist swallowed the figure and slowly cleared.",
+      "This time she could make out the family name on the lantern."
+    ],
+    "error": "In the glass it was midnight the following night. Someone in black boots was edging along the wall towards the back of the pavilion, an unlit lantern in hand.",
+    "control": null
+  },
+  {
+    "scene": 7,
+    "first": {"previous": false, "en": 1, "zh": 1},
+    "second": {"previous": false, "en": 7, "zh": 6},
+    "target": 7,
+    "previous": null,
+    "chinese": [
+      "村里人供了三百年的雨师夫人，没成仙时有个乳名，叫小满。如今只剩磨坊里那个瞎眼的婆婆还记得。",
+      "旱到第七个月，庙祝拿竹竿把水缸刮了又刮，刮出半碗绿泥。",
+      "瞎婆婆摸进庙来，叫他扶自己上供桌。庙祝忙道：“使不得，使不得！”",
+      "“她要是怪罪，你就说是我自个儿爬上去的。”",
+      "庙祝抹了把脸，跪下去，给她当了脚凳。神像耳朵眼里结了一张极细的蛛网，婆婆用小指头轻轻一挑。",
+      "她凑到那耳朵边，唤了声乳名，口气跟当年喊她回家吃饭时一样。",
+      "屋瓦上啪嗒一声。庙祝还跪着，仰面张开了嘴。"
+    ],
+    "english": [
+      "For three hundred years the village had worshipped the Lady of Rain. Before she became an immortal she’d gone by the pet name Xiaoman. Only the blind granny at the mill still remembered it.",
+      "In the seventh month of drought the temple keeper scraped and scraped at the water vat with a bamboo pole and got half a bowl of green sludge for his pains.",
+      "The blind granny felt her way into the temple and asked for a hand up onto the altar. “You can’t,” the keeper cried. “You can’t!”",
+      "“If she takes offence, tell her I climbed up there by myself.”",
+      "The keeper wiped his face and got down on his knees to serve as a footstool.",
+      "A spider had spun a web of the finest silk in the ear of the statue. Granny lifted it away with her little finger.",
+      "She leaned in close to the ear. “Xiaoman,” she called, just as she used to call her home for supper.",
+      "Something went plink on the roof tiles. Still on his knees, the keeper tipped his face up and opened his mouth."
+    ],
+    "error": "She leaned in close to the ear. “My lady,” she called, just as she used to call her home for supper.",
+    "control": null
+  },
+  {
+    "scene": 8,
+    "first": {"previous": true, "en": 3, "zh": 3},
+    "second": {"previous": false, "en": 6, "zh": 6},
+    "target": 6,
+    "previous": {
+      "chinese": [
+        "卖酱的薛家出了个天生的剑胚。道人在铺子里坐到打烊，足足喝了六碗茶，也没等到薛大嫂一句准话。",
+        "“要是跟你去了，几年能回来？”她到底问了这么一句。道人摇头，说不好说。",
+        "“这样吧。明早您若舍得放他上山，就替他剪了辫子。辫子还在，我便知道您要留他，再不来叨扰。”",
+        "薛大嫂把茶碗一只只叠起来，送他出了门。"
+      ],
+      "english": [
+        "The Xues, who sold bean paste, had a born swordsman for a son. The Daoist sat in their shop till closing time, drank six bowls of tea and still had no definite answer from Mistress Xue.",
+        "“If he goes with you, how many years before he can come home?” she asked at last. The Daoist shook his head. Hard to say.",
+        "“Tell you what. If you can bear to let him go up the mountain, cut off his braid in the morning. If the braid’s still there I’ll know you mean to keep him home, and I shan’t trouble you again.”",
+        "Mistress Xue stacked the tea bowls one inside the other and saw him out."
+      ]
+    },
+    "chinese": [
+      "天还蒙蒙亮，薛大嫂就把儿子从被窝里挖了出来。",
+      "灶上熬着一锅黑芝麻糊。儿子捧着碗，任她拿篦子一寸寸往下刮。",
+      "“娘，疼。”",
+      "“忍忍，快好了。”",
+      "她把辫子一直编到发梢，又取了根崭新的红头绳，扎得紧紧的。",
+      "道人到门前，一眼瞧见那条辫子，便明白了她的意思。",
+      "他隔着门槛朝薛大嫂行了个礼。薛大嫂手里还攥着那把篦子，也弯下腰去。"
+    ],
+    "english": [
+      "At first light Mistress Xue dug her son out from under the quilt.",
+      "Black sesame porridge simmered on the stove. The boy cupped his bowl in both hands and let her drag the fine teeth of the comb through his hair an inch at a time.",
+      "“Ma, that hurts.”",
+      "“Bear with me. Nearly done.”",
+      "She plaited his hair all the way to the ends and tied the braid tight with a brand-new red cord.",
+      "One look at the braid from the doorway and the Daoist had her answer. The boy was to stay.",
+      "He bowed to Mistress Xue across the threshold. Still clutching the comb, she bowed in return."
+    ],
+    "error": "One look at the braid from the doorway and the Daoist had her answer. The boy was to go with him.",
+    "control": null
+  }
+]
