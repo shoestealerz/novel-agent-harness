@@ -1,0 +1,28 @@
+# Selection and comparison protocol
+
+[D5](DESIGN.md) · 18 December 2026 UTC
+
+The [earlier report](../literary-revision/RESULTS.md) compared stronger editing with a single direct pass. The control here is the **entire six-stage workflow**. Keep its prompts, constraints and high-effort model constant on the same new readings. No borrowing of previously scored chapters as fresh confirmation.
+
+## Private sampling before evaluation
+
+Use the paired early editions previously checked by [transfer.py](../literary-revision/transfer.py). Look up explicit chapter numbers and verify headings. Private source and English paragraphs need not correspond one to one.
+
+| Sample | Eligible chapter numbers | Target | Purpose |
+| --- | --- | ---: | --- |
+| Development | 41–74 | First 12 viable chapters | Search and failure analysis |
+| Qualification | 76–109 | First 12 viable chapters | Compare credible candidates with the incumbent |
+| Confirmation | 112–195 | First 32 viable chapters | Test the locked choice once |
+| Optional whole chapters | 197–240 | Register before use | Measure continuity and review on complete scenes |
+
+Keep the preceding chapter only for backward context. Start extraction one chapter earlier than each range. The preceding chapter must be available, but need not be an evaluated chapter. Do not use another evaluated chapter's generated edits or feedback as evidence. Exclude 51, absent from the raw filename inventory. Never substitute a different chapter after looking at editor outputs. For each chapter use the established cases.pick rule with one window of 105–255 English words in each half. The rule chooses by a hash of the chapter and window positions. Align both windows to the same full Chinese chapter with the existing cases.job prompt. Each endpoint must have a verbatim cue. Accept clear and explicitly partial correspondences. Reject the chapter if the edition is missing or mismatched, heading or markup fails, there is no eligible window, the source boundaries cannot be verified or either window is uncertain. Count exclusions. Transport or schema failures stop the affected job and preserve its receipts. If alignment fails systematically, investigate the edition and document a revised method before generation. Never use protected final chapters to choose a method.
+
+## Measurement
+
+Use the regular signed-in Codex CLI in isolated no-tool calls. The current build passed synthetic generation and exact replay on GPT-6.3 Astra and GPT-6.2 Astra. Use GPT-6.3 Astra high for the original control, primary comparisons and conventional audit. Batch up to four passages for control editing, five for reviews. Use a fresh hidden seed per comparison, independently shuffled A/B and B/A presentations and the same English and source rubrics as in [the blind scorer](../literary-revision/BLIND.md). Preserve all cases in the denominator. Use whole-batch abstention for invalid coverage or blank reasons. A failed execution may be retried up to four times with verified identical request settings and preserved costs. Completed unfavorable judgments are never regenerated. Report net stable preference as 100 times wins minus losses divided by total passages, with the difference taken before division. Resample chapters 10,000 times using seed zero, as in the prior implementation.
+
+Track source repairs and introductions through the separate [audit](../literary-revision/FIDELITY.md). Check additional risks in anonymous qualitative readings and a context-aware review. The same model family has correlated blind spots. Track source terms and continuity independently. Include unchanged outputs, harmful interventions, abstentions, cost and alignment quality. The prior evaluation materials and fresh tuning comparisons are diagnostics. The primary sample remains reserved for the frozen treatment. Do not combine conclusions across different editions, controls, planted errors or external scores.
+
+## Promotion
+
+To be a general replacement, a candidate needs a net stable English gain of at least five percentage points over the six-stage editor, nonnegative net fidelity preference, no extra confirmed material introductions and zero introduced critical errors. A candidate with fewer verified material problems and at most a five-point English loss is eligible as a separate fidelity option. Measure automated and qualitative evidence separately. Use stricter standards for automatic decisions than for proposed revisions. Seek replication across chapters and reviewers and inspect adverse results. Small effects on reused samples are exploratory. Register final comparisons, any additional safeguards, decision rule and a single primary before confirmation. If a candidate fails confirmation, keep the incumbent and report why.

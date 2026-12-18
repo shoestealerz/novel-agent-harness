@@ -50,3 +50,18 @@ Paths are relative to this directory unless specified. Independent changes use s
 ## Open questions
 
 Will a second narrative reading retain specific facts better than repeated phrase edits? How often do source ambiguities lack a unique answer even with neighboring evidence? Which public judgments apply to this revision task? These are experimental questions. User authorization covers the private bilingual study and direct publication of verified, text-free changes to main.
+
+### D5 selection and pilots
+
+The Chinese archive has a missing chapter at 51 and its member slots drift. See [the protocol](PROTOCOL.md) for the inclusion rule. Plan an auditable selection command and a runner for the baseline. Generate the incumbent without waiting for experimental editors. The common representation remains compatible with the earlier study. D6 will add individual research items in stages.
+
+| ID | Change | Files | Depends on |
+| --- | --- | --- | --- |
+| D5a | Align and select numbered passages from private chapter arrays | sample.py, test_sample.py, SAMPLE.md | D2, D5 |
+| D5b | Validate experiment outputs and run the exact six-stage control | baseline.py, test_baseline.py, BASELINE.md | D5 |
+| D5c | Reconcile blind and cost records across new methods | evidence.py, test_evidence.py, RECORDS.md | D5 |
+| D5d | Inspect and register contextual revision contracts | DESIGN.md, PROTOCOL.md | D2, D3, D5 |
+
+D5a expects paired.py chapters.jsonl and --start, --end, --count, --split, --out with shared model options. Use the existing pick, align, job and trials from the literary study. Try windows from the specified start through the end in order, excluding chapter 51 and any chapter lacking a previous paired chapter. Keep two windows from each of the first count successful chapters. Support expansion through deterministic consecutive blocks if exclusions leave insufficient coverage. Emit cases.jsonl, selection.jsonl and separate plans and receipts for each block, all private. Document what happens if fewer chapters are available. Do not change correspondence on the basis of generated text. Unit tests inject a synthetic runner.
+
+D5b accepts --cases, --out, --workers, --batch, --model, --effort, --retry-failed. Calls the frozen modules in order, writing original, direct, line, refine, repeat, third and fourth subdirectories under out. Expose run(cases, args, runner=None) using their process and publish interfaces. Validate every proposal against the expected case using the earlier reader and refuse invalid rows. Require exact stored files for resume. A missing receipt under a completed stage must be an error. Report only stage names and aggregate counts. D5c exports inventory(root), a read-only aggregate of every distinct raw receipt under one outside-Git study root using the earlier inference integrity checks. Validate private plan and status consistency, include running and failure counters, count costs and unknown usage once, never include user-controlled names, data or text in the aggregate. Expose --root. Also supply pair(cases,left,right,prose,fidelity) taking Paths and reusing verify.verify with only safe numeric aggregates and uncertainty. Do not hard-code method labels. Test invalid and redacted examples and reconstruction against synthetic paired votes.
