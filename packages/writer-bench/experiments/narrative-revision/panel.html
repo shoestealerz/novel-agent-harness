@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="@@policy@@">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Reading panel</title>
+<style>@@css@@</style>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg viewBox="0 0 36 34" width="36" height="34" fill="none" aria-hidden="true">
+        <path d="M2 6q9-2 16 4 7-6 16-4v22q-9-2-16 4-7-6-16-4Z" fill="currentColor"/>
+        <path d="M18 31V10M6 11q4-.5 8 2m-8 4q4-.5 8 2m8-6q4-2.5 8-2m-8 8q4-2.5 8-2" stroke="var(--paper)" stroke-width="1.7"/>
+      </svg>
+      Reading panel
+    </div>
+    <div class="files">
+      <input id="file" type="file" accept=".json,application/json" hidden autocomplete="off">
+      <button id="load" type="button">Resume</button>
+      <button id="save" type="button" class="primary">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 2v9m-4-4 4 4 4-4M2 12v4h14v-4"/>
+        </svg>
+        Save ballot
+      </button>
+    </div>
+  </div>
+</header>
+<div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+<main class="wrap" id="main" hidden>
+  <nav aria-label="Passages" id="navigation">
+    <div class="browse">
+      <button id="prev" aria-label="Previous passage" type="button">←</button>
+      <select id="jump" aria-label="Jump to passage" autocomplete="off"></select>
+      <button id="next" aria-label="Next passage" type="button">→</button>
+    </div>
+    <div class="progress">
+      <progress id="meter" aria-label="Completed passages"></progress>
+      <span id="count" aria-live="polite" aria-atomic="true"></span>
+    </div>
+  </nav>
+  <section id="work" aria-labelledby="question">
+    <div class="intro">
+      <p class="eyebrow" id="phase"></p>
+      <h1 id="question" tabindex="-1"></h1>
+      <p id="guidance"></p>
+      <p id="revisit" hidden>You’ve seen the Chinese for this passage. Changes replace your earlier choice.</p>
+    </div>
+    <button type="button" id="skipTo" class="assist">Go to choices</button>
+    <div class="book" id="book">
+      <section id="source" aria-labelledby="sourceHeading" hidden>
+        <h2 id="sourceHeading">Chinese source</h2>
+        <div class="text" id="chinese" lang="zh"></div>
+      </section>
+      <section aria-labelledby="headingA">
+        <h2 id="headingA">Reading A</h2>
+        <div class="text" id="a"></div>
+      </section>
+      <section aria-labelledby="headingB">
+        <h2 id="headingB">Reading B</h2>
+        <div class="text" id="b"></div>
+      </section>
+    </div>
+    <div class="decision">
+      <fieldset aria-describedby="help">
+        <legend id="legend">English choice</legend>
+        <div class="options">
+          <label><input type="radio" name="choice" value="A" autocomplete="off"> A</label>
+          <label><input type="radio" name="choice" value="B" autocomplete="off"> B</label>
+          <label><input type="radio" name="choice" value="tie" autocomplete="off"> Tie</label>
+          <label><input type="radio" name="choice" value="skip" autocomplete="off"> Skip</label>
+        </div>
+        <p id="help">Tie means no preference. Skip if you can’t judge.</p>
+      </fieldset>
+      <div class="actions">
+        <button type="button" id="back" hidden>Change English choice</button>
+        <button type="button" id="continue" class="primary" disabled>Show Chinese</button>
+      </div>
+    </div>
+  </section>
+  <section id="finish" aria-labelledby="title" hidden>
+    <p class="eyebrow">Reading panel</p>
+    <h1 id="title" tabindex="-1"></h1>
+    <p id="result"></p>
+    <div class="actions">
+      <button id="review" type="button">Review choices</button>
+      <button id="finalSave" class="primary" type="button">Download ballot</button>
+    </div>
+  </section>
+  <footer>
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M5 8V6a4 4 0 0 1 8 0v2M3 8h12v8H3zM9 11v2"/>
+    </svg>
+    <p>Keep this page private. A and B are assigned separately for each passage.
+      Save your ballot before closing the tab. The file contains choices and anonymous codes only.</p>
+  </footer>
+</main>
+<noscript>Open this file in a local browser with JavaScript enabled.</noscript>
+<script type="application/json" id="data">@@data@@</script>
+<script>@@js@@</script>
+</body>
+</html>
