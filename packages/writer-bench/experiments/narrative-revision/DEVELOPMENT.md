@@ -65,3 +65,13 @@ Witness recovered more English wins. Its second reviewer favored it 14–3 for p
 ### Next comparisons
 
 Use the high-accuracy edit as counterevidence for a more literary version (duet), try a separate English-only ear before bilingual revision of that high-accuracy edit (aloud), and test selective acceptance of the recovered paragraphs (sift). Compare all to fourth by both original rubrics. Follow up any positive English and nonnegative local source result with independent high-effort primary full chapter checks and GPT-6.2 Astra reviews. Examine temper on these additional checks as a source diagnostic. For promising candidates preserve the balance of prose and source wins within the same cases.
+
+## What happens when two strong but different drafts meet?
+
+Duet considered two chapter-aware alternatives. Of 80 disputed paragraphs it kept the initial working words in just one, copied the second in 28 and wrote new wording in 51. Its stable score against fourth was 6–11 on prose and 20–1 on local fidelity. All six English wins also won on fidelity. Ten English losses won on fidelity too. Giving both drafts to the same editor appears to have moved this sample toward explicit detail even at the expense of rhythm.
+
+Sift instead offered the paragraph-level selectors only the differences between reprise and fourth. It changed 13 paragraphs across 11 passages. Both reviewers preferred it 5–3 on prose. On fidelity their scores were 6–1 and 7–1. In the primary results three cases won both and no prose win lost on fidelity. Its modest 8-point English lead came with an interval of −17 to +29 points.
+
+### Final independent trials before qualification
+
+The chapter vote on temper was 20–0 for fidelity. On the shorter evidence the second reviewer also strongly preferred it (22–1) and preferred the incumbent 14–4 for English. We will still finish the predeclared English read-through (aloud). The other next trials use the more balanced readings. Council selects complete passages from fourth, reprise and witness. Proofread gives a monolingual English editor the first move on reprise and reserves a veto for a bilingual reader. Inflect starts with witness and tests disputed details against reprise. Use the same two original paired tests against fourth for each and follow up all cases of positive English and nonnegative fidelity net with chapter evidence, a change audit and the other model. These are the last development experiments before locking the qualification choices. Any subsequent method search must be distinct from the reserved confirmation.
