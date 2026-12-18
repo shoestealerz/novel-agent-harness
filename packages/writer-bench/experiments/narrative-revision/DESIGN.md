@@ -474,3 +474,13 @@ D9b independently checks the complete release digest, initial translation, edito
 | D9a1 | Document a malformed criterion key before partial reporting | DESIGN.md | D9a |
 
 All 15 document-grade requests completed. One seven-criterion essay reply for the independent initial translation contained one foreign key and lacked one expected key. The frozen classifier rejected that reading. The two editor sets have already revealed their complete results. No regeneration, guessing a key from order, dropping a difficult criterion or change to the classifier. Keep the original five-document grade for the initial translation incomplete. D9b will additionally use the original offline requests and classifier on the four documents with exact coverage, with separate counts and transitions for these documents only. Report the last essay's seven initial-draft criteria as unavailable, distinct from assessed uncertainty. No effect on the complete fourth versus proofread comparison.
+
+### Time and inference limit
+
+| ID | Scope | Files | Depends on |
+| --- | --- | --- | --- |
+| D9z | Record the early stopping rule and partial-evidence policy | DESIGN.md | D9a |
+
+The research interval was shortened while confirmation editing was still running. Stop by 06:32 UTC on 18 December, including publication. Preserve completed observations and all attempts. Prioritize the full editorial pass and its two primary blinded comparisons if time permits. Avoid further broad inference or a second search. The large additional comprehension run and new synthetic repair experiment will stay unrun. D8f can report the completed chapter and optional human-reading checks with the omissions explicit. D8x and D8y can verify the additional report on the two known examples, separately from the unrun synthetic study. A verification on a known example is a workflow check only.
+
+D9c may publish an incomplete checkpoint, named results/checkpoint.json in place of results/confirmation.json. Include only fully reconstructed ballots. Do not create an official confirmation file, claim a pass or change the recommendation with any missing gate. D9d must distinguish actual complete records, incomplete stages and attempts with unknown cost. D9e should identify what ran, what was held back, and the strongest recommendation the completed evidence supports. Keep all previous method and comparison commitments intact.
