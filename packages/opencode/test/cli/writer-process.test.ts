@@ -12,7 +12,7 @@ import { reply } from "../lib/llm-server"
 import { cliIt, testModelID } from "../lib/cli-process"
 
 describe("writer CLI subprocess", () => {
-  cliIt.concurrent(
+  cliIt.live(
     "opens an interactive Writer conversation and resumes its durable session",
     ({ home, llm, opencode }) =>
       Effect.gen(function* () {
@@ -96,7 +96,7 @@ describe("writer CLI subprocess", () => {
     120_000,
   )
 
-  cliIt.concurrent(
+  cliIt.live(
     "keeps interactive revisions proposal-only until the author types APPLY",
     ({ home, llm, opencode }) =>
       Effect.gen(function* () {
@@ -163,7 +163,7 @@ describe("writer CLI subprocess", () => {
     90_000,
   )
 
-  cliIt.concurrent(
+  cliIt.live(
     "runs the production Writer contract and emits one headless JSON result",
     ({ home, llm, opencode }) =>
       Effect.gen(function* () {
@@ -281,7 +281,7 @@ describe("writer CLI subprocess", () => {
     60_000,
   )
 
-  cliIt.concurrent(
+  cliIt.live(
     "fails closed when the configured model is unavailable",
     ({ home, opencode }) =>
       Effect.gen(function* () {
@@ -317,7 +317,7 @@ describe("writer CLI subprocess", () => {
     60_000,
   )
 
-  cliIt.concurrent(
+  cliIt.live(
     "runs complete bounded context without invoking the selector",
     ({ home, llm, opencode }) =>
       Effect.gen(function* () {
@@ -391,7 +391,7 @@ describe("writer CLI subprocess", () => {
     60_000,
   )
 
-  cliIt.concurrent(
+  cliIt.live(
     "runs revise, review, and explicit author-confirmed commit end to end",
     ({ home, llm, opencode }) =>
       Effect.gen(function* () {
@@ -466,7 +466,7 @@ describe("writer CLI subprocess", () => {
     60_000,
   )
 
-  cliIt.concurrent(
+  cliIt.live(
     "bootstraps a tracked manuscript and commits author-confirmed story state",
     ({ home, opencode }) =>
       Effect.gen(function* () {

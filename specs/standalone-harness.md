@@ -35,7 +35,10 @@ None for the author. Keep any runtime dependency whose removal would compromise 
 | D7 | Slim the offline test catalog in `packages/opencode/test/tool/fixtures/models-api.json` and verify model selection, provider, session and truncation tests against the retained samples. Generate byte-limit inputs in the adjacent read and truncation tests so JSON formatting cannot accidentally turn those into line-limit tests. Keep the live model catalog untouched. | D4, D5 |
 | D8 | Verify a production-only frozen install and both linked aliases with real subcommand dispatch. Document a smaller install option in README.md and RELEASE.md, and exercise it in `script/verify-novel-cli.ts` and Writer CI. Keep the full development install for benchmark checks. | D3, D4 |
 | D9 | Remove the remaining unreferenced files in packages/opencode/src (legacy bootstrap runtime, plugin installer, message and schema modules, unused prompts and utilities). Update stale examples in cli/effect-cmd.ts. Verify static and runtime references before deletion. | D4 |
+| D10 | Use the shared serial CLI fixture for Writer subprocess tests in packages/opencode/test/cli/writer-process.test.ts, remove the parallel wrapper from test/lib/cli-process.ts and refresh the fixture comment in test/lib/test-provider.ts. | D9 |
 
 D2–D5 use separate file sets. Verify them together before publishing the reduced checkout.
 
 The full suite reproduced outdated schema expectations on the original tree. The test catalog was the largest remaining file after D5 and embedding dependencies dominated development installs. These findings motivated D6–D8. A final import walk from the remaining command and test roots identified orphan modules for D9.
+
+The Linux Writer job exceeded its deadline on the same headless resume case in two successive runs. Each case starts its own provider and several Bun processes. D10 uses the same serial scheduling on all platforms to bound peak work. Keep test coverage, time limits and runtime behavior unchanged. Verify the focused suite locally and on both CI platforms.
