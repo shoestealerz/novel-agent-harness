@@ -374,3 +374,5 @@ D8a1 preserves the original input commitments, 32-chapter target, ordering, dete
 | D8a1b | Isolate an invalid chapter heading before location | DESIGN.md, PAIRING.md | D8a1 |
 
 D8a1b applies the original structural exclusion to the failed row of an independently extracted edition. No change to the frozen programs or sampling rules.
+
+D8e registers the [additional reading tasks](DIAGNOSTICS.md) and [implementation hashes](diagnostics.json) before any live run of those three modules. D8f will preserve a separate accounting for these measures. None of their results enters a treatment decision.

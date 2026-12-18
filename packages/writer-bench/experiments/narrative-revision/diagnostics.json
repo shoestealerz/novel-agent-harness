@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "model": "gpt-6.3-astra",
+  "reading": {
+    "effort": "high",
+    "passages": 64
+  },
+  "scene": {
+    "effort": "xhigh",
+    "chapters": 2
+  },
+  "basis": "ee2a49bcc20a4952724df20fc1fed0d0809b2638",
+  "implementation_sha256": {
+    "reading.py": "720589b1be6d0445efa8408c62089a936626cdf4afeee4c541663d6c1ef32389",
+    "chapter_scene.py": "235f089b17e19ad5bd4d0cebb031cc6777e78a8b51ff527789086d9f2e36fd7d",
+    "panel.py": "9742968c9fb42ff2ceae34e37c3786a462fa9f519acaf765fbed3c808ae174b5",
+    "panel.js": "5bac0d883fc8381e307e11cc7cdd037106c4e862e005ae2267aa14785782e4b4",
+    "panel.css": "894fb1f8c9f3a28432eeb1d72177506d05cfce16613112d319d89b1b9c67c223",
+    "panel.html": "31365a7cd61cdf65b11c7fc00f924ce5b0d37965587486756dd2e1778e2eca00",
+    "freeze.json": "7b4957126b37c39987daa98cbb80afa2314ba601c4bbb83aa1c50b35cc400d87"
+  }
+}
