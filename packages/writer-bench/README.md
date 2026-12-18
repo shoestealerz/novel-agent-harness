@@ -8,7 +8,9 @@ The package is independent of OpenCode's runtime. A target is any command that a
 
 ## Editing translated fiction
 
-For a **literary revision with a Chinese source**, use [the bilingual chapter workflow](experiments/literary-revision/USAGE.md). The command `bun run literary` sends paired text to signed-in Codex and writes a separate proposal for review. See the [held-back comparisons](experiments/literary-revision/RESULTS.md) and [benchmark limits](experiments/literary-revision/BENCHMARKS.md) before choosing a method. The novel comparisons use model judges.
+For **bilingual chapter review**, start with [the narrative revision guide](experiments/narrative-revision/README.md). From this package, `bun run --silent narrative` takes a draft English chapter and its Chinese source, with optional preceding context. It sends authorized text to signed-in Codex and creates a private reading page. The [new comparison](experiments/narrative-revision/RESULTS.md) favors the experimental proofread recipe on two local measures. Confirmation stopped early. Keep the six-stage editor as the established baseline and check changes in context. See [full-scene limits](experiments/narrative-revision/OPERATIONS.md) and [optional repairs](experiments/narrative-revision/REPAIR-CHAPTER.md).
+
+The [earlier bilingual chapter workflow](experiments/literary-revision/USAGE.md) is also available. The command `bun run literary` sends paired text to signed-in Codex and writes a separate proposal for review. See the [held-back comparisons](experiments/literary-revision/RESULTS.md) and [benchmark limits](experiments/literary-revision/BENCHMARKS.md) before choosing a method. The novel comparisons use model judges.
 
 Use [the local chapter command](experiments/translation-improvement/USAGE.md) to propose corrections to an English draft, optionally with Chinese evidence. It creates a separate copy and an offline comparison. Review the changes before adopting them.
 
