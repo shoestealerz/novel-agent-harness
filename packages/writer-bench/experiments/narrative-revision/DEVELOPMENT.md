@@ -26,3 +26,23 @@ In a tavern scene the same source reviewer in both presentation orders interpret
 [Tan and colleagues](https://aclanthology.org/2026.acl-long.268/) found that an initial broad translation followed by local revisions was useful, with less consistent gains for meaning. [Research on test-time scaling](https://aclanthology.org/2026.eacl-long.133/) also suggests testing strong reasoning effort during revision. Neither study proves that adding instructions or compute will keep helping this editor. [An evaluation of creativity in literary translation](https://aclanthology.org/2026.eamt-1.43/) reports substantial gaps between model and professional assessment of creative solutions. This motivates keeping the reviewable alternatives and providing the underlying source evidence.
 
 Use the actual six-stage proposals as the control. Try all three on development before choosing what to expand. Run folio with GPT-6.3 Astra xhigh in isolated single-passage requests. Run audition over the existing cadence and fourth outputs, and echoes over fourth, both with high effort and two cases per request. Compare all three against fourth with the same two blinded rubrics. Additional source checks include full-chapter reviews of cadence, scrutiny and folio against fourth and an audit of the change from fourth for promising candidates. Leave the original measurements intact. The optional whole-chapter sample and reserved confirmation set remain closed.
+
+## Editing with the chapter in view
+
+The next table separates the original focus-only comparison from two extra tests. The [chapter comparison](CHAPTER-VOTE.md) shows all Chinese paragraphs to a fresh reader. The [change audit](CHANGE-AUDIT.md) screens disagreements directly against the incumbent, seeking verifiable errors. A model can prefer one rendering without finding a material error in the other. These supplementary readings cannot erase a loss in the original comparison.
+
+| Candidate vs fourth | Prose W–L | Focus fidelity W–L | Chapter fidelity W–L |
+| --- | ---: | ---: | ---: |
+| Scrutiny | 0–2 | 0–1 | 1–0 |
+| Cadence | 9–7 | 6–7 | 5–4 |
+| Folio | 16–2 | 4–11 | 8–8 |
+
+In the tavern example the fresh full-chapter reader now supported scrutiny in both orders and specifically cited the later preparation. More context did not resolve every dispute. Across cadence's 24 cases there were two stable flips, one new stable preference and five prior preferences that became inconclusive. For folio the corresponding counts were two, two and one. Changes also reflect sampling and presentation variance. We keep the original votes.
+
+Folio changed 41 of 124 working paragraphs. The English gain of 58 percentage points has a descriptive chapter interval from +38 to +79. The added source context brought the fidelity comparison to an even split. The audit corroborated three material repairs, covering a term for a cultivation stage, an item identified later in the scene and a change in speaker. It confirmed no material introductions. One passage remained unresolved. The preference losses still matter. Repeated gestures, the distinction between manner and degree, and an evocative image sometimes disappeared.
+
+The English selection pass (audition) offered 33 changed paragraphs from cadence. Both readers selected the alternative in 17 of them. The bilingual gate let 13 through in 13 passages. Against fourth the resulting stable English score was 10–1, with 11 unchanged and two order disagreements. Focus fidelity was 5–6. The separate audit counted one confirmed material repair, no new material issue and no unresolved passage. Neither this candidate nor folio clears the original local fidelity hurdle.
+
+### Registered recovery trials
+
+Compare three independent methods with fourth using the same blind English and local source rubrics. Run temper once with maximum reasoning effort. Run reprise after the existing folio with one case at a time and extra high effort. Run witness from the same stored input with two cases per request at high effort. For each method measure the edited share, stable wins and losses and inspect losses for semantic displacement. For an approach with a positive English net and nonnegative local accuracy net, follow up with a complete chapter comparison, a change audit and a second reviewer. Preserve failed results and report cases of disagreeing source evidence before advancing. Cross-check other exploratory findings separately.
