@@ -1,0 +1,398 @@
+{
+  "n": 64,
+  "chapters": 32,
+  "partial": 25,
+  "editing": {
+    "direct": {
+      "total_tokens": 249388,
+      "input_tokens": 200315,
+      "cached_input_tokens": 13824,
+      "output_tokens": 49073,
+      "reasoning_output_tokens": 33495,
+      "seconds": 1152.74,
+      "calls": 16,
+      "failed_attempts": 0,
+      "unknown_usage": 0
+    },
+    "fourth": {
+      "total_tokens": 1655099,
+      "input_tokens": 1337500,
+      "cached_input_tokens": 200448,
+      "output_tokens": 317599,
+      "reasoning_output_tokens": 264745,
+      "seconds": 7545.356,
+      "calls": 96,
+      "failed_attempts": 0,
+      "unknown_usage": 0
+    },
+    "line": {
+      "total_tokens": 550372,
+      "input_tokens": 425992,
+      "cached_input_tokens": 48384,
+      "output_tokens": 124380,
+      "reasoning_output_tokens": 91991,
+      "seconds": 2768.237,
+      "calls": 32,
+      "failed_attempts": 0,
+      "unknown_usage": 0
+    },
+    "proofread": {
+      "total_tokens": 4940587,
+      "input_tokens": 4321542,
+      "cached_input_tokens": 815616,
+      "output_tokens": 619045,
+      "reasoning_output_tokens": 531652,
+      "seconds": 15045.148,
+      "calls": 341,
+      "failed_attempts": 0,
+      "unknown_usage": 0
+    }
+  },
+  "comparisons": {
+    "direct-fourth": {
+      "changes": {
+        "removed_words": 2491,
+        "inserted_words": 2248,
+        "paragraphs": 359,
+        "changed_paragraphs": 239,
+        "changed_passages": 64,
+        "left_words": 11024,
+        "right_words": 10781,
+        "absolute_word_count_difference": 401
+      },
+      "primary": {
+        "n": 64,
+        "chapters": 32,
+        "table": {
+          "win": {
+            "win": 39,
+            "loss": 0,
+            "other": 12
+          },
+          "loss": {
+            "win": 3,
+            "loss": 0,
+            "other": 0
+          },
+          "other": {
+            "win": 8,
+            "loss": 0,
+            "other": 2
+          }
+        },
+        "both_wins": 39,
+        "prose_wins_fidelity_losses": 0,
+        "prose": {
+          "counts": {
+            "left": 3,
+            "right": 51,
+            "tie": 1,
+            "identical": 0,
+            "disagreement": 9,
+            "abstain": 0
+          },
+          "net": 0.75,
+          "ci95": [
+            0.609375,
+            0.875
+          ],
+          "discarded": {
+            "batches": 0,
+            "ballots": 0
+          },
+          "chapter_net_sign": {
+            "positive": 29,
+            "zero": 2,
+            "negative": 1
+          },
+          "length": {
+            "longer": {
+              "right": 10,
+              "left": 1,
+              "tie": 0,
+              "identical": 0,
+              "disagreement": 2,
+              "abstain": 0
+            },
+            "shorter": {
+              "right": 36,
+              "left": 2,
+              "tie": 1,
+              "identical": 0,
+              "disagreement": 6,
+              "abstain": 0
+            },
+            "equal": {
+              "right": 5,
+              "left": 0,
+              "tie": 0,
+              "identical": 0,
+              "disagreement": 1,
+              "abstain": 0
+            }
+          },
+          "alignment": {
+            "clear": {
+              "right": 32,
+              "left": 1,
+              "tie": 1,
+              "identical": 0,
+              "disagreement": 5,
+              "abstain": 0
+            },
+            "partial": {
+              "right": 19,
+              "left": 2,
+              "tie": 0,
+              "identical": 0,
+              "disagreement": 4,
+              "abstain": 0
+            }
+          }
+        },
+        "fidelity": {
+          "counts": {
+            "left": 0,
+            "right": 50,
+            "tie": 5,
+            "identical": 0,
+            "disagreement": 9,
+            "abstain": 0
+          },
+          "net": 0.78125,
+          "ci95": [
+            0.6875,
+            0.859375
+          ],
+          "discarded": {
+            "batches": 0,
+            "ballots": 0
+          },
+          "chapter_net_sign": {
+            "positive": 32,
+            "zero": 0,
+            "negative": 0
+          },
+          "length": {
+            "longer": {
+              "right": 10,
+              "left": 0,
+              "tie": 1,
+              "identical": 0,
+              "disagreement": 2,
+              "abstain": 0
+            },
+            "shorter": {
+              "right": 35,
+              "left": 0,
+              "tie": 3,
+              "identical": 0,
+              "disagreement": 7,
+              "abstain": 0
+            },
+            "equal": {
+              "right": 5,
+              "left": 0,
+              "tie": 1,
+              "identical": 0,
+              "disagreement": 0,
+              "abstain": 0
+            }
+          },
+          "alignment": {
+            "clear": {
+              "right": 29,
+              "left": 0,
+              "tie": 4,
+              "identical": 0,
+              "disagreement": 6,
+              "abstain": 0
+            },
+            "partial": {
+              "right": 21,
+              "left": 0,
+              "tie": 1,
+              "identical": 0,
+              "disagreement": 3,
+              "abstain": 0
+            }
+          }
+        }
+      }
+    },
+    "fourth-proofread": {
+      "changes": {
+        "removed_words": 785,
+        "inserted_words": 957,
+        "paragraphs": 359,
+        "changed_paragraphs": 135,
+        "changed_passages": 60,
+        "left_words": 10781,
+        "right_words": 10953,
+        "absolute_word_count_difference": 192
+      },
+      "primary": {
+        "n": 64,
+        "chapters": 32,
+        "table": {
+          "win": {
+            "win": 16,
+            "loss": 2,
+            "other": 20
+          },
+          "loss": {
+            "win": 5,
+            "loss": 2,
+            "other": 1
+          },
+          "other": {
+            "win": 4,
+            "loss": 0,
+            "other": 14
+          }
+        },
+        "both_wins": 16,
+        "prose_wins_fidelity_losses": 2,
+        "prose": {
+          "counts": {
+            "left": 8,
+            "right": 38,
+            "tie": 4,
+            "identical": 4,
+            "disagreement": 10,
+            "abstain": 0
+          },
+          "net": 0.46875,
+          "ci95": [
+            0.28125,
+            0.65625
+          ],
+          "discarded": {
+            "batches": 0,
+            "ballots": 0
+          },
+          "chapter_net_sign": {
+            "positive": 22,
+            "zero": 6,
+            "negative": 4
+          },
+          "length": {
+            "longer": {
+              "right": 30,
+              "left": 5,
+              "tie": 1,
+              "identical": 0,
+              "disagreement": 9,
+              "abstain": 0
+            },
+            "shorter": {
+              "right": 6,
+              "left": 2,
+              "tie": 1,
+              "identical": 0,
+              "disagreement": 0,
+              "abstain": 0
+            },
+            "equal": {
+              "right": 2,
+              "left": 1,
+              "tie": 2,
+              "identical": 4,
+              "disagreement": 1,
+              "abstain": 0
+            }
+          },
+          "alignment": {
+            "clear": {
+              "right": 21,
+              "left": 6,
+              "tie": 3,
+              "identical": 2,
+              "disagreement": 7,
+              "abstain": 0
+            },
+            "partial": {
+              "right": 17,
+              "left": 2,
+              "tie": 1,
+              "identical": 2,
+              "disagreement": 3,
+              "abstain": 0
+            }
+          }
+        },
+        "fidelity": {
+          "counts": {
+            "left": 4,
+            "right": 25,
+            "tie": 26,
+            "identical": 4,
+            "disagreement": 5,
+            "abstain": 0
+          },
+          "net": 0.328125,
+          "ci95": [
+            0.171875,
+            0.484375
+          ],
+          "discarded": {
+            "batches": 0,
+            "ballots": 0
+          },
+          "chapter_net_sign": {
+            "positive": 19,
+            "zero": 11,
+            "negative": 2
+          },
+          "length": {
+            "longer": {
+              "right": 22,
+              "left": 3,
+              "tie": 16,
+              "identical": 0,
+              "disagreement": 4,
+              "abstain": 0
+            },
+            "shorter": {
+              "right": 1,
+              "left": 1,
+              "tie": 6,
+              "identical": 0,
+              "disagreement": 1,
+              "abstain": 0
+            },
+            "equal": {
+              "right": 2,
+              "left": 0,
+              "tie": 4,
+              "identical": 4,
+              "disagreement": 0,
+              "abstain": 0
+            }
+          },
+          "alignment": {
+            "clear": {
+              "right": 17,
+              "left": 4,
+              "tie": 13,
+              "identical": 2,
+              "disagreement": 3,
+              "abstain": 0
+            },
+            "partial": {
+              "right": 8,
+              "left": 0,
+              "tie": 13,
+              "identical": 2,
+              "disagreement": 2,
+              "abstain": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "audits": {},
+  "complete_confirmation": 0,
+  "gates_evaluated": 0
+}
