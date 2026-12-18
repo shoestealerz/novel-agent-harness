@@ -29,6 +29,7 @@ None for the author. Keep any runtime dependency whose removal would compromise 
 | D1 | Record the design in `specs/standalone-harness.md` | None |
 | D2 | Remove upstream infrastructure, editor and agent presets, CI and supporting files in `.github`, `.opencode`, `.vscode`, `.zed`, `infra`, `github`, `nix`, `sdks`, `perf`, root flake, install, Docker and SST files, old upstream specs and CONTEXT.md | D1 |
 | D3 | Align the root README, development and release guidance, and packages/opencode README and agent guidance with the retained source distribution | D1 |
-| D4 | Narrow the executable and its dependency graph, packages, tests and install tooling in `packages/` (except D3 files), `bin/`, `script/`, `patches/`, root manifests, lockfile and build, lint and hook configuration | D1 |
+| D4 | Narrow the executable and its dependency graph, packages, tests and install tooling in `packages/` (except D3 and D5 files), `bin/`, `script/`, `patches/`, root manifests, lockfile and build, lint and hook configuration | D1 |
+| D5 | Replace two large test-only PNGs with synthetic data generated on demand in packages/opencode/test (image/image.test.ts, tool/read.test.ts, session/llm.test.ts, fixture helper, both PNGs). This preserves size-boundary checks while dropping 6.6 MB of assets. | D1 |
 
-D2–D4 use separate file sets. Verify them together before publishing the reduced checkout.
+D2–D5 use separate file sets. Verify them together before publishing the reduced checkout.
