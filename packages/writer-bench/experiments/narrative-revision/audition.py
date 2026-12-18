@@ -43,7 +43,7 @@ READINGS = _schema(take={**STRING, "enum": ["a", "b", "tie"]})
 CHECKS = _schema(accept={"type": "boolean"}, cue=STRING)
 
 
-def _draw(args, drafts, alternatives, cards):
+def _draw(args, drafts, alternatives, cards, method):
     if args.out.is_symlink():
         raise ValueError("Linked output directory")
     root = private_dir(args.out)
@@ -64,7 +64,7 @@ def _draw(args, drafts, alternatives, cards):
         if any((root / name).exists() for name in ("forward", "reverse", "check", "decisions.jsonl", "proposals.jsonl")):
             raise ValueError("Missing private draw")
         seed = secrets.token_hex(32)
-    binding = digest(["audition-1", drafts, alternatives, cards, args.model, args.effort, args.batch])
+    binding = digest([f"{method}-1", drafts, alternatives, cards, args.model, args.effort, args.batch])
     save(path, [{"seed": seed, "input": binding}])
     return seed
 
@@ -96,11 +96,16 @@ def _ask(cases, indices, questions, args, stage, runner):
 
 
 def process(cases, args, runner=None):
+    return _process(cases, args, runner, method="audition")
+
+
+def _process(cases, args, runner, *, method):
     if args.upstream != "fourth":
         raise ValueError("Expected the fourth-stage working copy")
     drafts, cards = workshop.prepare(cases, args)
-    alternatives = validated(cases, load(args.alternative), "cadence")
-    seed = _draw(args, drafts, alternatives, cards)
+    alternative = {"audition": "cadence", "sift": "reprise"}[method]
+    alternatives = validated(cases, load(args.alternative), alternative)
+    seed = _draw(args, drafts, alternatives, cards, method)
     changes = [{n: {"number": n} for n, text in card["english"] if text != other["english"][n - 1]}
                for card, other in zip(cards, alternatives, strict=True)]
     active = [i for i, items in enumerate(changes) if items]
@@ -161,7 +166,7 @@ def process(cases, args, runner=None):
                 answers[i]["corrections"].append({"number": n, "cue": cue,
                                                    "replacement": alternatives[i]["english"][n - 1]})
 
-    rows = workshop.apply(cases, drafts, cards, answers, "audition")
+    rows = workshop.apply(cases, drafts, cards, answers, method)
     decisions = []
     for i, row in enumerate(rows):
         for n, item in changes[i].items():
@@ -173,8 +178,12 @@ def process(cases, args, runner=None):
     return rows
 
 
-if __name__ == "__main__":
-    parser = workshop.parser(__doc__)
+def _main(description, select):
+    parser = workshop.parser(description)
     parser.add_argument("--alternative", required=True, type=Path)
     options = parser.parse_args()
-    edit.publish(options, process(load(options.cases), options))
+    edit.publish(options, select(load(options.cases), options))
+
+
+if __name__ == "__main__":
+    _main(__doc__, process)

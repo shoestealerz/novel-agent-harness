@@ -23,3 +23,7 @@ Keep `draw.json`, the active `forward/`, `reverse/` and `check/` stage directori
 Each decision record binds the case, both inputs and the resulting proposal. Its choices give each changed local number, the alternative's first side and both readings. Only tentative substitutions have `accept` and `cue`. Use `applied` to count actual substitutions. The proposal's `changed` field counts differences from the original translation. The private selections are editing decisions and provide no independent evidence of quality.
 
 Run `python3.11 -B -m unittest test_audition` for offline synthetic checks.
+
+## Relationship to Sift
+
+[Sift](SIFT.md) uses the same selection procedure with a different alternative. Audition still requires `cadence` and retains the original `audition-1` draw binding and `audition` proposal label. Use separate output directories for the two experiments. A fixed synthetic transcript from before the shared implementation checks the original requests and every saved file byte for byte, including receipts, choices and proposals.

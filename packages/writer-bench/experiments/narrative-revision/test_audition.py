@@ -1,5 +1,6 @@
 """Synthetic checks for anonymous selection, source vetoes and exact replay."""
 from contextlib import redirect_stdout
+from hashlib import sha256
 from io import StringIO
 import json
 from pathlib import Path
@@ -11,7 +12,7 @@ from unittest.mock import patch
 import audition
 from edit import publish, render
 from inference import _check
-from protocol import DATA_RULE, compact, load, save
+from protocol import DATA_RULE, compact, digest, load, save
 from test_workshop import example
 
 
@@ -80,6 +81,30 @@ class AuditionTests(unittest.TestCase):
             return dict(answer=answer, cached=False, usage=USAGE, seconds=1)
 
         return audition.process(self.cases, self.args, runner)
+
+    def test_original_transcript_and_private_files_match_before_factoring(self):
+        # Frozen against 997ac5819 with three active passages, one skip and a source veto.
+        self.prepare((3, 4, 1, 0))
+        self.check = lambda n: (False, "") if n == 3 else (True, "青门")
+
+        def transcript(args, prompt, schema, timeout):
+            stage = ("forward", "reverse", "check")[len(self.requests) // 2]
+            answer = self.answer(stage, prompt)
+            events = [{"type": "thread.started"}, {"type": "turn.started"},
+                      {"type": "item.completed", "item": {"type": "agent_message", "text": compact(answer)}},
+                      {"type": "turn.completed", "usage": USAGE}]
+            return "\n".join(map(compact, events)).encode(), 0
+
+        with patch("audition.secrets.token_hex", return_value="0123456789abcdef" * 4), \
+                patch("inference.time", SimpleNamespace(monotonic=lambda: 0.0)), \
+                patch("inference._exec", transcript):
+            publish(self.args, audition.process(self.cases, self.args))
+        root = self.args.out
+        files = [(str(p.relative_to(root)), sha256(p.read_bytes()).hexdigest())
+                 for p in sorted(root.rglob("*")) if p.is_file()]
+        self.assertEqual(len(files), 15)
+        self.assertEqual(digest(files), "beb41993279346a4d35120d44917ea5bdd26728c3a04d8068657a808e21fd8ce")
+        self.assertEqual(digest(self.requests), "89d4e53e9c13344f7ad291c1bff25d87527a4fab3f3a7c726c4d3a301b5c8fa4")
 
     def test_balanced_anonymous_passages_and_distinct_sessions(self):
         self.prepare((3, 4, 1, 0))
