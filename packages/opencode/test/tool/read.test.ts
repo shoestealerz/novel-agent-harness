@@ -28,8 +28,6 @@ import {
 import { largePng } from "../fixture/png"
 import { testEffect } from "../lib/effect"
 
-const FIXTURES_DIR = path.join(import.meta.dir, "fixtures")
-
 afterEach(async () => {
   await disposeAllInstances()
 })
@@ -130,10 +128,6 @@ const git = Effect.fn("ReadToolTest.git")(function* (cwd: string, args: string[]
 const put = Effect.fn("ReadToolTest.put")(function* (p: string, content: string | Buffer | Uint8Array) {
   const fs = yield* FSUtil.Service
   yield* fs.writeWithDirs(p, content)
-})
-const load = Effect.fn("ReadToolTest.load")(function* (p: string) {
-  const fs = yield* FSUtil.Service
-  return yield* fs.readFileString(p)
 })
 const asks = () => {
   const items: Array<Omit<PermissionV1.Request, "id" | "sessionID" | "tool">> = []
@@ -317,9 +311,8 @@ describe("tool.read truncation", () => {
   it.instance("truncates large file by bytes and sets truncated metadata", () =>
     Effect.gen(function* () {
       const test = yield* TestInstance
-      const base = yield* load(path.join(FIXTURES_DIR, "models-api.json"))
-      const target = 60 * 1024
-      const content = base.length >= target ? base : base.repeat(Math.ceil(target / base.length))
+      // Cross the byte cap before hitting the line or per-line limits.
+      const content = JSON.stringify(Array(64).fill("x".repeat(1024)), null, 2)
       yield* put(path.join(test.directory, "large.json"), content)
 
       const result = yield* run({ filePath: path.join(test.directory, "large.json") })
