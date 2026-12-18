@@ -334,8 +334,9 @@ The preference reviewers share a model family, can miss details and can favor pa
 | ID | Scope | Files | Depends on |
 | --- | --- | --- | --- |
 | D7h | Specify independent reading, evidence and privacy contracts | DESIGN.md | D7f |
+| D7h1 | Avoid shadowing the existing literary revision scene module on import | DESIGN.md | D7h |
 | D8b | Test recovery of Chinese propositions from English only | reading.py, test_reading.py, READING.md | D7h |
-| D8c | Test continuous chapter prose with a separate source continuity check | scene.py, test_scene.py, SCENE.md | D7h |
+| D8c | Test continuous chapter prose with a separate source continuity check | chapter_scene.py, test_chapter_scene.py, SCENE.md | D7h1 |
 | D8d | Offer an optional private anonymous human reading study | panel.py, panel.js, panel.css, panel.html, test_panel.py, PANEL.md | D7h |
 | D8e | Freeze diagnostic recipes before additional readings | DESIGN.md, DIAGNOSTICS.md, diagnostics.json | D8, D8b, D8c, D8d |
 | D8f | Run, replay and interpret the separate measures | READINGS.md, results/readings.json | D8e |
