@@ -1,0 +1,770 @@
+{
+  "grades": {
+    "fourth": {
+      "fiction": {
+        "total": {
+          "n": 27,
+          "met": 10,
+          "missed": 17,
+          "uncertain": 0,
+          "unsupported": 0
+        },
+        "documents": [
+          {
+            "n": 9,
+            "met": 6,
+            "missed": 3,
+            "uncertain": 0,
+            "unsupported": 0
+          },
+          {
+            "n": 18,
+            "met": 4,
+            "missed": 14,
+            "uncertain": 0,
+            "unsupported": 0
+          }
+        ]
+      },
+      "essays": {
+        "total": {
+          "n": 26,
+          "met": 6,
+          "missed": 20,
+          "uncertain": 0,
+          "unsupported": 0
+        },
+        "documents": [
+          {
+            "n": 5,
+            "met": 2,
+            "missed": 3,
+            "uncertain": 0,
+            "unsupported": 0
+          },
+          {
+            "n": 14,
+            "met": 2,
+            "missed": 12,
+            "uncertain": 0,
+            "unsupported": 0
+          },
+          {
+            "n": 7,
+            "met": 2,
+            "missed": 5,
+            "uncertain": 0,
+            "unsupported": 0
+          }
+        ]
+      }
+    },
+    "proofread": {
+      "fiction": {
+        "total": {
+          "n": 27,
+          "met": 10,
+          "missed": 17,
+          "uncertain": 0,
+          "unsupported": 0
+        },
+        "documents": [
+          {
+            "n": 9,
+            "met": 6,
+            "missed": 3,
+            "uncertain": 0,
+            "unsupported": 0
+          },
+          {
+            "n": 18,
+            "met": 4,
+            "missed": 14,
+            "uncertain": 0,
+            "unsupported": 0
+          }
+        ]
+      },
+      "essays": {
+        "total": {
+          "n": 26,
+          "met": 7,
+          "missed": 19,
+          "uncertain": 0,
+          "unsupported": 0
+        },
+        "documents": [
+          {
+            "n": 5,
+            "met": 3,
+            "missed": 2,
+            "uncertain": 0,
+            "unsupported": 0
+          },
+          {
+            "n": 14,
+            "met": 2,
+            "missed": 12,
+            "uncertain": 0,
+            "unsupported": 0
+          },
+          {
+            "n": 7,
+            "met": 2,
+            "missed": 5,
+            "uncertain": 0,
+            "unsupported": 0
+          }
+        ]
+      }
+    },
+    "original": {
+      "fiction": {
+        "total": {
+          "n": 27,
+          "met": 11,
+          "missed": 16,
+          "uncertain": 0,
+          "unsupported": 0
+        },
+        "documents": [
+          {
+            "n": 9,
+            "met": 7,
+            "missed": 2,
+            "uncertain": 0,
+            "unsupported": 0
+          },
+          {
+            "n": 18,
+            "met": 4,
+            "missed": 14,
+            "uncertain": 0,
+            "unsupported": 0
+          }
+        ]
+      },
+      "essays": {
+        "total": {
+          "n": 19,
+          "met": 6,
+          "missed": 13,
+          "uncertain": 0,
+          "unsupported": 0
+        },
+        "documents": [
+          {
+            "n": 5,
+            "met": 3,
+            "missed": 2,
+            "uncertain": 0,
+            "unsupported": 0
+          },
+          {
+            "n": 14,
+            "met": 3,
+            "missed": 11,
+            "uncertain": 0,
+            "unsupported": 0
+          },
+          {
+            "n": 7,
+            "unavailable": 7
+          }
+        ]
+      }
+    }
+  },
+  "transitions": {
+    "original-fourth": {
+      "fiction": {
+        "total": {
+          "n": 27,
+          "matrix": [
+            [
+              10,
+              1,
+              0
+            ],
+            [
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "repairs": 0,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "documents": [
+          {
+            "n": 9,
+            "matrix": [
+              [
+                6,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 1,
+            "unresolved": 0
+          },
+          {
+            "n": 18,
+            "matrix": [
+              [
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 0,
+            "unresolved": 0
+          }
+        ]
+      },
+      "essays": {
+        "total": {
+          "n": 19,
+          "matrix": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "repairs": 0,
+          "losses": 2,
+          "unresolved": 0
+        },
+        "documents": [
+          {
+            "n": 5,
+            "matrix": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 1,
+            "unresolved": 0
+          },
+          {
+            "n": 14,
+            "matrix": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 1,
+            "unresolved": 0
+          },
+          {
+            "n": 7,
+            "unavailable": 7
+          }
+        ]
+      }
+    },
+    "original-proofread": {
+      "fiction": {
+        "total": {
+          "n": 27,
+          "matrix": [
+            [
+              10,
+              1,
+              0
+            ],
+            [
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "repairs": 0,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "documents": [
+          {
+            "n": 9,
+            "matrix": [
+              [
+                6,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 1,
+            "unresolved": 0
+          },
+          {
+            "n": 18,
+            "matrix": [
+              [
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 0,
+            "unresolved": 0
+          }
+        ]
+      },
+      "essays": {
+        "total": {
+          "n": 19,
+          "matrix": [
+            [
+              5,
+              1,
+              0
+            ],
+            [
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "repairs": 0,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "documents": [
+          {
+            "n": 5,
+            "matrix": [
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          {
+            "n": 14,
+            "matrix": [
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 1,
+            "unresolved": 0
+          },
+          {
+            "n": 7,
+            "unavailable": 7
+          }
+        ]
+      }
+    },
+    "fourth-proofread": {
+      "fiction": {
+        "total": {
+          "n": 27,
+          "matrix": [
+            [
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              17,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "repairs": 0,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "documents": [
+          {
+            "n": 9,
+            "matrix": [
+              [
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          {
+            "n": 18,
+            "matrix": [
+              [
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 0,
+            "unresolved": 0
+          }
+        ]
+      },
+      "essays": {
+        "total": {
+          "n": 26,
+          "matrix": [
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              1,
+              19,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "repairs": 1,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "documents": [
+          {
+            "n": 5,
+            "matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 1,
+            "losses": 0,
+            "unresolved": 0
+          },
+          {
+            "n": 14,
+            "matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                12,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          {
+            "n": 7,
+            "matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "repairs": 0,
+            "losses": 0,
+            "unresolved": 0
+          }
+        ]
+      }
+    }
+  },
+  "cost": {
+    "fourth": {
+      "calls": 66,
+      "total_tokens": 1011187
+    },
+    "proofread": {
+      "calls": 171,
+      "total_tokens": 2342485
+    },
+    "translation": {
+      "input_tokens": 63032,
+      "cached_input_tokens": 0,
+      "output_tokens": 7658,
+      "reasoning_output_tokens": 347,
+      "seconds": 168.647,
+      "calls": 5
+    },
+    "grading": {
+      "original": {
+        "input_tokens": 62126,
+        "cached_input_tokens": 0,
+        "output_tokens": 4219,
+        "reasoning_output_tokens": 1168,
+        "seconds": 108.113,
+        "stages": 1,
+        "incomplete_stages": 0,
+        "requests": 5,
+        "pending": 0,
+        "calls": 5,
+        "receipts": 5,
+        "retries": 0,
+        "complete": 5,
+        "failed_attempts": 0,
+        "running": 0,
+        "unknown_seconds": 0,
+        "unknown_usage": 0,
+        "proposal_only": 0,
+        "proposal_only_rows": 0,
+        "automatic_reviews": 0
+      },
+      "fourth": {
+        "input_tokens": 62274,
+        "cached_input_tokens": 0,
+        "output_tokens": 4270,
+        "reasoning_output_tokens": 1185,
+        "seconds": 118.363,
+        "stages": 1,
+        "incomplete_stages": 0,
+        "requests": 5,
+        "pending": 0,
+        "calls": 5,
+        "receipts": 5,
+        "retries": 0,
+        "complete": 5,
+        "failed_attempts": 0,
+        "running": 0,
+        "unknown_seconds": 0,
+        "unknown_usage": 0,
+        "proposal_only": 0,
+        "proposal_only_rows": 0,
+        "automatic_reviews": 0
+      },
+      "proofread": {
+        "input_tokens": 62343,
+        "cached_input_tokens": 0,
+        "output_tokens": 4577,
+        "reasoning_output_tokens": 1513,
+        "seconds": 113.972,
+        "stages": 1,
+        "incomplete_stages": 0,
+        "requests": 5,
+        "pending": 0,
+        "calls": 5,
+        "receipts": 5,
+        "retries": 0,
+        "complete": 5,
+        "failed_attempts": 0,
+        "running": 0,
+        "unknown_seconds": 0,
+        "unknown_usage": 0,
+        "proposal_only": 0,
+        "proposal_only_rows": 0,
+        "automatic_reviews": 0
+      }
+    }
+  },
+  "unavailable": {
+    "documents": 1,
+    "points": 7,
+    "foreign": 1,
+    "missing": 1,
+    "prompt": 86
+  },
+  "usage": {
+    "input_tokens": 2318551,
+    "cached_input_tokens": 331776,
+    "output_tokens": 294433,
+    "reasoning_output_tokens": 236635,
+    "seconds": 7006.342,
+    "stages": 14,
+    "incomplete_stages": 0,
+    "requests": 191,
+    "pending": 0,
+    "calls": 191,
+    "receipts": 191,
+    "retries": 0,
+    "complete": 191,
+    "failed_attempts": 0,
+    "running": 0,
+    "unknown_seconds": 0,
+    "unknown_usage": 0,
+    "proposal_only": 1,
+    "proposal_only_rows": 27,
+    "automatic_reviews": 0
+  }
+}
