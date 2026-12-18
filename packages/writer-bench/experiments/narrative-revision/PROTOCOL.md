@@ -87,3 +87,7 @@ Qualification uses the same sampling and model settings. Both models evaluate ev
 The initial council job was launched from a working copy. Its anonymous candidate IDs used the presentation key and index. The committed selector additionally binds the private seed. The first request plans could not be reconstructed exactly, even though the stored rankings reproduce the same final choice for every case. Keep the first result and its costs as a pilot. Do not use it to rank or promote a candidate.
 
 Use a single clean development run from committed council code d3423dc28 and the original three frozen input proposals. Use the same high effort, one case per request, the same rubrics and new independent randomization. Recheck both orders and source conditions. Include this run's outcome even if it is worse. No other treatment or existing ballot is replaced. Require exact offline replay before including council in qualification. This amendment precedes any inspection of qualification results.
+
+### Locked qualification treatments
+
+The three treatments entering qualification are reprise, proofread and council. Use the [recorded recipes](PIPELINE.md). Reprise, direct, fourth and their scheduled assessments can already exist at this point, but the qualification outcomes have stayed sealed. Do not replace any completed assessment. Evaluate the remaining two methods against the same incumbent and chapters. Apply the published gates and ordering without reference to operational results or public calibration preferences. No further candidate can enter this field.

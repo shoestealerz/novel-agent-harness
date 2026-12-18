@@ -75,3 +75,26 @@ Sift instead offered the paragraph-level selectors only the differences between 
 ### Final independent trials before qualification
 
 The chapter vote on temper was 20–0 for fidelity. On the shorter evidence the second reviewer also strongly preferred it (22–1) and preferred the incumbent 14–4 for English. We will still finish the predeclared English read-through (aloud). The other next trials use the more balanced readings. Council selects complete passages from fourth, reprise and witness. Proofread gives a monolingual English editor the first move on reprise and reserves a veto for a bilingual reader. Inflect starts with witness and tests disputed details against reprise. Use the same two original paired tests against fourth for each and follow up all cases of positive English and nonnegative fidelity net with chapter evidence, a change audit and the other model. These are the last development experiments before locking the qualification choices. Any subsequent method search must be distinct from the reserved confirmation.
+
+## Which candidates advance?
+
+[All 15 challengers, including the separate pilot](results/development.json) · [Selection rule](PROTOCOL.md#selecting-a-small-qualification-field)
+
+Every primary comparison uses the same 24 development passages. Results are exploratory after repeated experiments. The six-stage control is always the left side in the file's fourth comparisons. For each row below the order is stable wins then losses for the challenger. Chapter uses the full Chinese chapter and the primary model. The final column counts total input plus output tokens for editing from the initial draft, including dependencies once. Cached input counts once. Reader calls used to decide the wording are editing costs. External evaluation, alignment and audits are separate.
+
+| Candidate | Prose | Fidelity | Other model prose | Other model fidelity | Chapter | Editing tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Reprise | 10–6 | 11–2 | 10–6 | 13–2 | 10–1 | 1,262,957 |
+| Proofread | 15–4 | 11–2 | 17–3 | 13–6 | 7–1 | 1,851,652 |
+| Council, committed | 10–2 | 9–1 | 13–1 | 9–4 | 6–0 | 2,361,161 |
+| Sift | 5–3 | 6–1 | 5–3 | 7–1 | 6–0 | 1,607,538 |
+
+All four had zero newly introduced material problems in their change audits. Proofread restored prose movement by separating the English-only copy edit from a bilingual veto. Of its 15 prose wins, eight also won on meaning and one lost on meaning. Council selected a different passage 17 times. Of its ten prose wins, four also won on meaning and none lost on meaning. Neither result came from simply adding words. Fourth contained 4,052 words, compared with 4,061 for proofread and 4,055 for council. The control used 607,384 editing tokens. Higher costs are real even when only a few words change.
+
+The other two late treatments did not qualify. Aloud, which restricted revision to the exact spans a reader criticized, scored 3–13 on prose and 16–2 on meaning. Inflect scored 12–4 and 8–7. Its second reviewer preferred the incumbent on fidelity 9–7. This is why the same two reviewers were required throughout the gate.
+
+### Replay and selection
+
+The selector pilot scored 13–2 on prose and 9–2 on fidelity, with 12–2 and 10–5 from the other reviewer. Its chapter result was 9–0. It is excluded per the [replay amendment](PROTOCOL.md#selector-replay-amendment-before-qualification). A clean run of the committed selector reproduced all of its own stage outputs and request bindings with inference disabled. The table reports the clean run. Both draws remain in the cost and results records. Across development and both reader models there were 1,806 recorded calls, including the pilot and the clean comparison.
+
+Reprise was registered first. Among the remaining eligible candidates the smaller English margin across the two reviewers was +46 percentage points for proofread, +33 for council and +8 for sift. Advance **reprise, proofread and council**. This choice was made from development alone. The qualification outcomes are still unopened.
