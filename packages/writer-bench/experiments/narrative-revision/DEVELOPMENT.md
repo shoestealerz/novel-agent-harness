@@ -46,3 +46,22 @@ The English selection pass (audition) offered 33 changed paragraphs from cadence
 ### Registered recovery trials
 
 Compare three independent methods with fourth using the same blind English and local source rubrics. Run temper once with maximum reasoning effort. Run reprise after the existing folio with one case at a time and extra high effort. Run witness from the same stored input with two cases per request at high effort. For each method measure the edited share, stable wins and losses and inspect losses for semantic displacement. For an approach with a positive English net and nonnegative local accuracy net, follow up with a complete chapter comparison, a change audit and a second reviewer. Preserve failed results and report cases of disagreeing source evidence before advancing. Cross-check other exploratory findings separately.
+
+## Recovering details
+
+| Candidate vs fourth | Changed paragraphs of 124 | Prose W–L | Focus fidelity W–L | Won both | Prose win with source loss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Earlier-chapter retrieval (echoes) | 25 | 11–2 | 4–10 | 1 | 9 |
+| Restore what was lost (reprise) | 35 | 10–6 | 11–2 | 5 | 1 |
+| Contrastive Chinese readings (witness) | 40 | 16–4 | 7–6 | 7 | 3 |
+| Maximum effort with detail brief (temper) | 72 | 5–12 | 20–1 | 4 | 0 |
+
+The preceding chapters furnished 97 short Chinese extracts across 24 cases. None met the strict rule for a paired English companion. Nine of eleven stable English wins also lost on meaning. Using previous language successfully thus requires more than finding a phrase in common.
+
+Reprise checked the 41 rewritten paragraphs in folio and changed 29 of them. The second reviewer agreed on the same ten prose wins and six losses and favored reprise 13–2 on meaning. The full-chapter source vote was 10–1. Compared with fourth the change audit confirmed one material repair and no introductions, with no unresolved verdicts. This is the first reasonable candidate for replication. The estimated prose gain is +17 points and its chapter interval still covers zero (−17 to +50).
+
+Witness recovered more English wins. Its second reviewer favored it 14–3 for prose but preferred fourth 10–8 on meaning. Temper showed the opposite profile, strongly preferred by the primary source reader but at a cost in naturalness. It often displaced a well-timed ending or added detail that weighed down what had been an easy exchange. In this trial both the instructions and reasoning setting changed. Their individual effects are unknown.
+
+### Next comparisons
+
+Use the high-accuracy edit as counterevidence for a more literary version (duet), try a separate English-only ear before bilingual revision of that high-accuracy edit (aloud), and test selective acceptance of the recovered paragraphs (sift). Compare all to fourth by both original rubrics. Follow up any positive English and nonnegative local source result with independent high-effort primary full chapter checks and GPT-6.2 Astra reviews. Examine temper on these additional checks as a source diagnostic. For promising candidates preserve the balance of prose and source wins within the same cases.
