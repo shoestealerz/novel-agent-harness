@@ -1,0 +1,1276 @@
+{
+  "genre": {
+    "primary": {
+      "all": {
+        "n": 70,
+        "prompts": 21,
+        "wins": 35,
+        "losses": 29,
+        "ties": 0,
+        "disagreements": 6,
+        "abstentions": 0,
+        "net": 0.08571428571428572,
+        "ci95": [
+          -0.15384615384615385,
+          0.3287671232876712
+        ],
+        "human_agreement": 0.5,
+        "human_agreement_ci95": [
+          0.38028169014084506,
+          0.6212121212121212
+        ],
+        "order_agreements": 64,
+        "order_agreement_n": 70,
+        "order_agreement_rate": 0.9142857142857143,
+        "longer_selected": 35,
+        "shorter_selected": 29,
+        "length_only": {
+          "wins": 64,
+          "losses": 6,
+          "ties": 0,
+          "human_agreement": 0.9142857142857143,
+          "human_agreement_ci95": [
+            0.8405797101449275,
+            0.9726027397260274
+          ]
+        },
+        "agreement_minus_length": -0.4142857142857143,
+        "agreement_minus_length_ci95": [
+          -0.55,
+          -0.273972602739726
+        ]
+      },
+      "discarded": {
+        "batches": 0,
+        "ballots": 0
+      },
+      "genre": {
+        "xianxia": {
+          "n": 22,
+          "prompts": 7,
+          "wins": 11,
+          "losses": 9,
+          "ties": 0,
+          "disagreements": 2,
+          "abstentions": 0,
+          "net": 0.09090909090909091,
+          "ci95": [
+            -0.2608695652173913,
+            0.5555555555555556
+          ],
+          "human_agreement": 0.5,
+          "human_agreement_ci95": [
+            0.3076923076923077,
+            0.7368421052631579
+          ],
+          "order_agreements": 20,
+          "order_agreement_n": 22,
+          "order_agreement_rate": 0.9090909090909091,
+          "longer_selected": 10,
+          "shorter_selected": 10,
+          "length_only": {
+            "wins": 21,
+            "losses": 1,
+            "ties": 0,
+            "human_agreement": 0.9545454545454546,
+            "human_agreement_ci95": [
+              0.8636363636363636,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.45454545454545453,
+          "agreement_minus_length_ci95": [
+            -0.64,
+            -0.25
+          ]
+        },
+        "wuxia": {
+          "n": 22,
+          "prompts": 7,
+          "wins": 9,
+          "losses": 13,
+          "ties": 0,
+          "disagreements": 0,
+          "abstentions": 0,
+          "net": -0.18181818181818182,
+          "ci95": [
+            -0.5652173913043478,
+            0.14285714285714285
+          ],
+          "human_agreement": 0.4090909090909091,
+          "human_agreement_ci95": [
+            0.21739130434782608,
+            0.5714285714285714
+          ],
+          "order_agreements": 22,
+          "order_agreement_n": 22,
+          "order_agreement_rate": 1.0,
+          "longer_selected": 11,
+          "shorter_selected": 11,
+          "length_only": {
+            "wins": 20,
+            "losses": 2,
+            "ties": 0,
+            "human_agreement": 0.9090909090909091,
+            "human_agreement_ci95": [
+              0.8260869565217391,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.5,
+          "agreement_minus_length_ci95": [
+            -0.6521739130434783,
+            -0.34782608695652173
+          ]
+        },
+        "xuanhuan": {
+          "n": 26,
+          "prompts": 7,
+          "wins": 15,
+          "losses": 7,
+          "ties": 0,
+          "disagreements": 4,
+          "abstentions": 0,
+          "net": 0.3076923076923077,
+          "ci95": [
+            -0.09090909090909091,
+            0.6296296296296297
+          ],
+          "human_agreement": 0.5769230769230769,
+          "human_agreement_ci95": [
+            0.36,
+            0.75
+          ],
+          "order_agreements": 22,
+          "order_agreement_n": 26,
+          "order_agreement_rate": 0.8461538461538461,
+          "longer_selected": 14,
+          "shorter_selected": 8,
+          "length_only": {
+            "wins": 23,
+            "losses": 3,
+            "ties": 0,
+            "human_agreement": 0.8846153846153846,
+            "human_agreement_ci95": [
+              0.7142857142857143,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.3076923076923077,
+          "agreement_minus_length_ci95": [
+            -0.6,
+            -0.038461538461538464
+          ]
+        }
+      },
+      "length": {
+        "chosen_longer": {
+          "n": 64,
+          "prompts": 21,
+          "wins": 32,
+          "losses": 26,
+          "ties": 0,
+          "disagreements": 6,
+          "abstentions": 0,
+          "net": 0.09375,
+          "ci95": [
+            -0.15384615384615385,
+            0.3442622950819672
+          ],
+          "human_agreement": 0.5,
+          "human_agreement_ci95": [
+            0.373134328358209,
+            0.6285714285714286
+          ],
+          "order_agreements": 58,
+          "order_agreement_n": 64,
+          "order_agreement_rate": 0.90625,
+          "longer_selected": 32,
+          "shorter_selected": 26,
+          "length_only": {
+            "wins": 64,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": 1.0,
+            "human_agreement_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.5,
+          "agreement_minus_length_ci95": [
+            -0.6268656716417911,
+            -0.37142857142857144
+          ]
+        },
+        "rejected_longer": {
+          "n": 6,
+          "prompts": 5,
+          "wins": 3,
+          "losses": 3,
+          "ties": 0,
+          "disagreements": 0,
+          "abstentions": 0,
+          "net": 0.0,
+          "ci95": [
+            -0.6666666666666666,
+            0.6666666666666666
+          ],
+          "human_agreement": 0.5,
+          "human_agreement_ci95": [
+            0.16666666666666666,
+            0.8333333333333334
+          ],
+          "order_agreements": 6,
+          "order_agreement_n": 6,
+          "order_agreement_rate": 1.0,
+          "longer_selected": 3,
+          "shorter_selected": 3,
+          "length_only": {
+            "wins": 0,
+            "losses": 6,
+            "ties": 0,
+            "human_agreement": 0.0,
+            "human_agreement_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "agreement_minus_length": 0.5,
+          "agreement_minus_length_ci95": [
+            0.16666666666666666,
+            0.8333333333333334
+          ]
+        },
+        "equal": {
+          "n": 0,
+          "prompts": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "disagreements": 0,
+          "abstentions": 0,
+          "net": null,
+          "ci95": null,
+          "human_agreement": null,
+          "human_agreement_ci95": null,
+          "order_agreements": 0,
+          "order_agreement_n": 0,
+          "order_agreement_rate": null,
+          "longer_selected": 0,
+          "shorter_selected": 0,
+          "length_only": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": null,
+            "human_agreement_ci95": null
+          },
+          "agreement_minus_length": null,
+          "agreement_minus_length_ci95": null
+        }
+      },
+      "gap": {
+        "one": {
+          "n": 33,
+          "prompts": 17,
+          "wins": 16,
+          "losses": 15,
+          "ties": 0,
+          "disagreements": 2,
+          "abstentions": 0,
+          "net": 0.030303030303030304,
+          "ci95": [
+            -0.3055555555555556,
+            0.35135135135135137
+          ],
+          "human_agreement": 0.48484848484848486,
+          "human_agreement_ci95": [
+            0.3235294117647059,
+            0.6388888888888888
+          ],
+          "order_agreements": 31,
+          "order_agreement_n": 33,
+          "order_agreement_rate": 0.9393939393939394,
+          "longer_selected": 16,
+          "shorter_selected": 15,
+          "length_only": {
+            "wins": 27,
+            "losses": 6,
+            "ties": 0,
+            "human_agreement": 0.8181818181818182,
+            "human_agreement_ci95": [
+              0.6756756756756757,
+              0.9411764705882353
+            ]
+          },
+          "agreement_minus_length": -0.3333333333333333,
+          "agreement_minus_length_ci95": [
+            -0.5357142857142857,
+            -0.11764705882352941
+          ]
+        },
+        "larger": {
+          "n": 37,
+          "prompts": 19,
+          "wins": 19,
+          "losses": 14,
+          "ties": 0,
+          "disagreements": 4,
+          "abstentions": 0,
+          "net": 0.13513513513513514,
+          "ci95": [
+            -0.25,
+            0.4722222222222222
+          ],
+          "human_agreement": 0.5135135135135135,
+          "human_agreement_ci95": [
+            0.3333333333333333,
+            0.6842105263157895
+          ],
+          "order_agreements": 33,
+          "order_agreement_n": 37,
+          "order_agreement_rate": 0.8918918918918919,
+          "longer_selected": 19,
+          "shorter_selected": 14,
+          "length_only": {
+            "wins": 37,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": 1.0,
+            "human_agreement_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.4864864864864865,
+          "agreement_minus_length_ci95": [
+            -0.6666666666666666,
+            -0.3157894736842105
+          ]
+        }
+      }
+    },
+    "secondary": {
+      "all": {
+        "n": 70,
+        "prompts": 21,
+        "wins": 30,
+        "losses": 26,
+        "ties": 0,
+        "disagreements": 14,
+        "abstentions": 0,
+        "net": 0.05714285714285714,
+        "ci95": [
+          -0.19117647058823528,
+          0.30666666666666664
+        ],
+        "human_agreement": 0.42857142857142855,
+        "human_agreement_ci95": [
+          0.30158730158730157,
+          0.5588235294117647
+        ],
+        "order_agreements": 56,
+        "order_agreement_n": 70,
+        "order_agreement_rate": 0.8,
+        "longer_selected": 32,
+        "shorter_selected": 24,
+        "length_only": {
+          "wins": 64,
+          "losses": 6,
+          "ties": 0,
+          "human_agreement": 0.9142857142857143,
+          "human_agreement_ci95": [
+            0.8405797101449275,
+            0.9726027397260274
+          ]
+        },
+        "agreement_minus_length": -0.4857142857142857,
+        "agreement_minus_length_ci95": [
+          -0.6197183098591549,
+          -0.34782608695652173
+        ]
+      },
+      "discarded": {
+        "batches": 0,
+        "ballots": 0
+      },
+      "genre": {
+        "xianxia": {
+          "n": 22,
+          "prompts": 7,
+          "wins": 9,
+          "losses": 8,
+          "ties": 0,
+          "disagreements": 5,
+          "abstentions": 0,
+          "net": 0.045454545454545456,
+          "ci95": [
+            -0.28,
+            0.5
+          ],
+          "human_agreement": 0.4090909090909091,
+          "human_agreement_ci95": [
+            0.2,
+            0.6875
+          ],
+          "order_agreements": 17,
+          "order_agreement_n": 22,
+          "order_agreement_rate": 0.7727272727272727,
+          "longer_selected": 9,
+          "shorter_selected": 8,
+          "length_only": {
+            "wins": 21,
+            "losses": 1,
+            "ties": 0,
+            "human_agreement": 0.9545454545454546,
+            "human_agreement_ci95": [
+              0.8636363636363636,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.5454545454545454,
+          "agreement_minus_length_ci95": [
+            -0.7142857142857143,
+            -0.3
+          ]
+        },
+        "wuxia": {
+          "n": 22,
+          "prompts": 7,
+          "wins": 7,
+          "losses": 10,
+          "ties": 0,
+          "disagreements": 5,
+          "abstentions": 0,
+          "net": -0.13636363636363635,
+          "ci95": [
+            -0.5833333333333334,
+            0.2608695652173913
+          ],
+          "human_agreement": 0.3181818181818182,
+          "human_agreement_ci95": [
+            0.14285714285714285,
+            0.4782608695652174
+          ],
+          "order_agreements": 17,
+          "order_agreement_n": 22,
+          "order_agreement_rate": 0.7727272727272727,
+          "longer_selected": 8,
+          "shorter_selected": 9,
+          "length_only": {
+            "wins": 20,
+            "losses": 2,
+            "ties": 0,
+            "human_agreement": 0.9090909090909091,
+            "human_agreement_ci95": [
+              0.8260869565217391,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.5909090909090909,
+          "agreement_minus_length_ci95": [
+            -0.76,
+            -0.4230769230769231
+          ]
+        },
+        "xuanhuan": {
+          "n": 26,
+          "prompts": 7,
+          "wins": 14,
+          "losses": 8,
+          "ties": 0,
+          "disagreements": 4,
+          "abstentions": 0,
+          "net": 0.23076923076923078,
+          "ci95": [
+            -0.2,
+            0.5925925925925926
+          ],
+          "human_agreement": 0.5384615384615384,
+          "human_agreement_ci95": [
+            0.32,
+            0.7241379310344828
+          ],
+          "order_agreements": 22,
+          "order_agreement_n": 26,
+          "order_agreement_rate": 0.8461538461538461,
+          "longer_selected": 15,
+          "shorter_selected": 7,
+          "length_only": {
+            "wins": 23,
+            "losses": 3,
+            "ties": 0,
+            "human_agreement": 0.8846153846153846,
+            "human_agreement_ci95": [
+              0.7142857142857143,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.34615384615384615,
+          "agreement_minus_length_ci95": [
+            -0.6071428571428571,
+            -0.12
+          ]
+        }
+      },
+      "length": {
+        "chosen_longer": {
+          "n": 64,
+          "prompts": 21,
+          "wins": 29,
+          "losses": 23,
+          "ties": 0,
+          "disagreements": 12,
+          "abstentions": 0,
+          "net": 0.09375,
+          "ci95": [
+            -0.15151515151515152,
+            0.3384615384615385
+          ],
+          "human_agreement": 0.453125,
+          "human_agreement_ci95": [
+            0.32786885245901637,
+            0.5833333333333334
+          ],
+          "order_agreements": 52,
+          "order_agreement_n": 64,
+          "order_agreement_rate": 0.8125,
+          "longer_selected": 29,
+          "shorter_selected": 23,
+          "length_only": {
+            "wins": 64,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": 1.0,
+            "human_agreement_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.546875,
+          "agreement_minus_length_ci95": [
+            -0.6721311475409836,
+            -0.4166666666666667
+          ]
+        },
+        "rejected_longer": {
+          "n": 6,
+          "prompts": 5,
+          "wins": 1,
+          "losses": 3,
+          "ties": 0,
+          "disagreements": 2,
+          "abstentions": 0,
+          "net": -0.3333333333333333,
+          "ci95": [
+            -0.8571428571428571,
+            0.4
+          ],
+          "human_agreement": 0.16666666666666666,
+          "human_agreement_ci95": [
+            0.0,
+            0.6
+          ],
+          "order_agreements": 4,
+          "order_agreement_n": 6,
+          "order_agreement_rate": 0.6666666666666666,
+          "longer_selected": 3,
+          "shorter_selected": 1,
+          "length_only": {
+            "wins": 0,
+            "losses": 6,
+            "ties": 0,
+            "human_agreement": 0.0,
+            "human_agreement_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "agreement_minus_length": 0.16666666666666666,
+          "agreement_minus_length_ci95": [
+            0.0,
+            0.6
+          ]
+        },
+        "equal": {
+          "n": 0,
+          "prompts": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "disagreements": 0,
+          "abstentions": 0,
+          "net": null,
+          "ci95": null,
+          "human_agreement": null,
+          "human_agreement_ci95": null,
+          "order_agreements": 0,
+          "order_agreement_n": 0,
+          "order_agreement_rate": null,
+          "longer_selected": 0,
+          "shorter_selected": 0,
+          "length_only": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": null,
+            "human_agreement_ci95": null
+          },
+          "agreement_minus_length": null,
+          "agreement_minus_length_ci95": null
+        }
+      },
+      "gap": {
+        "one": {
+          "n": 33,
+          "prompts": 17,
+          "wins": 11,
+          "losses": 12,
+          "ties": 0,
+          "disagreements": 10,
+          "abstentions": 0,
+          "net": -0.030303030303030304,
+          "ci95": [
+            -0.2857142857142857,
+            0.23684210526315788
+          ],
+          "human_agreement": 0.3333333333333333,
+          "human_agreement_ci95": [
+            0.18181818181818182,
+            0.5
+          ],
+          "order_agreements": 23,
+          "order_agreement_n": 33,
+          "order_agreement_rate": 0.696969696969697,
+          "longer_selected": 13,
+          "shorter_selected": 10,
+          "length_only": {
+            "wins": 27,
+            "losses": 6,
+            "ties": 0,
+            "human_agreement": 0.8181818181818182,
+            "human_agreement_ci95": [
+              0.6756756756756757,
+              0.9411764705882353
+            ]
+          },
+          "agreement_minus_length": -0.48484848484848486,
+          "agreement_minus_length_ci95": [
+            -0.6764705882352942,
+            -0.28125
+          ]
+        },
+        "larger": {
+          "n": 37,
+          "prompts": 19,
+          "wins": 19,
+          "losses": 14,
+          "ties": 0,
+          "disagreements": 4,
+          "abstentions": 0,
+          "net": 0.13513513513513514,
+          "ci95": [
+            -0.25,
+            0.47368421052631576
+          ],
+          "human_agreement": 0.5135135135135135,
+          "human_agreement_ci95": [
+            0.3333333333333333,
+            0.6842105263157895
+          ],
+          "order_agreements": 33,
+          "order_agreement_n": 37,
+          "order_agreement_rate": 0.8918918918918919,
+          "longer_selected": 19,
+          "shorter_selected": 14,
+          "length_only": {
+            "wins": 37,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": 1.0,
+            "human_agreement_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.4864864864864865,
+          "agreement_minus_length_ci95": [
+            -0.6666666666666666,
+            -0.3157894736842105
+          ]
+        }
+      }
+    }
+  },
+  "matched": {
+    "primary": {
+      "all": {
+        "n": 37,
+        "prompts": 32,
+        "wins": 19,
+        "losses": 12,
+        "ties": 0,
+        "disagreements": 6,
+        "abstentions": 0,
+        "net": 0.1891891891891892,
+        "ci95": [
+          -0.1111111111111111,
+          0.4857142857142857
+        ],
+        "human_agreement": 0.5135135135135135,
+        "human_agreement_ci95": [
+          0.35135135135135137,
+          0.6756756756756757
+        ],
+        "order_agreements": 31,
+        "order_agreement_n": 37,
+        "order_agreement_rate": 0.8378378378378378,
+        "longer_selected": 18,
+        "shorter_selected": 13,
+        "length_only": {
+          "wins": 19,
+          "losses": 18,
+          "ties": 0,
+          "human_agreement": 0.5135135135135135,
+          "human_agreement_ci95": [
+            0.3611111111111111,
+            0.6578947368421053
+          ]
+        },
+        "agreement_minus_length": 0.0,
+        "agreement_minus_length_ci95": [
+          -0.21052631578947367,
+          0.20588235294117646
+        ]
+      },
+      "discarded": {
+        "batches": 0,
+        "ballots": 0
+      },
+      "genre": {
+        "other": {
+          "n": 37,
+          "prompts": 32,
+          "wins": 19,
+          "losses": 12,
+          "ties": 0,
+          "disagreements": 6,
+          "abstentions": 0,
+          "net": 0.1891891891891892,
+          "ci95": [
+            -0.1111111111111111,
+            0.4857142857142857
+          ],
+          "human_agreement": 0.5135135135135135,
+          "human_agreement_ci95": [
+            0.35135135135135137,
+            0.6756756756756757
+          ],
+          "order_agreements": 31,
+          "order_agreement_n": 37,
+          "order_agreement_rate": 0.8378378378378378,
+          "longer_selected": 18,
+          "shorter_selected": 13,
+          "length_only": {
+            "wins": 19,
+            "losses": 18,
+            "ties": 0,
+            "human_agreement": 0.5135135135135135,
+            "human_agreement_ci95": [
+              0.3611111111111111,
+              0.6578947368421053
+            ]
+          },
+          "agreement_minus_length": 0.0,
+          "agreement_minus_length_ci95": [
+            -0.21052631578947367,
+            0.20588235294117646
+          ]
+        }
+      },
+      "length": {
+        "chosen_longer": {
+          "n": 19,
+          "prompts": 18,
+          "wins": 11,
+          "losses": 5,
+          "ties": 0,
+          "disagreements": 3,
+          "abstentions": 0,
+          "net": 0.3157894736842105,
+          "ci95": [
+            -0.05263157894736842,
+            0.6666666666666666
+          ],
+          "human_agreement": 0.5789473684210527,
+          "human_agreement_ci95": [
+            0.3684210526315789,
+            0.7894736842105263
+          ],
+          "order_agreements": 16,
+          "order_agreement_n": 19,
+          "order_agreement_rate": 0.8421052631578947,
+          "longer_selected": 11,
+          "shorter_selected": 5,
+          "length_only": {
+            "wins": 19,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": 1.0,
+            "human_agreement_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.42105263157894735,
+          "agreement_minus_length_ci95": [
+            -0.631578947368421,
+            -0.21052631578947367
+          ]
+        },
+        "rejected_longer": {
+          "n": 18,
+          "prompts": 18,
+          "wins": 8,
+          "losses": 7,
+          "ties": 0,
+          "disagreements": 3,
+          "abstentions": 0,
+          "net": 0.05555555555555555,
+          "ci95": [
+            -0.3888888888888889,
+            0.4444444444444444
+          ],
+          "human_agreement": 0.4444444444444444,
+          "human_agreement_ci95": [
+            0.2222222222222222,
+            0.6666666666666666
+          ],
+          "order_agreements": 15,
+          "order_agreement_n": 18,
+          "order_agreement_rate": 0.8333333333333334,
+          "longer_selected": 7,
+          "shorter_selected": 8,
+          "length_only": {
+            "wins": 0,
+            "losses": 18,
+            "ties": 0,
+            "human_agreement": 0.0,
+            "human_agreement_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "agreement_minus_length": 0.4444444444444444,
+          "agreement_minus_length_ci95": [
+            0.2222222222222222,
+            0.6666666666666666
+          ]
+        },
+        "equal": {
+          "n": 0,
+          "prompts": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "disagreements": 0,
+          "abstentions": 0,
+          "net": null,
+          "ci95": null,
+          "human_agreement": null,
+          "human_agreement_ci95": null,
+          "order_agreements": 0,
+          "order_agreement_n": 0,
+          "order_agreement_rate": null,
+          "longer_selected": 0,
+          "shorter_selected": 0,
+          "length_only": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": null,
+            "human_agreement_ci95": null
+          },
+          "agreement_minus_length": null,
+          "agreement_minus_length_ci95": null
+        }
+      },
+      "gap": {
+        "one": {
+          "n": 32,
+          "prompts": 27,
+          "wins": 16,
+          "losses": 11,
+          "ties": 0,
+          "disagreements": 5,
+          "abstentions": 0,
+          "net": 0.15625,
+          "ci95": [
+            -0.16666666666666666,
+            0.47058823529411764
+          ],
+          "human_agreement": 0.5,
+          "human_agreement_ci95": [
+            0.3225806451612903,
+            0.6764705882352942
+          ],
+          "order_agreements": 27,
+          "order_agreement_n": 32,
+          "order_agreement_rate": 0.84375,
+          "longer_selected": 16,
+          "shorter_selected": 11,
+          "length_only": {
+            "wins": 17,
+            "losses": 15,
+            "ties": 0,
+            "human_agreement": 0.53125,
+            "human_agreement_ci95": [
+              0.375,
+              0.6875
+            ]
+          },
+          "agreement_minus_length": -0.03125,
+          "agreement_minus_length_ci95": [
+            -0.25,
+            0.1875
+          ]
+        },
+        "larger": {
+          "n": 5,
+          "prompts": 5,
+          "wins": 3,
+          "losses": 1,
+          "ties": 0,
+          "disagreements": 1,
+          "abstentions": 0,
+          "net": 0.4,
+          "ci95": [
+            -0.4,
+            1.0
+          ],
+          "human_agreement": 0.6,
+          "human_agreement_ci95": [
+            0.2,
+            1.0
+          ],
+          "order_agreements": 4,
+          "order_agreement_n": 5,
+          "order_agreement_rate": 0.8,
+          "longer_selected": 2,
+          "shorter_selected": 2,
+          "length_only": {
+            "wins": 2,
+            "losses": 3,
+            "ties": 0,
+            "human_agreement": 0.4,
+            "human_agreement_ci95": [
+              0.0,
+              0.8
+            ]
+          },
+          "agreement_minus_length": 0.2,
+          "agreement_minus_length_ci95": [
+            -0.4,
+            0.8
+          ]
+        }
+      }
+    },
+    "secondary": {
+      "all": {
+        "n": 37,
+        "prompts": 32,
+        "wins": 17,
+        "losses": 9,
+        "ties": 0,
+        "disagreements": 11,
+        "abstentions": 0,
+        "net": 0.21621621621621623,
+        "ci95": [
+          -0.029411764705882353,
+          0.47368421052631576
+        ],
+        "human_agreement": 0.4594594594594595,
+        "human_agreement_ci95": [
+          0.2894736842105263,
+          0.625
+        ],
+        "order_agreements": 26,
+        "order_agreement_n": 37,
+        "order_agreement_rate": 0.7027027027027027,
+        "longer_selected": 15,
+        "shorter_selected": 11,
+        "length_only": {
+          "wins": 19,
+          "losses": 18,
+          "ties": 0,
+          "human_agreement": 0.5135135135135135,
+          "human_agreement_ci95": [
+            0.3611111111111111,
+            0.6578947368421053
+          ]
+        },
+        "agreement_minus_length": -0.05405405405405406,
+        "agreement_minus_length_ci95": [
+          -0.2647058823529412,
+          0.15384615384615385
+        ]
+      },
+      "discarded": {
+        "batches": 0,
+        "ballots": 0
+      },
+      "genre": {
+        "other": {
+          "n": 37,
+          "prompts": 32,
+          "wins": 17,
+          "losses": 9,
+          "ties": 0,
+          "disagreements": 11,
+          "abstentions": 0,
+          "net": 0.21621621621621623,
+          "ci95": [
+            -0.029411764705882353,
+            0.47368421052631576
+          ],
+          "human_agreement": 0.4594594594594595,
+          "human_agreement_ci95": [
+            0.2894736842105263,
+            0.625
+          ],
+          "order_agreements": 26,
+          "order_agreement_n": 37,
+          "order_agreement_rate": 0.7027027027027027,
+          "longer_selected": 15,
+          "shorter_selected": 11,
+          "length_only": {
+            "wins": 19,
+            "losses": 18,
+            "ties": 0,
+            "human_agreement": 0.5135135135135135,
+            "human_agreement_ci95": [
+              0.3611111111111111,
+              0.6578947368421053
+            ]
+          },
+          "agreement_minus_length": -0.05405405405405406,
+          "agreement_minus_length_ci95": [
+            -0.2647058823529412,
+            0.15384615384615385
+          ]
+        }
+      },
+      "length": {
+        "chosen_longer": {
+          "n": 19,
+          "prompts": 18,
+          "wins": 10,
+          "losses": 4,
+          "ties": 0,
+          "disagreements": 5,
+          "abstentions": 0,
+          "net": 0.3157894736842105,
+          "ci95": [
+            0.0,
+            0.631578947368421
+          ],
+          "human_agreement": 0.5263157894736842,
+          "human_agreement_ci95": [
+            0.3157894736842105,
+            0.7368421052631579
+          ],
+          "order_agreements": 14,
+          "order_agreement_n": 19,
+          "order_agreement_rate": 0.7368421052631579,
+          "longer_selected": 10,
+          "shorter_selected": 4,
+          "length_only": {
+            "wins": 19,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": 1.0,
+            "human_agreement_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "agreement_minus_length": -0.47368421052631576,
+          "agreement_minus_length_ci95": [
+            -0.6842105263157895,
+            -0.2631578947368421
+          ]
+        },
+        "rejected_longer": {
+          "n": 18,
+          "prompts": 18,
+          "wins": 7,
+          "losses": 5,
+          "ties": 0,
+          "disagreements": 6,
+          "abstentions": 0,
+          "net": 0.1111111111111111,
+          "ci95": [
+            -0.2777777777777778,
+            0.5
+          ],
+          "human_agreement": 0.3888888888888889,
+          "human_agreement_ci95": [
+            0.16666666666666666,
+            0.6111111111111112
+          ],
+          "order_agreements": 12,
+          "order_agreement_n": 18,
+          "order_agreement_rate": 0.6666666666666666,
+          "longer_selected": 5,
+          "shorter_selected": 7,
+          "length_only": {
+            "wins": 0,
+            "losses": 18,
+            "ties": 0,
+            "human_agreement": 0.0,
+            "human_agreement_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "agreement_minus_length": 0.3888888888888889,
+          "agreement_minus_length_ci95": [
+            0.16666666666666666,
+            0.6111111111111112
+          ]
+        },
+        "equal": {
+          "n": 0,
+          "prompts": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "disagreements": 0,
+          "abstentions": 0,
+          "net": null,
+          "ci95": null,
+          "human_agreement": null,
+          "human_agreement_ci95": null,
+          "order_agreements": 0,
+          "order_agreement_n": 0,
+          "order_agreement_rate": null,
+          "longer_selected": 0,
+          "shorter_selected": 0,
+          "length_only": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 0,
+            "human_agreement": null,
+            "human_agreement_ci95": null
+          },
+          "agreement_minus_length": null,
+          "agreement_minus_length_ci95": null
+        }
+      },
+      "gap": {
+        "one": {
+          "n": 32,
+          "prompts": 27,
+          "wins": 14,
+          "losses": 8,
+          "ties": 0,
+          "disagreements": 10,
+          "abstentions": 0,
+          "net": 0.1875,
+          "ci95": [
+            -0.09090909090909091,
+            0.45454545454545453
+          ],
+          "human_agreement": 0.4375,
+          "human_agreement_ci95": [
+            0.25806451612903225,
+            0.6129032258064516
+          ],
+          "order_agreements": 22,
+          "order_agreement_n": 32,
+          "order_agreement_rate": 0.6875,
+          "longer_selected": 12,
+          "shorter_selected": 10,
+          "length_only": {
+            "wins": 17,
+            "losses": 15,
+            "ties": 0,
+            "human_agreement": 0.53125,
+            "human_agreement_ci95": [
+              0.375,
+              0.6875
+            ]
+          },
+          "agreement_minus_length": -0.09375,
+          "agreement_minus_length_ci95": [
+            -0.3333333333333333,
+            0.1388888888888889
+          ]
+        },
+        "larger": {
+          "n": 5,
+          "prompts": 5,
+          "wins": 3,
+          "losses": 1,
+          "ties": 0,
+          "disagreements": 1,
+          "abstentions": 0,
+          "net": 0.4,
+          "ci95": [
+            -0.4,
+            1.0
+          ],
+          "human_agreement": 0.6,
+          "human_agreement_ci95": [
+            0.2,
+            1.0
+          ],
+          "order_agreements": 4,
+          "order_agreement_n": 5,
+          "order_agreement_rate": 0.8,
+          "longer_selected": 3,
+          "shorter_selected": 1,
+          "length_only": {
+            "wins": 2,
+            "losses": 3,
+            "ties": 0,
+            "human_agreement": 0.4,
+            "human_agreement_ci95": [
+              0.0,
+              0.8
+            ]
+          },
+          "agreement_minus_length": 0.2,
+          "agreement_minus_length_ci95": [
+            0.0,
+            0.6
+          ]
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 7304977,
+    "cached_input_tokens": 3011072,
+    "output_tokens": 73275,
+    "reasoning_output_tokens": 32663,
+    "seconds": 3446.555,
+    "stages": 4,
+    "incomplete_stages": 0,
+    "requests": 428,
+    "pending": 0,
+    "calls": 431,
+    "receipts": 431,
+    "retries": 3,
+    "complete": 428,
+    "failed_attempts": 3,
+    "running": 0,
+    "unknown_seconds": 0,
+    "unknown_usage": 0,
+    "proposal_only": 4,
+    "proposal_only_rows": 214,
+    "automatic_reviews": 0
+  }
+}
