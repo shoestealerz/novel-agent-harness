@@ -1,0 +1,7 @@
+# Operational verification of the repair companion
+
+[D8x](DESIGN.md#time-and-inference-limit) · [Pinned implementation](repair-freeze.json)
+
+Use only the two known complete chapter reports. Retain their exact detections, comparisons, rejections and proposals. Reconstruct those earlier stages from receipts. Use GPT-6.3 Astra xhigh for additional requests only. No change to the editing pipeline or scoring gates. Do not repeat completed responses. Reuse supported controls first, check the other current endpoint of a confirmed link where it differs, and allow one short proposal per unresolved nonoverlapping pair. Require literal support and the same reference addresses in both presentations before any offer. Check exact replay, choice identity, empty output and exports.
+
+Report the known chapter defects and any available suggestions. A successful suggestion on these cases cannot measure future quality. The [eight new controlled scenes](REPAIR-CASES.md) remain unrun by the models under the shortened schedule. For a future study, keep the 16 readings separate from these operating examples, hide target locations and answer labels, and publish erroneous and faithful versions separately. Measure exact detection, correct target, support for the alternative, actual semantic repair and changes to faithful controls. Do not count an offered wording as correct without an independent assessment.

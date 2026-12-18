@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "known_operating_examples": 2,
+  "synthetic_readings_run": 0,
+  "basis": "a77a7a1fceed1f7e26c3d2374bcab055d425f5b6",
+  "implementation_sha256": {
+    "reference-freeze.json": "4038fc0fa46d1587054799285eea02d4af26923860d929d6ccf6ff7ea7323cd9",
+    "reference_patch.py": "85d3307e387d030f6c13b4f0d08b9235c434ba0e32a9aabe04e44e3e782b7ff1",
+    "resolve_links.py": "3dbf1aaf2eb197112cc1fd91a87c92ae57b2c80c4a9d8da777b46a49f091c1a3",
+    "repair_chapter.py": "4ebfe907414518014de596cfc773eae52873c3e1107d2dd60f4c27d8a422387c",
+    "repairs_page.py": "ab50629dc059074224e709b264166ba7dc3d36d925fc3eee8591b0501abd0775",
+    "repairs.html": "2efc17921b9a4d3ed159fa3595e74634771a486458a35a23881092987f050629",
+    "repairs.js": "7050175e18f9ce970ae369cd0b47db6c9537a63d9afa60460a4562a4984dcb82",
+    "repairs.css": "32f940b865a4b24d349b17e612e72127cc1731065eeb0f751c5259a2ef112e34",
+    "repair_cases.py": "df0d760662520cf11de562729b31d1c01d0f0542bebcc8b162d8999bba8d3f94",
+    "repair_cases.json": "a7a935a89bba1ab0c9b91a8c52f854114b2f8bb87aaebc690b8619f7a4d41deb"
+  }
+}
