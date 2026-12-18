@@ -21,3 +21,7 @@ D8a1, committed before running the locator. Use the same two archive commitments
 4. Record the resulting chapter mapping, exclusions and alignment quality and commit input digests before any confirmation editing. Never change a sample because of a translation or review. The [frozen comparison](PREREGISTRATION.md) and all thresholds still apply. No new method can enter the contest. Account for the unsuccessful same-number alignment, the locator and the new alignments separately.
 
 The recovered chapters can favor cleanly corresponding English and Chinese editions. This evidence cannot measure accuracy on unpaired text.
+
+### Structural preflight
+
+Before the first location call, the independent extractor yielded 80 English and 84 Chinese chapter bodies. The locator rejected the English file because paragraph one of chapter 146 still began with a numbered heading. The sampler excludes invalid headings. Retain the original files, emit a separate search inventory with that row represented as a heading failure, and change no other row. Apply the same check to both languages on any continuation range. Specifically, for an otherwise successful row with any paragraph matching the locator's HEADING expression, use only the original chapter number and status heading. Do not strip a line or change a window to keep a chapter. Verify the entire inventory before the first inference request.

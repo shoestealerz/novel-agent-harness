@@ -368,3 +368,9 @@ The [first attempt](PAIRING.md) has no eligible chapter. It produced no editoria
 | D8a3 | Record recovered sample and pin it before editing | DESIGN.md, PAIRING.md, pairing.json | D8a2 |
 
 D8a1 preserves the original input commitments, 32-chapter target, ordering, deterministic windows and pairing criteria. Follow the [amendment](PAIRING.md#correspondence-recovery). D8a2 is a Python 3.11 standard library command with --english and --chinese for editions.py files, --matches for one completed locate.py matches.jsonl, --out for a private directory and --offline for no-write verification. Never invoke inference. Use locate.edition, original digests and correspondence.validate. Bind both input files to the search receipt including range. Reject out of order, duplicate, unverified or cross-edition data. A recorded non-exact or unavailable row is an exclusion. The output chapters.jsonl is compatible with sample.py, with the English number as chapter and the verified language arrays. Include preceding pairs. Private mapping.jsonl records every English number, exact source number if any, selected or excluded state and reason. Publish immutable files only after validation, use the existing privacy checks and print aggregate counts only. Test interior holes, shift changes, ordered disjoint mappings, eligibility at run boundaries, tampered evidence, private file handling and immutable replay with synthetic examples.
+
+| ID | Scope | Files | Depends on |
+| --- | --- | --- | --- |
+| D8a1b | Isolate an invalid chapter heading before location | DESIGN.md, PAIRING.md | D8a1 |
+
+D8a1b applies the original structural exclusion to the failed row of an independently extracted edition. No change to the frozen programs or sampling rules.
