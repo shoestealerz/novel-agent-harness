@@ -466,3 +466,11 @@ Keep the public release usable without private inputs. Use the [frozen decision]
 | D9e | Publish recommendation, limits and entry points | README.md, ../../README.md | D5i, D9b, D9c, D9d |
 
 D9b independently checks the complete release digest, initial translation, editor chain, three separate criteria readings and all transitions. D9c includes chapter-resampled intervals, differences by alignment quality, disagreement and uncertainty, adverse-case analysis, and cumulative editing cost against the incumbent. Validate with the independent aggregate decision command. D9d sums actual calls using the private history, including the failed pairing, preliminary and pilot runs. Keep shared stages from being counted more than once in the combined figure. D9e puts the best supported review process in reach without asking the user to reconstruct a research pipeline. Keep diagnostic-only alternatives out of recommended production use.
+
+### D9b incomplete original grading
+
+| ID | Scope | Files | Depends on |
+| --- | --- | --- | --- |
+| D9a1 | Document a malformed criterion key before partial reporting | DESIGN.md | D9a |
+
+All 15 document-grade requests completed. One seven-criterion essay reply for the independent initial translation contained one foreign key and lacked one expected key. The frozen classifier rejected that reading. The two editor sets have already revealed their complete results. No regeneration, guessing a key from order, dropping a difficult criterion or change to the classifier. Keep the original five-document grade for the initial translation incomplete. D9b will additionally use the original offline requests and classifier on the four documents with exact coverage, with separate counts and transitions for these documents only. Report the last essay's seven initial-draft criteria as unavailable, distinct from assessed uncertainty. No effect on the complete fourth versus proofread comparison.
