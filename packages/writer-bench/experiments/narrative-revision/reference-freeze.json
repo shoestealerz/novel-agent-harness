@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "scenes": 12,
+  "readings": 36,
+  "without_prior": 6,
+  "explicit_targets": 24,
+  "operating_chapters": 2,
+  "basis": "d25d3ca4cc136241f3de4e47610aa082f5b53cdb",
+  "implementation_sha256": {
+    "reference_cases.json": "32306aa9e2fca93030fbc56dc786829bd7fa838421105100e328029a39ecc620",
+    "reference_cases.py": "cde65748b2c8f5f6a9cc31ff8211f48724eb1cbfee6e377bf461c811321918a1",
+    "reference_audit.py": "0e547691fbd16839a4e718459cbce56774272c41d82ba9bf87d340cdd781ce60",
+    "reference_choice.py": "2b572d35f901a9faa0f3db9a82d84636021ea806b494de93b090a88e0dea2bd0",
+    "continuity_review.py": "543003d75d7cddf0e92df537ab6f4b027a5516bc368ef9911f602b08549f9847",
+    "freeze.json": "7b4957126b37c39987daa98cbb80afa2314ba601c4bbb83aa1c50b35cc400d87"
+  }
+}

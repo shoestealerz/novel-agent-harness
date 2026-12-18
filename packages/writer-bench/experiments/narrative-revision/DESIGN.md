@@ -425,3 +425,5 @@ D8o wraps the frozen command, using the same intake, candidate, original control
 [D5q](COVERAGE-TEST.md) reports the original and proposal readings, controlled removals and one preliminary run. A first English quote-boundary heuristic discarded too many eligible paragraphs. The corrected eligibility test recognized continued dialogue before using results for the registered measurement. Preserve the preliminary attempt separately, including its cost. No edits or missing paragraphs were inserted by this evaluation.
 
 D5i records [two complete operational runs](OPERATIONS.md), with and without the additional editing stages. Full-scene reading revealed a recurrence problem after passage audits reported no new material harm. D8k–D8q investigate it separately. Do not amend any original verdict or proposal.
+
+[D8p](REFERENCE-PROTOCOL.md) fixes the independent reference checks before the first live request. D8q adds matched tests with preceding context withheld and isolated one-paragraph tests at known synthetic locations. Keep these measurements separate from automatic detection and from the primary comparison.
