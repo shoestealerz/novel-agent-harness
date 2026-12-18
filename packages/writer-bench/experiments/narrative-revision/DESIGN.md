@@ -352,3 +352,12 @@ All scripts use Python 3.11 standard library only. Validate proposal labels, IDs
 [Qualification](QUALIFICATION.md) selects proofread by the registered tiebreaker on the smaller source preference across two reviewers. D8 will freeze it as the sole primary. The two other methods remain available for exploration. No result from the confirmation chapters or external editing task entered this choice.
 
 D8 uses the [confirmation plan](PREREGISTRATION.md) and [commitments](freeze.json) to bind the two reading editions, public control, first translations, implementation and ranking decision before opening the confirmation range. D8e pins the independent diagnostics separately. None of those extra measurements can promote a failed candidate.
+
+## Confirmation pairing failure
+
+| ID | Scope | Files | Depends on |
+| --- | --- | --- | --- |
+| D8a | Record the failed first sampling attempt before any recovery | DESIGN.md, PAIRING.md | D8 |
+| D8a1 | Predeclare correspondence recovery with the same English choices | DESIGN.md, PAIRING.md | D8a |
+
+The [first attempt](PAIRING.md) has no eligible chapter. It produced no editorial proposals. Follow the existing contingency in the frozen plan. Keep the attempt and cost intact.
