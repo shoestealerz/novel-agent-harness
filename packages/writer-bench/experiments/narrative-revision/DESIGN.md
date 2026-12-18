@@ -231,7 +231,8 @@ Two source recovery methods kept different advantages of the main chapter edit. 
 | --- | --- | --- | --- |
 | D6q | Use the most source-sensitive chapter edit as a competing reading | duet.py, test_duet.py, DUET.md | D6p |
 | D6r | Run an English read-through after the detail-preserving pass | aloud.py, test_aloud.py, ALOUD.md | D6p |
-| D6s | Measure which verified paragraphs survive independent English selection | audition.py, test_audition.py, AUDITION.md, sift.py, test_sift.py, SIFT.md | D6p |
+| D6s0 | Clarify the bounded context in the selection ablation | DESIGN.md | D6p |
+| D6s | Measure which verified paragraphs survive independent English selection | audition.py, test_audition.py, AUDITION.md, sift.py, test_sift.py, SIFT.md | D6s0 |
 | D6t | Inspect the tradeoff, register further studies and qualification | DEVELOPMENT.md, DESIGN.md, PROTOCOL.md | D6q, D6r, D6s |
 
 D6q method duet, starting from folio with --alternative pointing to temper. One isolated passage per request with complete current Chinese chapter and local surrounding English. GPT-6.3 Astra xhigh. Keep folio's sentence movement and naturalness. Treat temper as a second reading which may preserve the author’s exact sense. Start each disputed passage from what the Chinese reader can infer. Hear both alternatives, select the best line or write a third solution anchored to the original. Never take a detail over merely because it was present in the second version. Inherit nothing from any judge. Record both inputs, limit edits to paragraphs where the two disagree, use workshop.apply and avoid idle model calls. Neither model names nor stage names enter a card.
@@ -240,4 +241,4 @@ D6r method aloud. Start from temper and ask a separate English-only reader to lo
 
 D6s method sift. Use the independent English reversals and bilingual check of audition on the fourth and reprise drafts. This is a precise change in inputs. Preserve the original audition prompts, request shapes, saved artifacts and behavior. Factor shared processing into a private helper within audition, leaving the original public process signature intact. Add an entrypoint in sift.py, accepting --upstream fourth --alternative with reprise proposals. Use the correct method everywhere, including bindings on output digests. Default batch two, high. Do not mix results or replay the other condition under a new name. Verify both new calls and byte-identical behavior before and after factoring.
 
-All three use the established workshop inputs, process signature and publication interface. Retain original methods, paragraph boundaries, exact change counts, hints and structural safeguards. Confirm with synthetic and private replay. Use chapter_vote.chapters_for for complete source evidence.
+All three use the established workshop inputs, process signature and publication interface. Retain original methods, paragraph boundaries, exact change counts, hints and structural safeguards. Confirm with synthetic and private replay. Use chapter_vote.chapters_for for complete source evidence in D6q and D6r. D6s keeps the original bounded context so the changed alternative is the sole intervention.
