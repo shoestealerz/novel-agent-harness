@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="@@policy@@">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Continuity repairs · Novel Harness</title>
+<style>@@style@@</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="33" height="36" viewBox="0 0 33 36" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="31" height="34" rx="5" fill="currentColor"/>
+      <path d="M7 9c4-1 7 0 9.5 2 2.5-2 5.5-3 9.5-2v16c-4-1-7 0-9.5 2C14 25 11 24 7 25V9ZM16.5 11v16" stroke="var(--paper)" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+    <div>Novel Harness<small>Chapter review</small></div>
+  </div>
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button id="compare" aria-pressed="true">Repairs</button>
+    <button id="read" aria-pressed="false">Read</button>
+  </div>
+  <div class="actions">
+    <button id="undo" disabled>Undo</button>
+    <button id="export" class="primary">Export<span class="wide"> English</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 2v8m-3-3 3 3 3-3M2 11v3h12v-3"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<main hidden id="main">
+  <aside>
+    <div class="intro">
+      <div class="eyebrow">Optional changes</div>
+      <h1>Continuity repairs</h1>
+      <div class="between">
+        <span id="count" role="status"></span>
+        <button id="reset" class="link" disabled>Reset repairs</button>
+      </div>
+    </div>
+    <nav id="nav" aria-label="Repairs by paragraph"></nav>
+    <select id="jump" aria-label="Choose a repair" autocomplete="off"></select>
+    <div class="base" id="base">
+      <h2 class="eyebrow">Starting copy</h2>
+      <p id="baseline"></p>
+      <p class="small" id="carry"></p>
+      <div class="files">
+        <button id="load">Load desk choices</button>
+        <button id="unload" class="link" hidden>Unload choices</button>
+        <input id="upload" type="file" accept=".json,application/json" autocomplete="off" hidden>
+      </div>
+    </div>
+    <p class="small wide">Changes stay in this tab. Export a private copy before closing.</p>
+  </aside>
+  <article>
+    <section id="empty" hidden>
+      <h2 id="emptyTitle" tabindex="-1">No repairs to compare</h2>
+      <p>No verified alternatives are available for this chapter. Other continuity problems may remain.</p>
+      <button id="emptyRead" class="primary">Read the chapter</button>
+    </section>
+    <section id="comparison" aria-labelledby="heading">
+      <div class="between heading">
+        <div>
+          <p id="position" class="eyebrow"></p>
+          <h2 id="heading" tabindex="-1"></h2>
+        </div>
+        <div class="steps">
+          <button id="prev" aria-label="Previous repair" title="Previous repair (Alt + Left)">←</button>
+          <button id="next" aria-label="Next repair" title="Next repair (Alt + Right)">→</button>
+        </div>
+      </div>
+      <div class="evidence">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2M9 15l6-6"/>
+        </svg>
+        <div>
+          <h3 id="connection"></h3>
+          <p id="reason"></p>
+        </div>
+      </div>
+      <div id="startNote" hidden></div>
+      <section class="pair" aria-label="Compare wording">
+        <div class="between toolbar">
+          <label class="switch">
+            <input id="apply" type="checkbox" role="switch" autocomplete="off">
+            <span>Use repair</span>
+            <strong id="state">Off</strong>
+          </label>
+          <label class="highlight"><input type="checkbox" id="highlights" checked autocomplete="off"> Word changes</label>
+        </div>
+        <div class="columns">
+          <section id="proposalSide">
+            <div class="between labels">
+              <h3>Proposal</h3>
+              <span class="badge" id="proposalUsed">In copy</span>
+            </div>
+            <p class="text" id="proposal"></p>
+          </section>
+          <section id="repairSide">
+            <div class="between labels">
+              <h3 id="origin"></h3>
+              <span class="badge" id="repairUsed" hidden>In copy</span>
+            </div>
+            <p class="text" id="repair"></p>
+          </section>
+        </div>
+        <section id="loaded" hidden>
+          <div class="between labels">
+            <h3 id="loadedName"></h3>
+            <span class="badge" id="loadedUsed">In copy</span>
+          </div>
+          <p class="text" id="loadedText"></p>
+        </section>
+      </section>
+      <details id="source" open>
+        <summary id="sourceTitle"></summary>
+        <div id="chinese" lang="zh"></div>
+      </details>
+      <details id="notes" hidden>
+        <summary id="notesTitle"></summary>
+        <div id="messages"></div>
+      </details>
+      <div class="between foot">
+        <button id="context" class="link">Read in context</button>
+        <button id="forward">Next repair →</button>
+      </div>
+    </section>
+    <section id="reading" hidden>
+      <h2 id="readingTitle" tabindex="-1">Reading copy</h2>
+      <p id="readingSummary" class="small"></p>
+      <div id="chapter"></div>
+    </section>
+    <footer class="small">Only selected repairs change the starting copy. Keep this page and any downloads private.</footer>
+  </article>
+</main>
+<div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript>Open this page in a local browser with JavaScript enabled.</noscript>
+<script type="application/json" id="data">@@data@@</script>
+<script>@@script@@</script>
+</body>
+</html>
