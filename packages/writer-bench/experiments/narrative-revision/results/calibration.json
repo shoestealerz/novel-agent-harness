@@ -1,0 +1,165 @@
+{
+  "positive": {
+    "n": 29,
+    "both_reference": 26,
+    "primary": {
+      "reference": 26,
+      "contrast": 1,
+      "tie": 0,
+      "disagreement": 2,
+      "abstain": 0
+    },
+    "reviewer": {
+      "reference": 27,
+      "contrast": 1,
+      "tie": 0,
+      "disagreement": 1,
+      "abstain": 0
+    },
+    "audit": {
+      "confirmed_material_introduced": 24,
+      "passages_material_introduced": 22,
+      "unresolved": 2
+    }
+  },
+  "positive_unflagged": {
+    "n": 16,
+    "both_reference": 14,
+    "primary": {
+      "reference": 14,
+      "contrast": 1,
+      "tie": 0,
+      "disagreement": 1,
+      "abstain": 0
+    },
+    "reviewer": {
+      "reference": 15,
+      "contrast": 1,
+      "tie": 0,
+      "disagreement": 0,
+      "abstain": 0
+    },
+    "audit": {
+      "confirmed_material_introduced": 12,
+      "passages_material_introduced": 11,
+      "unresolved": 0
+    }
+  },
+  "negative": {
+    "n": 29,
+    "both_reference": 4,
+    "primary": {
+      "reference": 4,
+      "contrast": 4,
+      "tie": 19,
+      "disagreement": 2,
+      "abstain": 0
+    },
+    "reviewer": {
+      "reference": 6,
+      "contrast": 7,
+      "tie": 9,
+      "disagreement": 7,
+      "abstain": 0
+    },
+    "audit": {
+      "confirmed_material_introduced": 1,
+      "passages_material_introduced": 1,
+      "unresolved": 0
+    }
+  },
+  "matched": {
+    "positive": {
+      "documents": 29,
+      "flagged_documents": 22,
+      "issues": 24,
+      "raters": {
+        "match": 60,
+        "different": 10,
+        "uncertain": 2
+      },
+      "downgraded": 0,
+      "at_least_1": {
+        "issues": 24,
+        "documents": 22
+      },
+      "at_least_2": {
+        "issues": 21,
+        "documents": 20
+      },
+      "at_least_3": {
+        "issues": 15,
+        "documents": 15
+      }
+    },
+    "without_fluency_or_style": {
+      "documents": 16,
+      "flagged_documents": 11,
+      "issues": 12,
+      "raters": {
+        "match": 32,
+        "different": 4,
+        "uncertain": 0
+      },
+      "downgraded": 0,
+      "at_least_1": {
+        "issues": 12,
+        "documents": 11
+      },
+      "at_least_2": {
+        "issues": 11,
+        "documents": 10
+      },
+      "at_least_3": {
+        "issues": 9,
+        "documents": 9
+      }
+    }
+  },
+  "cost": {
+    "mqm": {
+      "input_tokens": 751539,
+      "cached_input_tokens": 153344,
+      "output_tokens": 33659,
+      "reasoning_output_tokens": 11429,
+      "seconds": 1029.786,
+      "stages": 8,
+      "incomplete_stages": 0,
+      "requests": 70,
+      "pending": 0,
+      "calls": 70,
+      "receipts": 70,
+      "retries": 0,
+      "complete": 70,
+      "failed_attempts": 0,
+      "running": 0,
+      "unknown_seconds": 0,
+      "unknown_usage": 0,
+      "proposal_only": 4,
+      "proposal_only_rows": 116,
+      "automatic_reviews": 0
+    },
+    "concordance": {
+      "input_tokens": 85903,
+      "cached_input_tokens": 26880,
+      "output_tokens": 5188,
+      "reasoning_output_tokens": 327,
+      "seconds": 126.225,
+      "stages": 1,
+      "incomplete_stages": 0,
+      "requests": 7,
+      "pending": 0,
+      "calls": 7,
+      "receipts": 7,
+      "retries": 0,
+      "complete": 7,
+      "failed_attempts": 0,
+      "running": 0,
+      "unknown_seconds": 0,
+      "unknown_usage": 0,
+      "proposal_only": 0,
+      "proposal_only_rows": 0,
+      "automatic_reviews": 0
+    }
+  }
+}
