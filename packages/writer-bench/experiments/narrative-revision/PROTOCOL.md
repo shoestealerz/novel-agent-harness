@@ -26,3 +26,9 @@ Track source repairs and introductions through the separate [audit](../literary-
 ## Promotion
 
 To be a general replacement, a candidate needs a net stable English gain of at least five percentage points over the six-stage editor, nonnegative net fidelity preference, no extra confirmed material introductions and zero introduced critical errors. A candidate with fewer verified material problems and at most a five-point English loss is eligible as a separate fidelity option. Measure automated and qualitative evidence separately. Use stricter standards for automatic decisions than for proposed revisions. Seek replication across chapters and reviewers and inspect adverse results. Small effects on reused samples are exploratory. Register final comparisons, any additional safeguards, decision rule and a single primary before confirmation. If a candidate fails confirmation, keep the incumbent and report why.
+
+### Development trials and early controls
+
+Measure the six-stage control against direct and line. Run separate source audits of the direct and complete versions. Compare cadence and scrutiny with fourth. Compare counterdraft with direct and fourth. All three challengers start at high effort and a batch size of two to allow longer context. Use the 3,000-character default for neighboring evidence. Record lexical cue coverage, corrections withheld and source losses separately. Do not silently treat structural success as agreement on meaning.
+
+The preflight used the first alignment block as specified. The candidate chapters were 41–50 and 53–54. Exclude 51 for missing source and 52 for its missing predecessor. A custom run has no book-specific exclusion. The preflight reused the old sampled cases format without adding even an inferred glossary. Earlier term matches are isolated to the new contextual methods. Larger later trials will be registered separately.
