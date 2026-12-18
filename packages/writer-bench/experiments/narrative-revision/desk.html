@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="@@policy@@">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter review · Novel Harness</title>
+<style>@@style@@</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="33" height="36" viewBox="0 0 33 36" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="31" height="34" rx="5" fill="currentColor"/>
+      <path d="M7 9c4-1 7 0 9.5 2 2.5-2 5.5-3 9.5-2v16c-4-1-7 0-9.5 2C14 25 11 24 7 25V9ZM16.5 11v16" stroke="var(--paper)" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+    <div>Novel Harness<small>Chapter review</small></div>
+  </div>
+  <div class="segmented" role="group" aria-label="Reading mode">
+    <button id="compare" aria-pressed="true">Compare</button>
+    <button id="read" aria-pressed="false">Read</button>
+  </div>
+  <div class="actions">
+    <button id="undo" title="Undo last choice" disabled>Undo</button>
+    <button id="export" class="primary">Export<span class="wide"> English</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 2v8m-3-3 3 3 3-3M2 11v3h12v-3"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="eyebrow">Review copy</div>
+    <h1 id="method"></h1>
+    <p id="summary" class="muted"></p>
+    <progress id="meter" aria-label="Paragraph choices"></progress>
+    <div class="between small"><span id="progress"></span><button id="reset" class="link">Reset</button></div>
+    <nav aria-label="Passages" id="nav"></nav>
+    <div class="files">
+      <p class="muted small">Choices stay in this tab. Save them before you close it.</p>
+      <div class="between">
+        <button id="save" class="link">Save choices</button>
+        <button id="load" class="link">Load choices</button>
+        <input type="file" id="upload" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </aside>
+  <article>
+    <div class="mobile">
+      <select id="jump" aria-label="Jump to passage"></select>
+      <button id="mobileSave">Choices</button>
+    </div>
+    <div id="toolbar">
+      <div class="between">
+        <h2 id="heading" tabindex="-1"></h2>
+        <div class="steps">
+          <button id="prev" aria-label="Previous passage" title="Previous passage (Alt + Left)">←</button>
+          <button id="next" aria-label="Next passage" title="Next passage (Alt + Right)">→</button>
+        </div>
+      </div>
+      <div class="between tools">
+        <label>Compare with
+          <select id="reference"><option value="english">Original English</option><option value="control">Six-stage edit</option></select>
+        </label>
+        <label><input type="checkbox" id="highlights" checked> Word changes</label>
+      </div>
+    </div>
+    <div id="content"></div>
+    <footer>
+      <span id="checks"></span>
+      <button class="link" id="nextFlag">Next flagged passage →</button>
+    </footer>
+  </article>
+</main>
+<dialog id="filesDialog">
+  <form method="dialog">
+    <h2>Reading choices</h2>
+    <p id="mobileSummary" class="muted"></p>
+    <p>Choices stay in this tab. Save them before you close it.</p>
+    <div class="stack">
+      <button id="saveSmall" value="save">Save choices</button>
+      <button id="loadSmall" value="load">Load choices</button>
+      <button id="resetSmall" value="reset">Reset choices</button>
+      <button class="primary" value="close">Done</button>
+    </div>
+  </form>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<noscript>Enable JavaScript in your local browser to review this copy.</noscript>
+<script type="application/json" id="data">@@data@@</script>
+<script>@@script@@</script>
+</body>
+</html>
