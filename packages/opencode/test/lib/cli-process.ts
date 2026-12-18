@@ -77,6 +77,8 @@ export function withCliFixture<A, E>(
     const spawn: OpencodeCli["spawn"] = (args, opts) =>
       Effect.promise(async (signal) => {
         const start = Date.now()
+        const command = args.slice(0, 2).join(" ")
+        if (process.env.CI) console.info(`Starting ${command}`)
         const child = Bun.spawn([process.execPath, "run", "--conditions=browser", cliEntry, ...args], {
           cwd: home,
           env: { ...process.env, ...env, ...opts?.env },
@@ -93,13 +95,14 @@ export function withCliFixture<A, E>(
           new Response(child.stdout).text(),
           new Response(child.stderr).text(),
         ])
-        if (child.signalCode)
-          throw new Error(`${args.slice(0, 2).join(" ")} stopped by ${child.signalCode}: ${stderr.slice(-500)}`)
+        const durationMs = Date.now() - start
+        if (process.env.CI) console.info(`Finished ${command} in ${durationMs}ms`)
+        if (child.signalCode) throw new Error(`${command} stopped by ${child.signalCode}: ${stderr.slice(-500)}`)
         return {
           exitCode,
           stdout: normalizeLines(stdout),
           stderr: normalizeLines(stderr),
-          durationMs: Date.now() - start,
+          durationMs,
         }
       })
 
