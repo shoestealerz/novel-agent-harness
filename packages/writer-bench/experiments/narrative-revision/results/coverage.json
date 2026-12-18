@@ -1,0 +1,140 @@
+{
+  "original": [
+    {
+      "english_paragraphs": 57,
+      "chinese_paragraphs": 59,
+      "present": 26,
+      "partial": 24,
+      "omitted": 1,
+      "note": 0,
+      "divider": 2,
+      "uncertain": 6,
+      "supplement": {
+        "groups": 1,
+        "paragraphs": 1,
+        "translations": 1,
+        "checks": 1,
+        "proposed": 1,
+        "withheld": 0
+      }
+    },
+    {
+      "english_paragraphs": 57,
+      "chinese_paragraphs": 50,
+      "present": 30,
+      "partial": 13,
+      "omitted": 0,
+      "note": 0,
+      "divider": 2,
+      "uncertain": 5
+    }
+  ],
+  "controlled": [
+    {
+      "english_paragraphs": 54,
+      "chinese_paragraphs": 59,
+      "present": 25,
+      "partial": 22,
+      "omitted": 4,
+      "note": 0,
+      "divider": 2,
+      "uncertain": 6,
+      "supplement": {
+        "groups": 4,
+        "paragraphs": 4,
+        "translations": 4,
+        "checks": 4,
+        "proposed": 3,
+        "withheld": 1
+      },
+      "controlled": {
+        "deleted": 3,
+        "detected": 3,
+        "exact_locations": 3,
+        "additional_omissions": 1,
+        "proposed": 2
+      }
+    },
+    {
+      "english_paragraphs": 54,
+      "chinese_paragraphs": 50,
+      "present": 29,
+      "partial": 12,
+      "omitted": 3,
+      "note": 0,
+      "divider": 2,
+      "uncertain": 4,
+      "supplement": {
+        "groups": 3,
+        "paragraphs": 3,
+        "translations": 3,
+        "checks": 3,
+        "proposed": 3,
+        "withheld": 0
+      },
+      "controlled": {
+        "deleted": 3,
+        "detected": 3,
+        "exact_locations": 3,
+        "additional_omissions": 0,
+        "proposed": 3
+      }
+    }
+  ],
+  "planted": [
+    {
+      "english_paragraphs": 54,
+      "chinese_paragraphs": 59,
+      "present": 26,
+      "partial": 22,
+      "omitted": 4,
+      "note": 0,
+      "divider": 2,
+      "uncertain": 5,
+      "controlled": {
+        "deleted": 3,
+        "detected": 3,
+        "exact_locations": 3,
+        "additional_omissions": 1
+      }
+    }
+  ],
+  "final": [
+    {
+      "english_paragraphs": 57,
+      "chinese_paragraphs": 59,
+      "present": 55,
+      "partial": 0,
+      "omitted": 0,
+      "note": 0,
+      "divider": 2,
+      "uncertain": 2,
+      "supplement": {
+        "groups": 0,
+        "paragraphs": 0,
+        "translations": 0,
+        "checks": 0,
+        "proposed": 0,
+        "withheld": 0
+      }
+    },
+    {
+      "english_paragraphs": 57,
+      "chinese_paragraphs": 50,
+      "present": 46,
+      "partial": 0,
+      "omitted": 0,
+      "note": 0,
+      "divider": 2,
+      "uncertain": 2,
+      "supplement": {
+        "groups": 0,
+        "paragraphs": 0,
+        "translations": 0,
+        "checks": 0,
+        "proposed": 0,
+        "withheld": 0
+      }
+    }
+  ]
+}
