@@ -14,6 +14,7 @@ import { Provider } from "@/provider/provider"
 import { ProviderTransform } from "@/provider/transform"
 import { ModelsDev } from "@opencode-ai/core/models-dev"
 
+import { largePng } from "../fixture/png"
 import { testEffect } from "../lib/effect"
 import type { Agent } from "../../src/agent/agent"
 import { MessageV2 } from "../../src/session/message-v2"
@@ -1552,11 +1553,7 @@ describe("session.llm.stream", () => {
           },
         ]
         const request = waitRequest("/responses", createEventResponse(chunks, true))
-        const image = `data:image/png;base64,${Buffer.from(
-          yield* Effect.promise(() =>
-            Bun.file(path.join(import.meta.dir, "../tool/fixtures/large-image.png")).arrayBuffer(),
-          ),
-        ).toString("base64")}`
+        const image = `data:image/png;base64,${largePng().toString("base64")}`
 
         const resolved = yield* Provider.use.getModel(ProviderV2.ID.openai, ModelV2.ID.make(model.id))
         const sessionID = SessionID.make("session-test-data-url")
@@ -1596,6 +1593,7 @@ describe("session.llm.stream", () => {
 
         const capture = yield* Effect.promise(() => request)
         expect(capture.url.pathname.endsWith("/responses")).toBe(true)
+        expect(JSON.stringify(capture.body.input).includes(image)).toBe(true)
       }),
     { config: () => openAIConfig(loadFixture("openai", "gpt-5.2").model, `${state.server!.url.origin}/v1`) },
   )

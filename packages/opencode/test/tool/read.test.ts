@@ -25,6 +25,7 @@ import {
   TestInstance,
   tmpdirScoped,
 } from "../fixture/fixture"
+import { largePng } from "../fixture/png"
 import { testEffect } from "../lib/effect"
 
 const FIXTURES_DIR = path.join(import.meta.dir, "fixtures")
@@ -516,7 +517,14 @@ describe("tool.read truncation", () => {
 
   it.live("large image files are properly attached without error", () =>
     Effect.gen(function* () {
-      const result = yield* exec(FIXTURES_DIR, { filePath: path.join(FIXTURES_DIR, "large-image.png") })
+      const dir = yield* tmpdirScoped()
+      const filePath = path.join(dir, "large-image.png")
+      const png = largePng()
+      yield* put(filePath, png)
+
+      const result = yield* exec(dir, { filePath })
+      expect(result.attachments?.[0].mime).toBe("image/png")
+      expect(result.attachments?.[0].url.endsWith(png.toString("base64"))).toBe(true)
       expect(result.metadata.truncated).toBe(false)
       expect(result.attachments).toBeDefined()
       expect(result.attachments?.length).toBe(1)

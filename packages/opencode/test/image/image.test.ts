@@ -4,8 +4,8 @@ import { Cause, Effect, Exit } from "effect"
 import { Image } from "@/image/image"
 import { Config } from "@/config/config"
 import { MessageID, PartID, SessionID } from "@/session/schema"
-import path from "node:path"
 import { TestConfig } from "../fixture/config"
+import { largePng } from "../fixture/png"
 import { testEffect } from "../lib/effect"
 
 const it = testEffect(LayerNode.compile(Image.node, [[Config.node, TestConfig.layer()]]))
@@ -73,25 +73,20 @@ describe("Image", () => {
     }),
   )
 
-  it.effect("resizes the 5MB base64 picture fixture", () =>
+  it.effect("resizes a wide PNG exactly at the 5 MiB base64 limit", () =>
     Effect.gen(function* () {
       const photon = yield* Effect.promise(() => import("@silvia-odwyer/photon-node"))
-      const data = Buffer.from(
-        yield* Effect.promise(() =>
-          Bun.file(path.join(import.meta.dir, "fixtures", "picture-5mb-base64.png")).arrayBuffer(),
-        ),
-      )
-      const input = part("image/png", data.toString("base64"))
+      const data = largePng().toString("base64")
+      expect(data.length).toBe(5 * 1024 * 1024)
+      const input = part("image/png", data)
       const image = yield* Image.Service
       const result = yield* image.normalize(input)
       const base64 = result.url.slice(result.url.indexOf(";base64,") + ";base64,".length)
       const resized = photon.PhotonImage.new_from_byteslice(Buffer.from(base64, "base64"))
 
-      expect(input.url.slice(input.url.indexOf(";base64,") + ";base64,".length).length).toBe(5 * 1024 * 1024)
-      expect(result.url).not.toBe(input.url)
-      expect(base64.length).toBeLessThan(5 * 1024 * 1024)
-      expect(resized.get_width()).toBeLessThanOrEqual(2_000)
-      expect(resized.get_height()).toBeLessThanOrEqual(2_000)
+      expect(base64.length).toBeLessThan(data.length)
+      expect(resized.get_width()).toBe(2_000)
+      expect(resized.get_height()).toBe(312)
       resized.free()
     }),
   )
