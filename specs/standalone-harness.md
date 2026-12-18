@@ -1,0 +1,34 @@
+# A smaller source checkout for Novel Agent Harness
+
+## Problem
+
+The alpha still ships a full OpenCode development checkout. At `9d556a996` this comprises 6,898 tracked files and 116,370,355 bytes before installing dependencies. Separate apps, release infrastructure and development commands obscure the code that actually runs a novel.
+
+## Goals and scope
+
+Keep the linked `novel` and `novel-agent` commands, interactive chat, headless jobs, provider login and model selection, resumable sessions, story state, proposal review and explicit commits. Preserve Writer, the benchmark adapters, experiments, evidence, release checks, upstream attribution and license. Stock OpenCode remains an optional external benchmark control. History, existing releases, local credentials, manuscripts and ignored files are out of scope.
+
+## Approach and interfaces
+
+Follow the command router from `bin/novel.mjs` through the internal `writer`, `providers` (including `auth`), `models` and completion routes. Remove other upstream commands, GUI and terminal frontends, unrelated workspaces, publishing tools, static assets and their tests. Trace imports, runtime-loaded files, test fixtures, database migrations and plugin dependencies before trimming supporting packages. Retain shared services when removal would require replacing a Writer dependency. Regenerate the Bun lock from the reduced manifests and verify on an isolated install.
+
+Keep the existing internal entry path used by production benchmarks. Root development commands should launch Writer. Upstream app development scripts, coding commands and standalone distribution entry points are retired. No changes to novel formats, saved sessions, model prompts, scoring, Git history or credential paths.
+
+## Verification
+
+Compare Git trees and lockfile entries. Check CI references, repository links, CLI installation, help and dispatch, isolated local Git workspace flows and the Writer release test matrix including type checks, proposal-only permissions, corpus validation and smoke comparisons. Run both offline revision suites. Use synthetic data and local providers in tests. Verify the released tree with a frozen Bun install free of old workspace links.
+
+## Open questions
+
+None for the author. Keep any runtime dependency whose removal would compromise a supported path.
+
+## Diff plan
+
+| ID | Scope and files | Depends on |
+| --- | --- | --- |
+| D1 | Record the design in `specs/standalone-harness.md` | None |
+| D2 | Remove upstream infrastructure, editor and agent presets, CI and supporting files in `.github`, `.opencode`, `.vscode`, `.zed`, `infra`, `github`, `nix`, `sdks`, `perf`, root flake, install, Docker and SST files, old upstream specs and CONTEXT.md | D1 |
+| D3 | Align the root README, development and release guidance, and packages/opencode README and agent guidance with the retained source distribution | D1 |
+| D4 | Narrow the executable and its dependency graph, packages, tests and install tooling in `packages/` (except D3 files), `bin/`, `script/`, `patches/`, root manifests, lockfile and build, lint and hook configuration | D1 |
+
+D2–D4 use separate file sets. Verify them together before publishing the reduced checkout.
