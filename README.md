@@ -35,6 +35,7 @@ The integrated reliability evaluation completed 108/108 cells. The graduated har
 
 - [`packages/writer`](packages/writer): production writer workspace, context, proposal, persistence, and review primitives
 - [`packages/writer-bench`](packages/writer-bench): benchmark runner, corpora, experiments, and regression gates
+- [Bilingual chapter review](packages/writer-bench/experiments/narrative-revision/README.md) covers Chinese-to-English revision, source checks and [benchmark results](packages/writer-bench/experiments/narrative-revision/RESULTS.md).
 - [`WRITER_HARNESS_RESEARCH.md`](WRITER_HARNESS_RESEARCH.md): product requirements and agent-harness research
 - [`ROADMAP.md`](ROADMAP.md): current phase, experiment record, and implementation sequence
 - [`packages/opencode`](packages/opencode): the retained generic agent runtime inherited from OpenCode
